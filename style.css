@@ -666,6 +666,10 @@ button:focus-visible {
   gap: 22px;
 }
 
+.project-subgrid {
+  margin-top: 24px;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
