@@ -40,11 +40,12 @@
     window.addEventListener("scroll", updateActiveNav, { passive: true });
   }
 
-  /* 3. Homepage Masquerader preview switcher */
-  const stageImg = document.getElementById("masquerader-stage-img");
-  const previewTabs = Array.from(document.querySelectorAll(".preview-tab[data-src]"));
+  /* 3. Homepage featured preview switchers (scoped per .featured-media) */
+  document.querySelectorAll(".featured-media").forEach((media) => {
+    const stageImg = media.querySelector(".preview-stage img");
+    const previewTabs = Array.from(media.querySelectorAll(".preview-tab[data-src]"));
+    if (!stageImg || previewTabs.length === 0) return;
 
-  if (stageImg && previewTabs.length > 0) {
     previewTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const nextSrc = tab.dataset.src;
@@ -64,7 +65,7 @@
         });
       });
     });
-  }
+  });
 
   /* 4. Masquerader 3D Double-Sided Card Flip */
   const flipCard = document.getElementById("double-sided-card");

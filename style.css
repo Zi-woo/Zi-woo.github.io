@@ -503,6 +503,10 @@ button:focus-visible {
   box-shadow: var(--shadow-card);
 }
 
+.featured-card + .featured-card {
+  margin-top: 28px;
+}
+
 .featured-media {
   padding: 22px;
   background: #f1f0ea;

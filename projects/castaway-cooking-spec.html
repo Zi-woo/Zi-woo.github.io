@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 요리 조합 시스템 상세 기획 및 검증 문서">
+  <meta name="theme-color" content="#f6efe2">
+  <title>상세 시스템 기획 | 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1619%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23f0c980%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="castaway-theme.css">
+</head>
+<body id="top">
+
+  <header class="site-header on-paper">
+    <div class="container header-inner">
+      <a class="brand" href="castaway-cooking.html">
+        <span class="brand-name">← 게임 소개</span>
+        <span class="brand-role">무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</span>
+      </a>
+      <nav class="site-nav no-print" aria-label="상세 기획 메뉴">
+        <a href="../index.html#projects" class="hide-sm">전체 프로젝트</a>
+        <button type="button" onclick="window.print()" class="btn btn-paper-outline" style="padding:7px 14px; font-size:13px;">인쇄 / PDF 저장</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="spec-hero">
+    <div class="container">
+      <p class="section-kicker">SYSTEM SPECIFICATION · 상세 시스템 기획</p>
+      <h1>재료 성질 기반 요리 조합 &amp; AI 로봇 맛 평가 설계</h1>
+      <p class="section-desc" style="max-width:740px;">
+        36종 식재료의 맛·향·분류와 조리법 5종·가공 3종이 맞물려 요리와 AI 로봇 평가로 이어지는 규칙,
+        그리고 75개 분류 조합을 대상으로 실행한 Python 검증 결과를 정리한 문서입니다.
+      </p>
+    </div>
+  </section>
+
+  <main class="container spec-layout">
+    <aside class="spec-toc" aria-label="문서 목차">
+      <p class="spec-toc-title">CONTENTS</p>
+      <ol>
+        <li><a href="#s1">01. 설계 배경과 구조 요약</a></li>
+        <li><a href="#s2">02. 식재료 성질 · 조리 5종 · 가공 3종</a></li>
+        <li><a href="#s3">03. 분류 조합 판정 구조</a></li>
+        <li><a href="#s4">04. 적정 맛 구간과 채점 공식</a></li>
+        <li><a href="#s5">05. 자연어 AI 로봇 맛 평가</a></li>
+        <li><a href="#s6">06. 75개 전수 조합 검증 결과</a></li>
+        <li><a href="#s7">07. 진행 · 월드 동선 참고 수치</a></li>
+      </ol>
+    </aside>
+
+    <article class="spec-article">
+      <!-- 01 -->
+      <section id="s1">
+        <h2>01. 설계 배경과 구조 요약</h2>
+        <p>
+          무인도에서 30~40종의 식재료를 모아 2~4개를 조합하면 가능한 경우의 수가 수만 가지에 이른다.
+          고정 조합식만 두면 새 재료를 넣어 볼 때마다 실패작이 나오고, 반대로 “단맛 3 이상이면 성공” 같은 단순 하한선(≥)만 두면 재료를 많이 넣을수록 무조건 유리해진다.
+        </p>
+        <div class="callout-note">
+          <strong>적용한 3가지 기준</strong><br>
+          ① <strong>분류 조합 판정</strong>: <code>사과+멧돼지고기</code>든 <code>산딸기+멧돼지고기</code>든 같은 <code>과일+육류+조리기</code> 규칙으로 <strong>과일소스 고기조림</strong>이 성립한다.<br>
+          ② <strong>적정 맛 구간과 과다 감점</strong>: 너무 달거나 너무 셔도, 너무 써도 점수가 떨어지도록 상한과 과다 경계를 둔다.<br>
+          ③ <strong>내부 수치 비노출 + 자연어 평가</strong>: 플레이어 화면에 “단맛 부족” 같은 수치 게이지를 띄우지 않고, AI 로봇의 자연스러운 감상 한마디로만 맛의 방향을 전달한다.
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section id="s2">
+        <h2>02. 식재료 성질 · 조리법 5종 · 가공 3종</h2>
+        <p>
+          식재료 36종은 각각 <strong>분류(6종)</strong>, <strong>맛 수치(단맛·짠맛·신맛·감칠맛·매운맛·쓴맛, 각 0~5)</strong>, <strong>고유 향(10종)</strong>을 가진다.
+          판정이 모호해지기 쉬운 ‘식감’은 제외했다.
+        </p>
+
+        <h3>조리법 5종 (맛·향 수치 보정)</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>조리법</th>
+                <th>해금 시설</th>
+                <th>맛 · 향 보정 규칙</th>
+                <th>대표 요리</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>굽기</strong></td><td>모닥불 석쇠 (D+1)</td><td class="left">감칠맛 +1 · 신맛 -1 (하한 0)</td><td class="left">생선구이 · 고기꼬치 · 애플파이</td></tr>
+              <tr><td><strong>끓이기</strong></td><td>모닥불 냄비 (D+2)</td><td class="left">어류/육류/버섯 포함 시 감칠맛 +1 · 쓴맛 -1 (찻잎 제외)</td><td class="left">해물탕 · 버섯 스튜 · 야생 찻물</td></tr>
+              <tr><td><strong>조리기</strong></td><td>모닥불 냄비 (D+3)</td><td class="left">단맛 ≥ 1이면 단맛 +1 · 짠맛 ≥ 1이면 짠맛 +1 (농축)</td><td class="left">과일조림 · 과일소스 고기조림</td></tr>
+              <tr><td><strong>볶기</strong></td><td>납작 돌팬 (중반)</td><td class="left">감칠맛 +1 · 매운맛 ≥ 1이면 매운맛 +1 · 향 보너스 ×1.2</td><td class="left">산나물 볶음 · 섬 볶음밥 · 해물볶음</td></tr>
+              <tr><td><strong>찌기</strong></td><td>대나무 찜기 (중반)</td><td class="left">짠맛·매운맛 각 -1 완화 · 재료 본연의 단맛과 향 보존</td><td class="left">생선찜 · 수육찜 · 과일 찐빵</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>무인도 가공·보존 3종 (1차 재료 → 상위 재료 변환)</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>가공 방식</th>
+                <th>시설</th>
+                <th>속성 변환</th>
+                <th>변환 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>염장</strong></td><td>소금 절임통</td><td class="left">짠맛 +2 · 감칠맛 +1</td><td class="left">은빛 전갱이 → 염장 전갱이</td></tr>
+              <tr><td><strong>훈제</strong></td><td>나무 훈연통</td><td class="left">감칠맛 +2 · 훈연향 부여</td><td class="left">멧돼지 살코기 → 훈제 멧돼지 고기</td></tr>
+              <tr><td><strong>발효·숙성</strong></td><td>동굴 항아리</td><td class="left">과일은 신맛 +2 · 단맛 +1 / 곡물은 감칠맛 +2 · 짠맛 +1 + 발효향</td><td class="left">야생 감귤 → 발효 감귤식초 · 숙성 간장장</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section id="s3">
+        <h2>03. 2단계 결정적 분류 조합 판정 구조</h2>
+        <p>
+          단일 재료 조건만 두면 <code>버섯+소금+굽기</code>가 실패작으로 떨어지거나 <code>생선+고기+굽기</code>에서 고기가 무시되는 빈칸이 생긴다.
+          이를 막기 위해 투입된 <strong>주재료 분류 집합(어류·육류·과일·채소/버섯·곡물/전분) + 조리법(5종)</strong>을 5단계 우선순위로 판정한다.
+        </p>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>우선순위</th>
+                <th>판정 대상</th>
+                <th>대표 매칭 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1순위</strong></td><td>특수 예외 레시피 (4종)</td><td class="left"><code>야생 사과+밀 반죽+굽기</code> → 무인도 애플파이 / <code>궁극의 요리</code></td></tr>
+              <tr><td><strong>2순위</strong></td><td>양념·허브 단독</td><td class="left">찻잎·허브향 + 끓이기 → 은은한 야생 찻물 (그 외 양념 단독은 실패작)</td></tr>
+              <tr><td><strong>3순위</strong></td><td>주재료 3종 이상 혼합</td><td class="left">조리법별 무인도 모둠 잡탕전골 / 철판구이 / 볶음 / 찜</td></tr>
+              <tr><td><strong>4순위</strong></td><td>주재료 2종 복합 시너지 (10쌍 × 5조리법)</td><td class="left"><code>육류+과일+조리기</code> → <strong>과일소스 고기조림</strong> / <code>어류+육류+굽기</code> → <strong>해륙 모둠구이</strong></td></tr>
+              <tr><td><strong>5순위</strong></td><td>단일 주재료 × 5조리법 (25종)</td><td class="left">어류·육류·과일·채소/버섯·곡물 전 조합 빈칸 0건 (매운맛·쓴맛 분기 포함)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section id="s4">
+        <h2>04. 투명 3분류 적정 맛 구간과 100점 채점 공식</h2>
+        <div class="formula-box">
+          최종 점수 = clamp( 0, 100,  55 + 핵심 맛 구간 점수(최대 +30) + 향 보너스(최대 +15) − 충돌 감점 )
+        </div>
+        <p>
+          요리 프로필마다 6가지 맛을 <strong>핵심 맛(4구간 적정 밴드) · 보조 허용 맛(5 이하 무감점) · 충돌 금기 맛(명시된 한도 초과 시 감점)</strong>으로 나눠,
+          화면에 보이지 않는 부수 맛 때문에 억울하게 감점되는 모순을 없앴다.
+        </p>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>대표 프로필</th>
+                <th>적용 요리 예시</th>
+                <th>핵심 맛 최적 구간 (과다 경계)</th>
+                <th>충돌 금기 맛</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>과일소스 퓨전</strong></td><td>과일소스 고기조림 · 과일 생선조림</td><td>감칠 4~8(11+) · 단 3~6(8+) · 신 1~3(5+)</td><td>쓴(3+)</td></tr>
+              <tr><td><strong>새콤달콤 과일</strong></td><td>새콤달콤 과일조림 · 구운 과일</td><td>단 5~7(9+) · 신 1~3(5+)</td><td>짠(2+) · 매운(2+) · 쓴(3+)</td></tr>
+              <tr><td><strong>해륙 모둠</strong></td><td>해륙 모둠구이 · 해륙 모둠전골</td><td>감칠 7~12(15+) · 짠 2~5(7+)</td><td>신(4+) · 단(5+) · 쓴(4+)</td></tr>
+              <tr><td><strong>쌉쌀한 산나물</strong></td><td>향긋한 산나물 볶음 · 약선 뿌리찜</td><td>쓴 2~4(6+) · 감칠 2~6(9+) · 짠 1~3(5+)</td><td>신(4+)</td></tr>
+              <tr><td><strong>은은한 야생 찻물</strong></td><td>야생 찻물 · 꿀 홍차</td><td>쓴 2~4(6+) · 단 0~5(7+) · 감칠 1~3(5+)</td><td>짠(2+) · 매운(3+)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-note warn">
+          <strong>인게임 UI 비노출 원칙</strong>: 위 적정 구간 수치와 부족·과다 판정 기준은 내부 밸런스 규칙으로만 작동하며,
+          실제 게임 화면에서 플레이어에게 “단맛이 부족함” 같은 수치 게이지로 직접 노출하지 않는다.
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section id="s5">
+        <h2>05. 자연어 AI 로봇 맛 평가 구조</h2>
+        <p>
+          로봇이 기계적인 튜토리얼 경고(“기준치를 넘었어요. 재료를 줄이세요”)를 내뱉지 않도록,
+          <strong>[우세 맛 1~2개] + [밸런스 호평 또는 튀는 맛 한마디] + [고유 향 리액션]</strong> 3단으로 자연스러운 말투를 조합한다.
+        </p>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>상황</th>
+                <th>배제한 말투 (기계적 경고)</th>
+                <th>적용 말투 (자연스러운 감상)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>최적 균형</td><td class="left">단맛과 신맛이 적정 범위에 도달했습니다.</td><td class="left">“달달하고 신맛의 밸런스가 딱 좋아요! 사과향도 살짝 나니 참 좋네요.”</td></tr>
+              <tr><td>단맛 과다</td><td class="left">단맛 기준치 초과. 단 재료를 줄이세요.</td><td class="left">“새콤하니 괜찮은 편인데, 단맛이 너무 강해서 살짝 물려요.”</td></tr>
+              <tr><td>쓴맛 과다</td><td class="left">쓴맛 페널티가 적용되었습니다.</td><td class="left">“깊은 감칠맛이 돌아서 괜찮은 편인데, 끝맛이 너무 써서 혀가 얼얼할 정도예요.”</td></tr>
+              <tr><td>맛 충돌</td><td class="left">허용되지 않은 짠맛이 감지되었습니다.</td><td class="left">“음... 단맛이랑 짠맛이 따로 놀아서 조금 오묘한 맛이 나네요.”</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section id="s6">
+        <h2>06. 75개 전수 조합 Python 시뮬레이션 검증</h2>
+        <p>
+          <strong>단일 주재료 25종 + 2종 복합 시너지 50종 = 총 75개 분류×조리 조합</strong>을 전수 실행해
+          <strong>빈칸 0건</strong>과 12개 핵심 엣지케이스(과다 감점 · 쓴맛 긍정/과다 · 맛 충돌 실패작 · 특수 예외)를 검증했다.
+        </p>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>테스트 조합</th>
+                <th>결과 요리</th>
+                <th>점수</th>
+                <th>로봇 시식 평</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="left">사과 + 멧돼지 + 숙성 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">100점</span></td><td class="left">감칠맛이 진하고 단맛의 밸런스가 딱 좋아요! 사과향도 살짝 나니 참 좋네요.</td></tr>
+              <tr><td class="left">산딸기 + 멧돼지 + 숙성 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">100점</span></td><td class="left">감칠맛이 진하고 단맛의 밸런스가 딱 좋아요! 포근한 꽃꿀향이 기분 좋게 맴돌아요.</td></tr>
+              <tr><td class="left">전갱이 + 멧돼지 + 바닷소금 (굽기)</td><td><strong>해륙 모둠구이</strong></td><td><span class="pill-pass">93점</span></td><td class="left">감칠맛이 진하고 짠맛의 밸런스가 딱 좋아요! 은은한 바다향이 살아 있어요.</td></tr>
+              <tr><td class="left">동굴 흑버섯 + 바닷소금 (굽기)</td><td><strong>소금 버섯·채소구이</strong></td><td><span class="pill-pass">93점</span></td><td class="left">감칠맛이 진하고 짠맛의 밸런스가 딱 좋아요! 은은한 바다향이 살아 있어요.</td></tr>
+              <tr><td class="left">덖은 찻잎 + 야생 벌꿀 (끓이기)</td><td><strong>은은한 야생 찻물</strong></td><td><span class="pill-pass">97점</span></td><td class="left">달달하고 쓴맛의 밸런스가 딱 좋아요! 차분한 찻잎향 덕분에 마음이 편안해져요.</td></tr>
+              <tr><td class="left">쌉쌀한 산나물×2 + 동굴 뿌리 (볶기)</td><td><strong>향긋한 산나물 볶음</strong></td><td><span class="pill-fail">47점</span></td><td class="left">깊은 감칠맛이 돌아서 괜찮은 편인데, 끝맛이 너무 써서 혀가 얼얼할 정도예요.</td></tr>
+              <tr><td class="left">야생 사과 + 야생 벌꿀×2 (조리기)</td><td><strong>너무 단 덩어리 (실패작)</strong></td><td><span class="pill-fail">25점</span></td><td class="left">으, 단맛이 너무 강해서 살짝 물려요.</td></tr>
+              <tr><td class="left">사과 + 암염 + 야생고추 (조리기)</td><td><strong>정체불명의 혼합물</strong></td><td><span class="pill-fail">46점</span></td><td class="left">으, 좀 너무 짜서 물이 계속 당기네요.</td></tr>
+              <tr><td class="left">황금 송로 + 훈제 멧돼지 + 감귤식초 + 전갱이</td><td><strong>무인도 황금 코스 한 상</strong></td><td><span class="pill-pass">100점</span></td><td class="left">감칠맛이 진하고 신맛의 밸런스가 딱 좋아요! 그윽한 버섯향이 고급스럽게 어울려요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section id="s7">
+        <h2>07. 진행 페이싱 · 월드 동선 참고 수치</h2>
+        <p>아래 항목은 핵심 요리 시스템을 뒷받침하는 진행·동선 검증 수치만 간략히 정리한 참고 자료다.</p>
+
+        <details class="ref-fold">
+          <summary>30일 페이싱 · 최소 생존 3축 · 엔딩 분기 검증</summary>
+          <p><code>D+1~4</code> 정착 → <code>D+5~14</code> 도구·탐험 → <code>D+15~25</code> 심층·가공·고평점 미식 → <code>D+26~30</code> 결말 수렴 구조. 거처·허기·수분 3축을 방치하면 <code>D+3</code> 배드 엔딩, 동일 요리 무한 반복은 화제성 감쇠(<code>1.0 → 0.45 → 0.15 → 0.0</code>)로 차단되어 다양한 고평점 요리(1,200pt) 또는 궁극의 요리 완성 시에만 진엔딩에 도달한다.</p>
+        </details>
+
+        <details class="ref-fold">
+          <summary>8구역 횡스크롤 월드 · 지름길 3종 이동시간 검증</summary>
+          <p>해변 거점(<code>Z01</code>)에서 동굴 끝자락(<code>Z08</code>)까지 지름길 개통 전 <code>96.6초</code> → 해식 터널 지름길(S3) 개통 후 <strong><code>12.7초(-86.9%)</code></strong>. 통나무 다리(S1)·하류 뗏목(S2) 포함 섬 내 8개 전 구역이 거점으로부터 <strong>최대 35.5초 이내</strong>에 연결된다.</p>
+        </details>
+
+        <nav class="case-nav" aria-label="페이지 이동">
+          <a href="castaway-cooking.html">
+            <small>이전 페이지</small>
+            <strong>← 게임 소개 페이지로</strong>
+          </a>
+          <a class="next" href="../index.html#projects">
+            <small>포트폴리오</small>
+            <strong>전체 프로젝트 목록 →</strong>
+          </a>
+        </nav>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>임지우 · 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! · 상세 시스템 기획</span>
+      <div class="footer-links">
+        <a href="castaway-cooking.html">게임 소개</a>
+        <a href="../index.html#projects">전체 프로젝트</a>
+        <a href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
