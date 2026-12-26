@@ -47,6 +47,7 @@
         <li><a href="#s4">04. 난이도별 채점 공식과 도달 검증</a></li>
         <li><a href="#s5">05. 모구 시식 점수와 맛 평가 구조</a></li>
         <li><a href="#s6">06. 140조합 및 시나리오 검증 결과</a></li>
+        <li><a href="#simulator">07. 요리 조합 · 모구 시식 체험</a></li>
       </ol>
     </aside>
 
@@ -87,7 +88,7 @@
           <strong>적용한 3가지 설계 기준</strong><br>
           ① <strong>분류 조합 판정</strong>: <code>사과+멧돼지</code>든 <code>야생 감귤+멧돼지</code>든 같은 <code>과일+육류+조리기</code> 규칙으로 <strong>과일소스 고기조림</strong>이 성립한다.<br>
           ② <strong>정중앙 100점 &amp; 난이도 분리</strong>: 기본 요리는 직관적인 조합으로 100점을 노릴 수 있게 두고, 복합·고급 요리는 모든 핵심 맛이 적정 구간 정중앙에 맞고 복합 향까지 채워야 90~100점에 도달하도록 설계했다.<br>
-          ③ <strong>내부 수치 비노출 + 점수와 감상 피드백</strong>: 인게임 화면에 적정 맛 수치를 노출하지 않는 대신, 모구가 노래방 채점처럼 0~100점 점수와 자연스러운 한마디 평가를 함께 알려 준다.
+          ③ <strong>내부 수치 비노출 + 점수와 감상 피드백</strong>: 인게임 화면에 적정 맛 수치를 노출하지 않는 대신, 모구가 0~100점 점수와 자연스러운 한마디 평가를 함께 알려 준다.
         </div>
       </section>
 
@@ -324,7 +325,7 @@
       <section id="s5">
         <h2>05. 모구 시식 점수와 맛 평가 구조</h2>
         <p>
-          요리를 완성해 모구에게 건네면 전면 입 해치가 열려 맛을 본 뒤, 노래방 채점처럼 <strong>0~100점 점수</strong>를 띄우고 자연스러운 한마디 평가를 출력한다.
+          요리를 완성해 모구에게 건네면 전면 입 해치가 열려 맛을 본 뒤 <strong>0~100점 점수</strong>를 띄우고 자연스러운 한마디 평가를 출력한다.
           기계적인 경고 문구 대신 우세 맛·과다/충돌 여부·어울리는 향·특수 재료에 따라 반응이 달라지며, 90점 이상 고득점 기록은 진엔딩 달성 조건과도 연결된다.
         </p>
 
@@ -385,6 +386,47 @@
             </tbody>
           </table>
         </div>
+      </section>
+
+      <!-- 07 INTERACTIVE MINI-GAME -->
+      <section id="simulator" class="no-print">
+        <h2>07. 요리 조합 · 모구 시식 체험</h2>
+        <p>
+          위에서 설계한 64종 식재료와 5가지 조리법, 난이도별 정중앙 채점 공식을 그대로 반영한 체험 도구입니다.
+          재료를 2~4개 골라 모구에게 먹여 보고 결과 요리와 점수·평가를 직접 확인해 볼 수 있습니다.
+        </p>
+
+        <div class="sim-app" id="cookingSimulatorApp">
+          <p class="sim-block-label">빠른 예시 조합</p>
+          <div class="sim-presets" id="simPresets"></div>
+
+          <p class="sim-block-label">1. 식재료 고르기 (2~4개 투입 · 같은 재료 중복 가능)</p>
+          <div class="sim-cat-tabs" id="simCatTabs"></div>
+          <div class="sim-ing-grid" id="simIngGrid"></div>
+
+          <p class="sim-block-label">2. 냄비에 담긴 재료</p>
+          <div class="sim-slots" id="simSlots"></div>
+
+          <p class="sim-block-label">3. 조리법 선택</p>
+          <div class="sim-controls-row">
+            <div class="sim-methods" id="simMethods"></div>
+            <div class="sim-action-btns">
+              <button type="button" class="sim-preset-btn" id="simRandomBtn">무작위 뽑기</button>
+              <button type="button" class="sim-preset-btn" id="simClearBtn">슬롯 비우기</button>
+            </div>
+          </div>
+
+          <div class="sim-cook-bar">
+            <button type="button" class="sim-cook-btn" id="simCookBtn">요리해서 모구에게 먹이기</button>
+          </div>
+
+          <div class="sim-result" id="simResult" aria-live="polite"></div>
+
+          <div class="sim-history-wrap">
+            <p class="sim-block-label">최근 시식 기록</p>
+            <div id="simHistory"></div>
+          </div>
+        </div>
 
         <nav class="case-nav" aria-label="페이지 이동">
           <a href="castaway-cooking.html">
@@ -412,5 +454,6 @@
     </div>
   </footer>
 
+  <script src="castaway-cooking-sim.js"></script>
 </body>
 </html>

@@ -1361,6 +1361,424 @@ details.ref-fold[open] summary {
   }
 }
 
+/* ==========================================================================
+   INTERACTIVE COOKING & MOGU TASTING MINI-GAME
+   ========================================================================== */
+.sim-app {
+  margin-top: 20px;
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: var(--sand-surface);
+  border: 1px solid var(--sand-line-strong);
+  box-shadow: 0 12px 32px rgba(42, 33, 28, 0.06);
+}
+
+.sim-block-label {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-wood);
+  letter-spacing: -0.01em;
+}
+
+.sim-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sim-preset-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--sand-line-strong);
+  background: var(--sand-paper);
+  color: var(--ink-warm);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.sim-preset-btn:hover {
+  border-color: var(--terra);
+  color: var(--terra);
+  background: #fff9f2;
+}
+
+.sim-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sim-cat-btn {
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--sand-line);
+  background: transparent;
+  color: var(--ink-warm);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-cat-btn.is-active {
+  background: var(--ink-wood);
+  border-color: var(--ink-wood);
+  color: #fff9f2;
+}
+
+.sim-ing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 248px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--sand-paper);
+  border: 1px solid var(--sand-line);
+  margin-bottom: 20px;
+}
+
+.sim-ing-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--sand-line);
+  background: var(--sand-surface);
+  color: var(--ink-wood);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.sim-ing-chip:hover:not(:disabled) {
+  border-color: var(--terra);
+  transform: translateY(-1px);
+}
+
+.sim-ing-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sim-ing-chip.is-picked {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+}
+
+.sim-ing-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+.sim-ing-chip.is-picked .sim-ing-tag {
+  color: var(--terra);
+}
+
+.sim-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sim-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--sand-line-strong);
+  background: var(--sand-paper);
+  color: var(--ink-subtle);
+  text-align: left;
+}
+
+.sim-slot.is-filled {
+  border-style: solid;
+  border-color: var(--terra);
+  background: #fff9f2;
+  color: var(--ink-wood);
+  cursor: pointer;
+}
+
+.sim-slot.is-filled:hover {
+  background: var(--terra-soft);
+}
+
+.sim-slot-idx {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--terra);
+}
+
+.sim-slot strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sim-slot small {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.sim-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sim-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-method-btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--sand-line-strong);
+  background: var(--sand-paper);
+  color: var(--ink-wood);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-method-btn.is-active {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #fff9f2;
+}
+
+.sim-action-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-cook-bar {
+  margin-bottom: 22px;
+}
+
+.sim-cook-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ink-wood);
+  color: #fff9f2;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.sim-cook-btn:hover:not(:disabled) {
+  background: var(--terra);
+}
+
+.sim-cook-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sim-result {
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--sand-paper);
+  border: 1px solid var(--sand-line-strong);
+}
+
+.sim-res-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sim-mogu-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sim-res-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+  margin-bottom: 4px;
+}
+
+.sim-tier-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--terra-soft);
+  color: var(--terra);
+  font-weight: 800;
+  font-size: 11.5px;
+}
+
+.sim-res-dish {
+  margin: 0 !important;
+  font-size: 21px !important;
+  font-weight: 800;
+  color: var(--ink-wood);
+}
+
+.sim-score-box {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(93, 116, 72, 0.14);
+  color: var(--olive);
+}
+
+.sim-score-box.is-mid {
+  background: rgba(196, 128, 53, 0.15);
+  color: #8c5216;
+}
+
+.sim-score-box.is-fail {
+  background: var(--terra-soft);
+  color: var(--terra);
+}
+
+.sim-score-num {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-score-unit {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.sim-mogu-quote {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--sand-surface);
+  border: 1px solid var(--sand-line);
+}
+
+.sim-mogu-quote strong {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+.sim-mogu-quote p {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  color: var(--ink-wood) !important;
+}
+
+.sim-debug-box {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+}
+
+.sim-debug-box summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.sim-debug-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(42, 33, 28, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sim-history-wrap {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sand-line);
+}
+
+.sim-hist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--sand-line);
+  font-size: 13px;
+}
+
+.sim-hist-row:last-child {
+  border-bottom: none;
+}
+
+.sim-hist-row span {
+  color: var(--ink-subtle);
+  font-size: 12px;
+}
+
+.sim-hist-score {
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+
+.sim-hist-score.is-high { color: var(--olive) !important; }
+.sim-hist-score.is-mid { color: #8c5216 !important; }
+.sim-hist-score.is-fail { color: var(--terra) !important; }
+
+.sim-history-empty {
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: var(--ink-subtle) !important;
+}
+
+@media (max-width: 900px) {
+  .sim-ing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sim-app {
+    padding: 16px;
+  }
+  .sim-ing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media print {
   .site-header,
   .spec-toc,
