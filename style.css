@@ -1966,6 +1966,300 @@ button:focus-visible {
   }
 }
 
+/* =========================================================
+   Unified In-Page Full Web Planning Document (STS 5 Decks)
+   Matches castaway-cooking-spec.html reading experience
+   ========================================================= */
+.webdoc-band {
+  padding: 56px 0 88px;
+  background: var(--bg);
+}
+
+.webdoc-layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.webdoc-toc {
+  position: sticky;
+  top: 90px;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+
+.webdoc-toc-title {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-subtle);
+}
+
+.webdoc-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.webdoc-toc a {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  transition: color 0.18s ease;
+}
+
+.webdoc-toc a:hover {
+  color: var(--teal);
+}
+
+.webdoc-article {
+  min-width: 0;
+}
+
+.webdoc-section {
+  padding-bottom: 48px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.webdoc-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+
+.webdoc-section h2 {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.3vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.webdoc-section h3 {
+  margin: 28px 0 12px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.webdoc-section p {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-muted);
+}
+
+.webdoc-callout {
+  margin: 18px 0;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.webdoc-callout.is-rust {
+  border-left-color: var(--rust);
+}
+
+.webdoc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.webdoc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.webdoc-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.webdoc-card small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.webdoc-card h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.webdoc-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.webdoc-table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+table.webdoc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table.webdoc-table th {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  font-weight: 700;
+  padding: 11px 13px;
+  text-align: center;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+table.webdoc-table td {
+  padding: 10px 13px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: top;
+}
+
+table.webdoc-table tbody tr:nth-child(even) td {
+  background: rgba(245, 244, 240, 0.55);
+}
+
+table.webdoc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.webdoc-table td.left,
+table.webdoc-table th.left {
+  text-align: left;
+}
+
+.webdoc-slide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.webdoc-slide-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.webdoc-figure {
+  margin: 0;
+}
+
+.webdoc-figure .evidence-image-btn {
+  width: 100%;
+  display: block;
+}
+
+.webdoc-figure figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+}
+
+.webdoc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 14px;
+}
+
+.webdoc-filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.webdoc-filter-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.webdoc-filter-btn.is-active {
+  background: var(--dark-bg);
+  border-color: var(--dark-bg);
+  color: #ffffff;
+}
+
+.pill-rarity {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-rarity.is-common { background: #eceae4; color: #464c4e; }
+.pill-rarity.is-uncommon { background: #dfecee; color: #1f5358; }
+.pill-rarity.is-rare { background: #f4e6cf; color: #875817; }
+
+@media (max-width: 960px) {
+  .webdoc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .webdoc-toc {
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 18px;
+  }
+  .webdoc-grid-2,
+  .webdoc-grid-3,
+  .webdoc-slide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .site-header,
+  .webdoc-toc,
+  .case-nav,
+  .webdoc-filter-bar {
+    display: none !important;
+  }
+  .webdoc-layout {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

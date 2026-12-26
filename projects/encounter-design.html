@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="적의 행동과 조합을 통해 공격 대상과 카드 사용 순서를 익히는 과정을 분석했습니다.">
+  <meta name="description" content="Slay The Spire 몬스터 배치와 조우 순서를 통해 별도 튜토리얼 없이 대상 선택·광역 판단·카드 사용 순서를 학습하게 만드는 레벨 디자인 분석서">
   <meta name="theme-color" content="#151b1d">
   <title>몬스터 조우를 통한 자연스러운 학습 설계 | 임지우</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23151b1d%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23d9bf90%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
@@ -18,8 +18,8 @@
         <span class="brand-role">게임기획 포트폴리오</span>
       </a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../index.html#projects">프로젝트</a>
-        <a href="../index.html#documents" class="nav-cta">기획서 목록</a>
+        <a href="sts.html">Slay The Spire 목록</a>
+        <a href="../index.html#documents" class="nav-cta">전체 기획서</a>
       </nav>
     </div>
   </header>
@@ -32,10 +32,11 @@
           <div class="case-intro">
             <p class="case-cat">레벨 · 조우 설계 분석 · Slay The Spire</p>
             <h1>몬스터 조우를 통한 자연스러운 학습 설계</h1>
-            <h2 class="case-question">설명 없이 전투만으로 새로운 전략을 익힐 수 있을까?</h2>
-            <p class="case-lead">쉬운 조우에서 시작해 더 복잡한 적 조합을 만나게 하는 전투 구성을 살펴봤습니다. 플레이어가 위협에 따라 공격 대상을 고르고 카드의 사용 순서를 바꾸는 방법을 익히는 과정을 분석했습니다.</p>
+            <h2 class="case-question">별도 설명 없이 전투 흐름만으로 전략을 익히게 할 수 있을까?</h2>
+            <p class="case-lead">쉬운 조우에서 복합 조합으로 이어지는 배치 구조를 통해 대상 선택, 광역·단일 비교, 카드 사용 순서, 보상 선택까지 이어지는 학습 흐름을 분석했습니다.</p>
             <div class="actions">
-              <a class="btn btn-gold" target="_blank" rel="noopener" href="../documents/encounter-design.pdf">전체 기획서 보기 ↗</a>
+              <a class="btn btn-gold" href="#doc-body">본문 바로 읽기 ↓</a>
+              <a class="btn btn-dark-outline" target="_blank" rel="noopener" href="../documents/encounter-design.pdf">원본 PDF 열기 ↗</a>
               <a class="btn btn-dark-outline" download href="../documents/encounter-design.pdf">PDF 다운로드 ↓</a>
             </div>
           </div>
@@ -45,104 +46,188 @@
         </div>
 
         <dl class="spec-strip">
-          <div class="spec-item">
-            <dt>분석 유형</dt>
-            <dd>레벨 · 조우 설계 분석</dd>
-          </div>
-          <div class="spec-item">
-            <dt>대상 게임</dt>
-            <dd>Slay The Spire</dd>
-          </div>
-          <div class="spec-item">
-            <dt>문서 분량</dt>
-            <dd>14쪽</dd>
-          </div>
-          <div class="spec-item">
-            <dt>핵심 주제</dt>
-            <dd>대상 선택 · 광역/단일 · 전략 응용</dd>
-          </div>
+          <div class="spec-item"><dt>기획 유형</dt><dd>레벨 · 조우 설계 분석</dd></div>
+          <div class="spec-item"><dt>대상 게임</dt><dd>Slay The Spire</dd></div>
+          <div class="spec-item"><dt>주요 사례</dt><dd>그렘린 무리·리더 · 섀 · 선택받은 자</dd></div>
+          <div class="spec-item"><dt>원본 분량</dt><dd>14쪽 전문 수록</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="evidence-section" aria-labelledby="evidence-title">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">기획서 핵심 발췌</p>
-            <h2 id="evidence-title">주요 내용</h2>
-          </div>
-          <span class="section-meta">슬라이드를 클릭하면 크게 볼 수 있습니다</span>
-        </div>
+    <section id="doc-body" class="webdoc-band">
+      <div class="container webdoc-layout">
+        <aside class="webdoc-toc" aria-label="문서 목차">
+          <p class="webdoc-toc-title">CONTENTS</p>
+          <ol>
+            <li><a href="#s1">01. 쉬운 조우 → 어려운 조우 배치</a></li>
+            <li><a href="#s2">02. 그렘린 무리와 광역·단일 판단</a></li>
+            <li><a href="#s3">03. 섀의 비행과 카드 사용 순서</a></li>
+            <li><a href="#s4">04. 보상 연결 · 재조합 · 정리</a></li>
+          </ol>
+        </aside>
 
-        <div class="evidence-list">
-          <article class="evidence-card">
-            <div class="evidence-copy">
-              <span class="evidence-page">기획서 5쪽</span>
-              <h3>공격 대상 선택</h3>
-              <p>행동이 서로 다른 그렘린을 만나면 공격 피해와 보호 및 힘 증가 등 다양한 위협을 고려해야 합니다.</p>
-              <div class="evidence-actions">
-                <a class="text-link" href="../documents/encounter-design.pdf#page=5" target="_blank" rel="noopener">PDF 5쪽 열기 ↗</a>
-              </div>
+        <article class="webdoc-article">
+          <!-- 01 -->
+          <section id="s1" class="webdoc-section">
+            <h2>01. 쉬운 조우에서 어려운 조우로의 단계 배치</h2>
+            <p>각 막의 앞부분 일반 전투에는 쉬운 조우가 먼저 나와 공격·방어와 기본 대상 선택을 익히게 하고, 이후 지원·강화 역할을 섞은 어려운 조우로 확장된다.</p>
+
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>구분</th><th>1전</th><th>2전</th><th>3전</th><th>4전</th><th>5전</th><th>6전</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>1막</strong></td><td>쉬운 조우</td><td>쉬운 조우</td><td>쉬운 조우</td><td>어려운 조우</td><td>어려운 조우</td><td>어려운 조우</td></tr>
+                  <tr><td><strong>2막</strong></td><td>쉬운 조우</td><td>쉬운 조우</td><td>어려운 조우</td><td>어려운 조우</td><td>어려운 조우</td><td>어려운 조우</td></tr>
+                  <tr><td><strong>3막</strong></td><td>쉬운 조우</td><td>쉬운 조우</td><td>어려운 조우</td><td>어려운 조우</td><td>어려운 조우</td><td>어려운 조우</td></tr>
+                </tbody>
+              </table>
             </div>
-            <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/encounter-design-5.jpg" data-lightbox-title="5쪽 · 공격 대상 선택" data-lightbox-pdf="../documents/encounter-design.pdf#page=5" aria-label="공격 대상 선택 기획서 이미지 크게 보기">
-              <img src="../assets/previews/encounter-design-5.jpg" alt="공격 대상 선택 기획서 발췌" width="1440" height="810" loading="lazy">
-              <span class="zoom-chip">크게 보기 +</span>
-            </button>
-          </article>
 
-          <article class="evidence-card">
-            <div class="evidence-copy">
-              <span class="evidence-page">기획서 6쪽</span>
-              <h3>광역 공격과 단일 공격</h3>
-              <p>두 가지 상황을 비교해 적의 수만이 아니라 당장 받는 피해에 따라 효율적인 공격이 달라지는 모습을 보여줍니다.</p>
-              <div class="evidence-actions">
-                <a class="text-link" href="../documents/encounter-design.pdf#page=6" target="_blank" rel="noopener">PDF 6쪽 열기 ↗</a>
-              </div>
+            <div class="webdoc-callout">
+              <strong>초반 다중 적 대상 선택 학습</strong>: 체력 11·공격 7인 적과 체력 15인 적이 함께 나오면, 이번 턴에 처치 가능한 적(체력 11)에 공격을 집중해 피해 7을 없애는 판단을 자연스럽게 익힌다.
             </div>
-            <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/encounter-design-6.jpg" data-lightbox-title="6쪽 · 광역 공격과 단일 공격" data-lightbox-pdf="../documents/encounter-design.pdf#page=6" aria-label="광역 공격과 단일 공격 기획서 이미지 크게 보기">
-              <img src="../assets/previews/encounter-design-6.jpg" alt="광역 공격과 단일 공격 기획서 발췌" width="1440" height="810" loading="lazy">
-              <span class="zoom-chip">크게 보기 +</span>
-            </button>
-          </article>
+          </section>
 
-          <article class="evidence-card">
-            <div class="evidence-copy">
-              <span class="evidence-page">기획서 11쪽</span>
-              <h3>배운 전략을 다음 전투에서 응용</h3>
-              <p>비행을 낮추기 위한 연타 공격에 다음 손패의 상태이상까지 고려하는 전투로 학습이 확장됩니다.</p>
-              <div class="evidence-actions">
-                <a class="text-link" href="../documents/encounter-design.pdf#page=11" target="_blank" rel="noopener">PDF 11쪽 열기 ↗</a>
-              </div>
+          <!-- 02 -->
+          <section id="s2" class="webdoc-section">
+            <h2>02. 그렘린 무리와 광역 vs 단일 공격 판단</h2>
+            <p>1막 어려운 조우의 그렘린 무리는 서로 다른 역할을 가진 그렘린 4마리가 함께 등장해 우선 처치 기준을 고민하게 만든다.</p>
+
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th class="left">그렘린 행동 역할</th><th class="left">대응 방식</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="left">큰 피해를 주는 적</td><td class="left">이번 턴에 최우선으로 처치</td></tr>
+                  <tr><td class="left">아군을 보호하는 적</td><td class="left">다른 적이 보호받기 전에 먼저 처치</td></tr>
+                  <tr><td class="left">맞을 때마다 힘을 얻는 적</td><td class="left">작은 연타 공격을 반복해서 쓰지 않음</td></tr>
+                  <tr><td class="left">큰 공격을 준비하는 적</td><td class="left">공격 턴이 오기 전에 미리 체력을 깎아 둠</td></tr>
+                </tbody>
+              </table>
             </div>
-            <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/encounter-design-11.jpg" data-lightbox-title="11쪽 · 배운 전략을 다음 전투에서 응용" data-lightbox-pdf="../documents/encounter-design.pdf#page=11" aria-label="배운 전략을 다음 전투에서 응용 기획서 이미지 크게 보기">
-              <img src="../assets/previews/encounter-design-11.jpg" alt="배운 전략을 다음 전투에서 응용 기획서 발췌" width="1440" height="810" loading="lazy">
-              <span class="zoom-chip">크게 보기 +</span>
-            </button>
-          </article>
-        </div>
 
-        <section class="case-end">
-          <div>
-            <h2>몬스터 조우를 통한 자연스러운 학습 설계</h2>
-            <p>14쪽 전체 분석서 · 조우 단계별 판단 변화와 전략 응용 흐름 수록</p>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="../documents/encounter-design.pdf" target="_blank" rel="noopener">PDF 열기 ↗</a>
-            <a class="btn btn-outline" href="../documents/encounter-design.pdf" download>다운로드 ↓</a>
-          </div>
-        </section>
+            <h3>광역(절단 8) vs 단일(난폭한 타격 12) 피해 비교 (에너지 1, 방어도 0)</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th class="left">상황</th><th class="left">절단 (모든 적 피해 8)</th><th class="left">난폭한 타격 (단일 피해 12)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="left">적 A(체력 6 / 공격 9) · 적 B(체력 8 / 공격 4)</td><td class="left"><strong>두 적 처치 · 받는 피해 0</strong></td><td class="left">피해 9인 적 처치 · 받는 피해 4</td></tr>
+                  <tr><td class="left">적 A(6/9) · 적 B(11/25) · 적 C(9/4)</td><td class="left">체력 6인 적 처치 · 받는 피해 29</td><td class="left"><strong>피해 25인 적 처치 · 받는 피해 13</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
 
-        <nav class="case-nav" aria-label="다른 프로젝트">
-          <a href="card-reward.html">
-            <small>이전 프로젝트</small>
-            <strong>← 카드 보상 시스템</strong>
-          </a>
-          <a class="next" href="../index.html#projects">
-            <small>포트폴리오</small>
-            <strong>전체 목록 →</strong>
-          </a>
-        </nav>
+            <p>2막의 <strong>그렘린 리더</strong>는 익숙한 그렘린을 하수인으로 소환·강화하며, 리더를 처치하면 하수인이 즉시 퇴각한다. 기존 그렘린 역할 이해 위에 ‘하수인 정리 vs 리더 집중 vs 광역 병행’의 새로운 승리 판단을 얹는다.</p>
+
+            <div class="webdoc-slide-grid">
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/encounter-design-5.jpg" data-lightbox-title="5쪽 · 그렘린 무리 역할별 우선 대응" data-lightbox-pdf="../documents/encounter-design.pdf#page=5">
+                  <img src="../assets/previews/encounter-design-5.jpg" alt="그렘린 무리 역할별 대응 정리" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>5쪽 · 역할이 다른 4종의 그렘린 조합</figcaption>
+              </figure>
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/encounter-design-7.jpg" data-lightbox-title="7쪽 · 그렘린 무리에서 그렘린 리더로의 승리 조건 확장" data-lightbox-pdf="../documents/encounter-design.pdf#page=7">
+                  <img src="../assets/previews/encounter-design-7.jpg" alt="그렘린 무리와 그렘린 리더 비교" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>7쪽 · 모두 처치(무리)에서 리더 처치(퇴각)로 확장되는 승리 방식</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section id="s3" class="webdoc-section">
+            <h2>03. 섀의 비행과 카드 사용 순서 학습</h2>
+            <p>비행 중인 섀는 공격 피해를 절반만 받지만 한 턴에 3번(승천 17 이상은 4번) 공격을 받으면 추락하며 행동이 취소된다. 비행 3인 섀에게 <code>연타(비용 1 / 2×4)</code>와 <code>대학살(비용 2 / 20)</code>을 쓸 때 순서만으로 총 피해가 10 차이 난다.</p>
+
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>사용 순서</th><th>첫 카드</th><th>두 번째 카드</th><th>총 피해</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>연타 → 대학살</strong></td><td>4 피해 / 추락</td><td>20 피해</td><td><strong>24</strong></td></tr>
+                  <tr><td>대학살 → 연타</td><td>10 피해 / 비행 유지</td><td>4 피해 / 추락</td><td>14</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>이후 2막 어려운 조우에서는 <strong>선택받은 자 + 섀</strong>가 함께 등장한다. 공격이 아닌 카드를 쓸 때마다 어지러움이 쌓이는 규칙이 겹쳐, 비행을 낮추면서도 어지러움 누적을 피하는 공격 설계를 요구한다.</p>
+
+            <div class="webdoc-slide-grid">
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/encounter-design-9.jpg" data-lightbox-title="9쪽 · 섀의 비행 규칙과 다단 타격의 가치" data-lightbox-pdf="../documents/encounter-design.pdf#page=9">
+                  <img src="../assets/previews/encounter-design-9.jpg" alt="섀 세 마리 비행 규칙" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>9쪽 · 작은 피해를 여러 번 주어 비행을 먼저 없애는 학습</figcaption>
+              </figure>
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/encounter-design-11.jpg" data-lightbox-title="11쪽 · 섀 세 마리에서 선택받은 자와 섀로의 복합 확장" data-lightbox-pdf="../documents/encounter-design.pdf#page=11">
+                  <img src="../assets/previews/encounter-design-11.jpg" alt="선택받은 자와 섀 복합 조우" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>11쪽 · 이미 배운 비행 규칙에 어지러움 제약을 겹쳐 난이도를 확장</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- 04 -->
+          <section id="s4" class="webdoc-section">
+            <h2>04. 보상 연결 · 익숙한 적 재조합 · 레벨 디자인 정리</h2>
+            <p>전투에서 겪은 어려움은 다음 보상 선택으로 이어진다. 그렘린 무리에서 여러 적을 정리하기 힘들면 광역 공격을, 섀 조우에서 비행을 깨기 어려우면 연타 공격을 고르게 된다.</p>
+
+            <h3>익숙한 적의 재조합 흐름</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>처음 만나는 조우</th><th>이후 조우</th><th class="left">새롭게 고려할 점</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>적 두 마리</td><td>그렘린 무리</td><td class="left">공격 준비·아군 보호 등 역할이 다른 적 중 우선 처치 판단</td></tr>
+                  <tr><td>그렘린 무리</td><td>그렘린 리더</td><td class="left">하수인을 정리하며 버틸지 리더를 빠르게 잡을지 선택</td></tr>
+                  <tr><td>섀 세 마리</td><td>선택받은 자와 섀</td><td class="left">비행을 낮추면서 어지러움이 쌓이지 않게 공격 순서 설계</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="webdoc-grid-2">
+              <div class="webdoc-card"><small>원칙 01</small><h4>간단한 조우부터 배치</h4><p>카드 사용과 기본 대상 선택에 익숙해진 뒤 복합 조합으로 넘어간다.</p></div>
+              <div class="webdoc-card"><small>원칙 02</small><h4>역할이 다른 적 혼합</h4><p>공격 준비·보호·강화 적을 섞어 대상 우선순위를 스스로 찾게 한다.</p></div>
+              <div class="webdoc-card"><small>원칙 03</small><h4>익숙한 적의 재조합</h4><p>이미 배운 대응 방법을 활용해 새로운 승리 조건을 발견하게 한다.</p></div>
+              <div class="webdoc-card"><small>원칙 04</small><h4>전투와 보상의 연결</h4><p>전투 중 부족했던 공격·방어 수단을 다음 카드 보상으로 보완하게 만든다.</p></div>
+            </div>
+
+            <section class="case-end">
+              <div>
+                <h2>몬스터 조우를 통한 자연스러운 학습 설계</h2>
+                <p>14쪽 전체 PDF 원본 · 쉬운/어려운 조우 배치·재조합·보상 연결</p>
+              </div>
+              <div class="actions">
+                <a class="btn btn-primary" href="../documents/encounter-design.pdf" target="_blank" rel="noopener">원본 PDF 열기 ↗</a>
+                <a class="btn btn-outline" href="../documents/encounter-design.pdf" download>PDF 다운로드 ↓</a>
+              </div>
+            </section>
+
+            <nav class="case-nav" aria-label="다른 프로젝트">
+              <a href="card-reward.html">
+                <small>이전 프로젝트</small>
+                <strong>← 카드 보상 시스템</strong>
+              </a>
+              <a class="next" href="sts.html">
+                <small>Slay The Spire 허브</small>
+                <strong>기획 목록으로 돌아가기 →</strong>
+              </a>
+            </nav>
+          </section>
+        </article>
       </div>
     </section>
   </main>
@@ -151,11 +236,11 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <strong>임지우</strong>
-        <span>게임기획 포트폴리오 · 콘텐츠 · 전투 · 시스템</span>
+        <span>게임기획 포트폴리오 · 몬스터 조우를 통한 자연스러운 학습 설계</span>
       </div>
       <div class="footer-links">
-        <a href="../index.html#projects">프로젝트</a>
-        <a href="../index.html#documents">기획서 목록</a>
+        <a href="sts.html">Slay The Spire 목록</a>
+        <a href="../index.html">포트폴리오 홈</a>
         <a href="#top">맨 위로 ↑</a>
       </div>
     </div>

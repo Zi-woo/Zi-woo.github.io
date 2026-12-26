@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="보스의 특수 규칙에 따라 고를 가치가 달라지는 카드를 덱 비교로 분석했습니다.">
+  <meta name="description" content="Slay The Spire 2 1막 보스 밴텀·의식의 신수·혈족의 특수 규칙에 따라 달라지는 카드 효율을 덱 비교로 검증한 전투 밸런스 분석서">
   <meta name="theme-color" content="#151b1d">
   <title>과성장 보스와 카드 선택 | 임지우</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23151b1d%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23d9bf90%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
@@ -18,8 +18,8 @@
         <span class="brand-role">게임기획 포트폴리오</span>
       </a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../index.html#projects">프로젝트</a>
-        <a href="../index.html#documents" class="nav-cta">기획서 목록</a>
+        <a href="sts.html">Slay The Spire 목록</a>
+        <a href="../index.html#documents" class="nav-cta">전체 기획서</a>
       </nav>
     </div>
   </header>
@@ -32,117 +32,278 @@
           <div class="case-intro">
             <p class="case-cat">전투 밸런스 분석 · Slay The Spire 2</p>
             <h1>과성장 보스와 카드 선택</h1>
-            <h2 class="case-question">같은 카드라도 상대할 보스에 따라 가치가 달라질까?</h2>
-            <p class="case-lead">밴텀의 미끈거림, 의식의 신수의 기절과 공명, 혈족의 사제와 추종자를 중심으로 카드 선택이 전투 결과에 미치는 영향을 비교했습니다.</p>
+            <h2 class="case-question">같은 카드라도 상대할 보스에 따라 가치가 어떻게 달라질까?</h2>
+            <p class="case-lead">1막 과성장의 세 보스(밴텀·의식의 신수·혈족)를 승천 10 아이언클래드 기준 18장 동일 조건 덱으로 각 32회 비교해, 보스 특수 규칙에 따른 카드 효율 차이를 정리했습니다.</p>
             <div class="actions">
-              <a class="btn btn-gold" target="_blank" rel="noopener" href="../documents/overgrowth.pdf">전체 기획서 보기 ↗</a>
+              <a class="btn btn-gold" href="#doc-body">본문 바로 읽기 ↓</a>
+              <a class="btn btn-dark-outline" target="_blank" rel="noopener" href="../documents/overgrowth.pdf">원본 PDF 열기 ↗</a>
               <a class="btn btn-dark-outline" download href="../documents/overgrowth.pdf">PDF 다운로드 ↓</a>
             </div>
           </div>
           <div class="case-cover">
-            <img src="../assets/previews/overgrowth-visual.jpg" width="1886" height="1078" alt="과성장 보스 전투 화면">
+            <img src="../assets/previews/overgrowth-visual.jpg" width="1886" height="1078" alt="과성장 보스 밴텀 전투 화면">
           </div>
         </div>
 
         <dl class="spec-strip">
-          <div class="spec-item">
-            <dt>분석 유형</dt>
-            <dd>전투 밸런스 · 카드 가치 비교</dd>
-          </div>
-          <div class="spec-item">
-            <dt>대상 게임</dt>
-            <dd>Slay The Spire 2</dd>
-          </div>
-          <div class="spec-item">
-            <dt>문서 분량</dt>
-            <dd>22쪽</dd>
-          </div>
-          <div class="spec-item">
-            <dt>분석 대상</dt>
-            <dd>밴텀 · 의식의 신수 · 혈족</dd>
-          </div>
+          <div class="spec-item"><dt>기획 유형</dt><dd>전투 밸런스 분석</dd></div>
+          <div class="spec-item"><dt>대상 게임</dt><dd>Slay The Spire 2</dd></div>
+          <div class="spec-item"><dt>검증 조건</dt><dd>승천 10 아이언클래드 · 덱별 32회</dd></div>
+          <div class="spec-item"><dt>원본 분량</dt><dd>22쪽 전문 수록</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="evidence-section" aria-labelledby="evidence-title">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">기획서 핵심 발췌</p>
-            <h2 id="evidence-title">주요 내용</h2>
-          </div>
-          <span class="section-meta">슬라이드를 클릭하면 크게 볼 수 있습니다</span>
-        </div>
+    <section id="doc-body" class="webdoc-band">
+      <div class="container webdoc-layout">
+        <aside class="webdoc-toc" aria-label="문서 목차">
+          <p class="webdoc-toc-title">CONTENTS</p>
+          <ol>
+            <li><a href="#s1">01. 비교 조건과 18장 덱 구성</a></li>
+            <li><a href="#s2">02. 밴텀 — 미끈거림과 연타</a></li>
+            <li><a href="#s3">03. 의식의 신수 — 기절과 공명</a></li>
+            <li><a href="#s4">04. 혈족 — 광역과 우선 대상</a></li>
+            <li><a href="#s5">05. 보스별 카드 선택 정리</a></li>
+          </ol>
+        </aside>
 
-        <div class="evidence-list">
-          <article class="evidence-card">
-            <div class="evidence-copy">
-              <span class="evidence-page">기획서 9쪽</span>
-              <h3>밴텀: 연타와 단타의 가치</h3>
-              <p>미끈거림을 해제하기까지 다른 공격 카드와 함께 사용했을 때의 턴별 누적 피해를 비교했습니다.</p>
-              <div class="evidence-actions">
-                <a class="text-link" href="../documents/overgrowth.pdf#page=9" target="_blank" rel="noopener">PDF 9쪽 열기 ↗</a>
+        <article class="webdoc-article">
+          <!-- 01 -->
+          <section id="s1" class="webdoc-section">
+            <h2>01. 비교 조건과 18장 덱 구성</h2>
+            <p>보스마다 대응해야 할 규칙이 다르다. 1막 후반에 도달할 수 있는 현실적인 18장 덱을 기준점으로 고정하고, 비교 대상 카드 2장만 교체해 승천 10 아이언클래드 보스전을 덱마다 32회씩 같은 조건에서 비교했다.</p>
+
+            <div class="webdoc-grid-3">
+              <div class="webdoc-card">
+                <small>BOSS 01 · 밴텀</small>
+                <h4>미끈거림 9</h4>
+                <p>미끈거림을 빠르게 없애려면 어떤 공격 카드를 덱에 넣어야 할까?</p>
+              </div>
+              <div class="webdoc-card">
+                <small>BOSS 02 · 의식의 신수</small>
+                <h4>기절과 공명</h4>
+                <p>방어를 보완할까, 공격을 늘려 기절을 앞당길까?</p>
+              </div>
+              <div class="webdoc-card">
+                <small>BOSS 03 · 혈족</small>
+                <h4>사제와 추종자 2명</h4>
+                <p>광역 공격을 우선 확보할까, 어떤 적부터 집중해 처치할까?</p>
               </div>
             </div>
-            <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/overgrowth-9.jpg" data-lightbox-title="9쪽 · 밴텀: 연타와 단타의 가치" data-lightbox-pdf="../documents/overgrowth.pdf#page=9" aria-label="밴텀 연타와 단타의 가치 기획서 이미지 크게 보기">
-              <img src="../assets/previews/overgrowth-9.jpg" alt="밴텀 연타와 단타의 가치 기획서 발췌" width="1440" height="810" loading="lazy">
-              <span class="zoom-chip">크게 보기 +</span>
-            </button>
-          </article>
 
-          <article class="evidence-card">
-            <div class="evidence-copy">
-              <span class="evidence-page">기획서 16쪽</span>
-              <h3>의식의 신수: 공격이 방어가 되는 순간</h3>
-              <p>기절을 앞당기는 공격 덱과 방어 중심 덱의 전투 중 남은 체력을 비교했습니다.</p>
-              <div class="evidence-actions">
-                <a class="text-link" href="../documents/overgrowth.pdf#page=16" target="_blank" rel="noopener">PDF 16쪽 열기 ↗</a>
+            <h3>기준 18장 덱 구성과 공통 전투 조건</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>항목</th><th class="left">세부 구성</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>시작 덱 잔류 (10장)</strong></td><td class="left">타격 4장 · 수비 4장 · 강타 1장 · 등반자의 골칫거리 1장 (타격 제거 1장, 강화 2회 반영)</td></tr>
+                  <tr><td><strong>공통 보상 (6장)</strong></td><td class="left">폼멜 타격+ · 광란+ · 흘려보내기 2장 · 어퍼컷 · 사혈 (일반 7회·엘리트 2회 기준 고급 보상 평균 약 6.7회)</td></tr>
+                  <tr><td><strong>교체 비교 카드</strong></td><td class="left">비교 대상 카드 2장 교체 → 완성 덱 총 18장</td></tr>
+                  <tr><td><strong>전투 시작 상태</strong></td><td class="left">체력 64 / 80 · 기본 에너지 3 · 기본 손패 5장 · 힘 획득 카드 및 유물 제외 (종료 평균 체력은 사망 시 0으로 계산)</td></tr>
+                  <tr><td><strong>공통 유물 · 물약</strong></td><td class="left">준비된 가방(첫 턴 드로우 +2) · 랜턴(첫 턴 에너지 +1) · 소뿔모양 걸이(2턴 방어도 +14) / 방어도 물약(+12) · 에너지 물약(+2)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 02 -->
+          <section id="s2" class="webdoc-section">
+            <h2>02. 밴텀 — 미끈거림과 연타 효율</h2>
+            <p>밴텀은 처음 9번의 체력 손실이 각각 1로 제한되는 <strong>미끈거림 9</strong>를 갖고 시작한다. 행동은 <code>8 피해 → 7 피해 × 2 → 30 피해 + 부상 3장 → 힘 +2</code> 순서로 반복되므로, 미끈거림을 늦게 없앨수록 부상과 힘 상승에 더 오래 노출된다.</p>
+
+            <h3>미끈거림 유무에 따른 단일 카드 효율</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>카드</th><th>에너지</th><th>미끈거림 3 이상</th><th>미끈거림 0</th><th>해제 후 피해 / 에너지</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>몽둥이질</strong></td><td>3</td><td>1</td><td>32</td><td>10.7</td></tr>
+                  <tr><td><strong>부메랑 칼날</strong></td><td>1</td><td>3</td><td>9</td><td>9.0</td></tr>
+                  <tr><td><strong>이중 타격</strong></td><td>1</td><td>2</td><td>10</td><td>10.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>미끈거림이 5회 이상 남은 턴에 타격 2장·수비 2장과 함께 들어오면 몽둥이질은 쓰지 못해 손패 한 칸을 낭비(제거 2회)하지만, 부메랑 칼날은 5회, 이중 타격은 4회까지 미끈거림을 깎아낸다.</p>
+
+            <h3>보상 카드 1장 추가 및 2장 조합 덱 비교 (각 32회)</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>비교 구분</th><th class="left">덱 / 카드 구성</th><th>미끈거림 해제</th><th>승리 비율</th><th>종료 평균 체력</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1장 추가</td><td class="left">몽둥이질 (미끈거림 중 버린 횟수 평균 1.3회)</td><td>4.1턴</td><td>69%</td><td>10.0</td></tr>
+                  <tr><td>1장 추가</td><td class="left"><strong>부메랑 칼날</strong> (약 1.1턴 먼저 해제)</td><td><strong>2.9턴</strong></td><td><strong>91%</strong></td><td>9.5</td></tr>
+                  <tr><td>1장 추가</td><td class="left">이중 타격</td><td>3.5턴</td><td>72%</td><td>8.2</td></tr>
+                  <tr><td>2장 덱 비교</td><td class="left"><strong>연타 덱</strong> (부메랑 칼날 + 이중 타격)</td><td><strong>2.7턴</strong></td><td><strong>75%</strong></td><td><strong>13.0</strong></td></tr>
+                  <tr><td>2장 덱 비교</td><td class="left">단타 덱 (몽둥이질 + 폼멜 타격)</td><td>4.1턴</td><td>69%</td><td>10.0</td></tr>
+                  <tr><td>2장 덱 비교</td><td class="left">방어 보완 덱 (몽둥이질 + 피의 벽)</td><td>4.6턴</td><td>47%</td><td>3.9</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="webdoc-slide-grid">
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/overgrowth-9.jpg" data-lightbox-title="9쪽 · 보상 카드 1장별 턴당 누적 피해 비교" data-lightbox-pdf="../documents/overgrowth.pdf#page=9">
+                  <img src="../assets/previews/overgrowth-9.jpg" alt="보상 카드 1장별 턴당 누적 피해 그래프" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>9쪽 · 12턴까지 몽둥이질 덱의 누적 피해가 부메랑 칼날 덱을 앞서지 못했다.</figcaption>
+              </figure>
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/overgrowth-12.jpg" data-lightbox-title="12쪽 · 연타·단타·방어 보완 덱의 턴별 평균 남은 체력" data-lightbox-pdf="../documents/overgrowth.pdf#page=12">
+                  <img src="../assets/previews/overgrowth-12.jpg" alt="밴텀전 덱별 턴당 평균 남은 체력 그래프" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>12쪽 · 몽둥이질은 해제 이후 강해지지만 해제까지 체력을 유지하기 어렵다.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section id="s3" class="webdoc-section">
+            <h2>03. 의식의 신수 — 기절 시점과 공명 턴</h2>
+            <p>의식의 신수는 체력 262에서 <strong>102 이상 피해를 주면 기절(체력 159 이하)</strong>하며, 예정된 행동을 취소하고 쌓인 힘을 모두 잃는다. 기절 전에는 매 턴 공격과 함께 힘이 2씩 증가하므로 기절을 앞당길수록 받는 총 피해가 크게 줄어든다.</p>
+
+            <h3>기절 유무에 따른 적 공격력 변화</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>구분</th><th>2턴</th><th>3턴</th><th>4턴</th><th>5턴</th><th>6턴</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>기절이 없을 때</td><td>20</td><td>22</td><td>24</td><td>26</td><td>28</td></tr>
+                  <tr><td><strong>4턴에 기절</strong></td><td>20</td><td>22</td><td><strong>기절</strong></td><td><strong>공명 부여</strong></td><td><strong>17</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>공격 · 혼합 · 방어 덱 비교 (각 32회)</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>덱</th><th class="left">비교 카드</th><th>기절 턴</th><th>승리 비율</th><th>종료 평균 체력</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>공격 덱</strong></td><td class="left">몽둥이질 + 이중 타격</td><td><strong>3.6턴</strong></td><td><strong>97%</strong></td><td>25.1</td></tr>
+                  <tr><td><strong>혼합 덱</strong></td><td class="left">몽둥이질 + 흘려보내기</td><td>4.2턴</td><td><strong>97%</strong></td><td><strong>27.2</strong></td></tr>
+                  <tr><td>방어 덱</td><td class="left">격노 + 피의 벽</td><td>5.0턴</td><td>66%</td><td>14.2</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="webdoc-callout">
+              <strong>공명 턴(카드 1장 제한) 대응</strong>: 공명 상태에서는 드로우를 더 해도 1장만 사용할 수 있다. 신수의 공격이 17일 때 수비(방어도 5)나 흘려보내기(방어도 8)는 피해를 남기지만, 몽둥이질(피해 32)처럼 한 장의 효율이 큰 카드는 아예 처치로 피해를 막을 수 있다.
+            </div>
+
+            <div class="webdoc-slide-grid is-single">
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/overgrowth-16.jpg" data-lightbox-title="16쪽 · 기절을 앞당겼을 때 남는 체력 비교" data-lightbox-pdf="../documents/overgrowth.pdf#page=16">
+                  <img src="../assets/previews/overgrowth-16.jpg" alt="의식의 신수전 덱별 남은 체력 그래프" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>16쪽 · 방어 카드가 많더라도 공격이 부족하면 힘이 쌓인 신수를 더 오래 상대해야 한다.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- 04 -->
+          <section id="s4" class="webdoc-section">
+            <h2>04. 혈족 — 광역 공격과 우선 대상</h2>
+            <p>혈족은 <strong>사제(체력 199)</strong>와 <strong>추종자 2명(체력 63 / 62)</strong>으로 구성된다. 사제를 쓰러뜨리면 전투가 즉시 끝나고, 추종자를 먼저 제거하면 해당 적의 공격과 힘 +3 상승을 막을 수 있다.</p>
+
+            <h3>에너지 3 기준 단일 vs 광역 피해 비교</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>카드</th><th>에너지</th><th>사제 피해</th><th>추종자 1</th><th>추종자 2</th><th>총 피해</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>몽둥이질</td><td>3</td><td>32</td><td>0</td><td>0</td><td>32</td></tr>
+                  <tr><td>소용돌이</td><td>3</td><td>15</td><td>15</td><td>15</td><td>45</td></tr>
+                  <tr><td>정면 돌파 후 타격 2장</td><td>3</td><td>21</td><td>9</td><td>9</td><td>39</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>광역 카드 수 × 공격 우선 대상 교차 비교</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>광역 카드</th><th class="left">비교 카드</th><th>사제 우선 승률 (종료 체력)</th><th>추종자 우선 승률 (종료 체력)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>0장</strong></td><td class="left">몽둥이질 + 이중 타격</td><td><strong>69% (13.6)</strong></td><td>19% (2.0)</td></tr>
+                  <tr><td>1장</td><td class="left">소용돌이 + 이중 타격</td><td>34% (3.4)</td><td><strong>50% (6.3)</strong></td></tr>
+                  <tr><td>2장</td><td class="left">소용돌이 + 정면 돌파</td><td>41% (4.2)</td><td><strong>53% (8.5)</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="webdoc-callout is-rust">
+              <strong>핵심 발견</strong>: 광역 카드 추가만으로 첫 추종자 처치가 크게 빨라지지는 않았다(0장 3.4턴 / 1장 4.0턴 / 2장 3.7턴). 대신 <strong>단일 공격 덱은 사제 우선(승률 69%)</strong>, <strong>광역 덱은 추종자 우선(승률 50~53%)</strong>으로 대상을 선택해야 덱 구조에 맞는 결과를 얻는다.
+            </div>
+
+            <div class="webdoc-slide-grid is-single">
+              <figure class="webdoc-figure">
+                <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/overgrowth-20.jpg" data-lightbox-title="20쪽 · 혈족전 광역 카드 확보 비교" data-lightbox-pdf="../documents/overgrowth.pdf#page=20">
+                  <img src="../assets/previews/overgrowth-20.jpg" alt="혈족전 광역 카드 비교 표" width="1440" height="810" loading="lazy">
+                  <span class="zoom-chip">크게 보기 +</span>
+                </button>
+                <figcaption>20쪽 · 광역 카드 장수별 첫 추종자 처치 턴과 승률 비교</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- 05 -->
+          <section id="s5" class="webdoc-section">
+            <h2>05. 보스별 카드 선택 정리</h2>
+            <p>카드 자체의 표기 피해·방어도보다 보스의 특수 규칙을 해결하는 데 필요한 카드가 무엇인지 판단해야 한다.</p>
+            <div class="webdoc-grid-3">
+              <div class="webdoc-card">
+                <small>밴텀</small>
+                <h4>연타 카드로 빠른 해제</h4>
+                <p>연타 카드로 미끈거림을 빨리 없애야 다른 공격 카드의 정상 피해를 일찍 회복한다.</p>
+              </div>
+              <div class="webdoc-card">
+                <small>의식의 신수</small>
+                <h4>기절 가속 + 고효율 단타</h4>
+                <p>공격으로 기절을 앞당겨 적의 행동과 누적 힘을 지우고, 공명 턴에 대비해 1장 효율이 높은 카드를 챙긴다.</p>
+              </div>
+              <div class="webdoc-card">
+                <small>혈족</small>
+                <h4>덱 성향에 맞는 대상 집중</h4>
+                <p>단일 화력 덱은 사제 집중, 광역 덱은 추종자 동시 처리처럼 현재 덱에서 적의 공격을 더 빨리 줄이는 쪽을 택한다.</p>
               </div>
             </div>
-            <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/overgrowth-16.jpg" data-lightbox-title="16쪽 · 의식의 신수: 공격이 방어가 되는 순간" data-lightbox-pdf="../documents/overgrowth.pdf#page=16" aria-label="의식의 신수 공격이 방어가 되는 순간 기획서 이미지 크게 보기">
-              <img src="../assets/previews/overgrowth-16.jpg" alt="의식의 신수 공격이 방어가 되는 순간 기획서 발췌" width="1440" height="810" loading="lazy">
-              <span class="zoom-chip">크게 보기 +</span>
-            </button>
-          </article>
 
-          <article class="evidence-card">
-            <div class="evidence-copy">
-              <span class="evidence-page">기획서 20쪽</span>
-              <h3>혈족: 광역 카드 선택</h3>
-              <p>광역 카드를 추가할 때 추종자 처치 시점과 종료 체력이 어떻게 달라지는지 비교했습니다.</p>
-              <div class="evidence-actions">
-                <a class="text-link" href="../documents/overgrowth.pdf#page=20" target="_blank" rel="noopener">PDF 20쪽 열기 ↗</a>
+            <section class="case-end">
+              <div>
+                <h2>과성장 보스와 카드 선택</h2>
+                <p>22쪽 전체 PDF 원본 · 3종 보스 덱 비교 시뮬레이션 수록</p>
               </div>
-            </div>
-            <button type="button" class="evidence-image-btn" data-lightbox-src="../assets/previews/overgrowth-20.jpg" data-lightbox-title="20쪽 · 혈족: 광역 카드 선택" data-lightbox-pdf="../documents/overgrowth.pdf#page=20" aria-label="혈족 광역 카드 선택 기획서 이미지 크게 보기">
-              <img src="../assets/previews/overgrowth-20.jpg" alt="혈족 광역 카드 선택 기획서 발췌" width="1440" height="810" loading="lazy">
-              <span class="zoom-chip">크게 보기 +</span>
-            </button>
-          </article>
-        </div>
+              <div class="actions">
+                <a class="btn btn-primary" href="../documents/overgrowth.pdf" target="_blank" rel="noopener">원본 PDF 열기 ↗</a>
+                <a class="btn btn-outline" href="../documents/overgrowth.pdf" download>PDF 다운로드 ↓</a>
+              </div>
+            </section>
 
-        <section class="case-end">
-          <div>
-            <h2>과성장 보스와 카드 선택</h2>
-            <p>22쪽 전체 분석서 · 보스 3종별 덱 비교 및 전투 결과 수록</p>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="../documents/overgrowth.pdf" target="_blank" rel="noopener">PDF 열기 ↗</a>
-            <a class="btn btn-outline" href="../documents/overgrowth.pdf" download>다운로드 ↓</a>
-          </div>
-        </section>
-
-        <nav class="case-nav" aria-label="다른 프로젝트">
-          <a href="masquerader.html">
-            <small>이전 프로젝트</small>
-            <strong>← 가면술사</strong>
-          </a>
-          <a class="next" href="strategic-complexity.html">
-            <small>다음 프로젝트</small>
-            <strong>전략적 복잡성과 불쾌감의 경계 →</strong>
-          </a>
-        </nav>
+            <nav class="case-nav" aria-label="다른 프로젝트">
+              <a href="masquerader.html">
+                <small>이전 프로젝트</small>
+                <strong>← 가면술사</strong>
+              </a>
+              <a class="next" href="strategic-complexity.html">
+                <small>다음 프로젝트</small>
+                <strong>전략적 복잡성과 불쾌감의 경계 →</strong>
+              </a>
+            </nav>
+          </section>
+        </article>
       </div>
     </section>
   </main>
@@ -151,11 +312,11 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <strong>임지우</strong>
-        <span>게임기획 포트폴리오 · 콘텐츠 · 전투 · 시스템</span>
+        <span>게임기획 포트폴리오 · 과성장 보스와 카드 선택</span>
       </div>
       <div class="footer-links">
-        <a href="../index.html#projects">프로젝트</a>
-        <a href="../index.html#documents">기획서 목록</a>
+        <a href="sts.html">Slay The Spire 목록</a>
+        <a href="../index.html">포트폴리오 홈</a>
         <a href="#top">맨 위로 ↑</a>
       </div>
     </div>

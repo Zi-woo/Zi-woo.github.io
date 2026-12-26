@@ -225,4 +225,23 @@
       if (e.key === "ArrowRight") showSlide(currentIdx + 1);
     });
   }
+
+  /* 6. Card Catalog Rarity Filter (Masquerader full 50-card table) */
+  const filterBtns = Array.from(document.querySelectorAll(".webdoc-filter-btn[data-filter]"));
+  const catalogRows = Array.from(document.querySelectorAll("tr[data-rarity]"));
+  if (filterBtns.length > 0 && catalogRows.length > 0) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        catalogRows.forEach((row) => {
+          row.hidden = target !== "all" && row.dataset.rarity !== target;
+        });
+      });
+    });
+  }
 })();
