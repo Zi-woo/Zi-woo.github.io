@@ -2230,6 +2230,237 @@ table.webdoc-table th.left {
 .pill-rarity.is-uncommon { background: #dfecee; color: #1f5358; }
 .pill-rarity.is-rare { background: #f4e6cf; color: #875817; }
 
+/* 50-Card Interactive 3D Flippable Gallery (Masquerader) */
+.card-gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 20px;
+}
+
+.card-gallery-toolbar .webdoc-filter-bar {
+  margin: 0;
+}
+
+.flip-all-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.flip-all-btn:hover {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.card-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gcard-slot {
+  perspective: 1100px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gcard-slot[hidden] {
+  display: none !important;
+}
+
+.gcard-flip {
+  position: relative;
+  width: 100%;
+  height: 368px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: left;
+  font: inherit;
+}
+
+.gcard-flip:hover {
+  transform: translateY(-3px);
+}
+
+.gcard-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.gcard-flip.is-flipped:hover {
+  transform: rotateY(180deg) translateY(-3px);
+}
+
+.gcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: #fffdf9;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(21, 27, 29, 0.09);
+  transition: box-shadow 0.2s ease;
+}
+
+.gcard-flip:hover .gcard-face {
+  box-shadow: 0 14px 30px rgba(21, 27, 29, 0.15);
+}
+
+/* Front: thick top bar (rust); Back: thick bottom bar (teal) */
+.gcard-face-front {
+  border: 2px solid var(--rust);
+  border-top-width: 8px;
+  border-bottom-width: 2px;
+}
+
+.gcard-face-back {
+  transform: rotateY(180deg);
+  border: 2px solid var(--teal);
+  border-top-width: 2px;
+  border-bottom-width: 8px;
+}
+
+/* Single-sided Power card (uniform border, no flip bar) */
+.gcard-static {
+  position: relative;
+  width: 100%;
+  height: 368px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: #fffcf5;
+  border: 2px solid #9e7830;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(21, 27, 29, 0.08);
+}
+
+.gcard-head {
+  padding: 10px 12px 6px;
+}
+
+.gcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gcard-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gcard-cost {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.gcard-face-front .gcard-cost { color: var(--rust); }
+.gcard-face-back .gcard-cost { color: var(--teal); }
+.gcard-static .gcard-cost { color: #8c6318; }
+
+.gcard-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gcard-sub {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.gcard-face-front .gcard-type { color: var(--rust); }
+.gcard-face-back .gcard-type { color: var(--teal); }
+.gcard-static .gcard-type { color: #8c6318; }
+
+.gcard-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-subtle);
+}
+
+.gcard-art {
+  margin: 0 10px;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 512 / 310;
+  background: #1a181a;
+  flex-shrink: 0;
+}
+
+.gcard-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gcard-effect {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.gcard-upgrade {
+  padding: 6px 10px 9px;
+  border-top: 1px dashed rgba(30, 37, 39, 0.14);
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-subtle);
+}
+
+@media (max-width: 1100px) {
+  .card-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .card-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gcard-flip,
+  .gcard-static {
+    height: 356px;
+  }
+}
+
 @media (max-width: 960px) {
   .webdoc-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -2252,7 +2483,8 @@ table.webdoc-table th.left {
   .site-header,
   .webdoc-toc,
   .case-nav,
-  .webdoc-filter-bar {
+  .webdoc-filter-bar,
+  .flip-all-btn {
     display: none !important;
   }
   .webdoc-layout {

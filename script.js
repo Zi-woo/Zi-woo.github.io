@@ -226,10 +226,37 @@
     });
   }
 
-  /* 6. Card Catalog Rarity Filter (Masquerader full 50-card table) */
+  /* 6. Masquerader 50-Card Interactive 3D Flip Gallery & Filter */
   const filterBtns = Array.from(document.querySelectorAll(".webdoc-filter-btn[data-filter]"));
-  const catalogRows = Array.from(document.querySelectorAll("tr[data-rarity]"));
-  if (filterBtns.length > 0 && catalogRows.length > 0) {
+  const gallerySlots = Array.from(document.querySelectorAll(".gcard-slot[data-rarity]"));
+  const flipCards = Array.from(document.querySelectorAll(".gcard-flip"));
+  const flipAllBtn = document.getElementById("flip-all-cards-btn");
+
+  if (flipCards.length > 0) {
+    flipCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const next = !card.classList.contains("is-flipped");
+        card.classList.toggle("is-flipped", next);
+        card.setAttribute("aria-pressed", String(next));
+      });
+    });
+  }
+
+  if (flipAllBtn && flipCards.length > 0) {
+    let allBack = false;
+    flipAllBtn.addEventListener("click", () => {
+      allBack = !allBack;
+      flipCards.forEach((card) => {
+        card.classList.toggle("is-flipped", allBack);
+        card.setAttribute("aria-pressed", String(allBack));
+      });
+      flipAllBtn.textContent = allBack
+        ? "모든 양면 카드 앞면으로 ↻"
+        : "모든 양면 카드 뒷면으로 ↻";
+    });
+  }
+
+  if (filterBtns.length > 0 && gallerySlots.length > 0) {
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.filter;
@@ -238,8 +265,14 @@
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", String(active));
         });
-        catalogRows.forEach((row) => {
-          row.hidden = target !== "all" && row.dataset.rarity !== target;
+        gallerySlots.forEach((slot) => {
+          if (target === "all") {
+            slot.hidden = false;
+          } else if (target === "power") {
+            slot.hidden = slot.dataset.power !== "true";
+          } else {
+            slot.hidden = slot.dataset.rarity !== target;
+          }
         });
       });
     });

@@ -332,90 +332,1311 @@
             </div>
           </section>
 
-          <!-- 05: FULL 50-CARD CATALOG -->
+          <!-- 05: FULL 50-CARD INTERACTIVE 3D FLIP GALLERY -->
           <section id="s5" class="webdoc-section">
-            <h2>05. 전용 보상 카드 50종 전체 목록</h2>
-            <p>기획서 18~33쪽에 수록된 전용 보상 카드 50종(일반 18 · 고급 22 · 희귀 10) 전체 표다. 아래 버튼으로 등급별 필터링할 수 있다.</p>
+            <h2>05. 전용 보상 카드 50종 전체 도감</h2>
+            <p>기획서 18~33쪽에 수록된 전용 보상 카드 50종(양면 42종 · 단면 파워 8종) 전체입니다. 양면 카드는 <strong>카드를 클릭하면 앞면(상단 굵은 선)과 뒷면(하단 굵은 선)이 바로 뒤집히며</strong>, 우측 버튼으로 전체 카드를 한꺼번에 뒤집어 비교할 수도 있습니다.</p>
 
-            <div class="webdoc-filter-bar" role="group" aria-label="카드 등급 필터">
-              <button type="button" class="webdoc-filter-btn is-active" aria-pressed="true" data-filter="all">전체 50종</button>
-              <button type="button" class="webdoc-filter-btn" aria-pressed="false" data-filter="common">일반 18종</button>
-              <button type="button" class="webdoc-filter-btn" aria-pressed="false" data-filter="uncommon">고급 22종</button>
-              <button type="button" class="webdoc-filter-btn" aria-pressed="false" data-filter="rare">희귀 10종</button>
+            <div class="card-gallery-toolbar">
+              <div class="webdoc-filter-bar" role="group" aria-label="카드 등급 필터">
+                <button type="button" class="webdoc-filter-btn is-active" aria-pressed="true" data-filter="all">전체 50종</button>
+                <button type="button" class="webdoc-filter-btn" aria-pressed="false" data-filter="common">일반 18종</button>
+                <button type="button" class="webdoc-filter-btn" aria-pressed="false" data-filter="uncommon">고급 22종</button>
+                <button type="button" class="webdoc-filter-btn" aria-pressed="false" data-filter="rare">희귀 10종</button>
+                <button type="button" class="webdoc-filter-btn" aria-pressed="false" data-filter="power">단면 파워 8종</button>
+              </div>
+              <button type="button" id="flip-all-cards-btn" class="flip-all-btn">모든 양면 카드 뒷면으로 ↻</button>
             </div>
 
-            <div class="webdoc-table-wrap">
-              <table class="webdoc-table">
-                <thead>
-                  <tr>
-                    <th>등급</th>
-                    <th>카드명</th>
-                    <th class="left">앞면 (또는 단면 파워)</th>
-                    <th class="left">뒷면</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- 일반 18종 -->
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>희극과 비극</strong></td><td class="left">[1 공격] 피해 10 (강화 13)</td><td class="left">[1 스킬] 방어도 9 (강화 12)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>재빠른 인사</strong></td><td class="left">[0 공격] 피해 4 (강화 6)</td><td class="left">[1 공격] 피해 9 (강화 12)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>독백과 합창</strong></td><td class="left">[1 공격] 피해 11 (강화 14)</td><td class="left">[1 공격] 모든 적 피해 6 (강화 8)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>잔향 맞추기</strong></td><td class="left">[1 스킬] 방어도 4, 다른 양면 1장 반전 (강화 방어 6)</td><td class="left">[1 공격] 피해 4, 다른 양면 1장 반전 (강화 피해 6)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>관객 인사</strong></td><td class="left">[1 스킬] 방어도 6, 카드 1장 드로우 (강화 방어 9)</td><td class="left">[1 공격] 피해 7, 카드 1장 드로우 (강화 피해 10)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>발소리</strong></td><td class="left">[1 공격] 피해 5를 2번 (강화 6×2)</td><td class="left">[1 공격] 피해 8, 취약 1 (강화 피해 11)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>장막 걷기</strong></td><td class="left">[1 스킬] 방어도 7, 손의 다른 카드 1장 버림 (강화 방어 10)</td><td class="left">[1 스킬] 방어도 5, 카드 1장 드로우 (강화 방어 8)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>낮은 자세</strong></td><td class="left">[1 스킬] 방어도 9 (강화 12)</td><td class="left">[1 스킬] 방어도 5, 적에게 약화 1 (강화 방어 8)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>삐걱이는 바닥</strong></td><td class="left">[1 공격] 피해 8, 앞면 우세면 피해 +3 (강화 기본 11)</td><td class="left">[1 스킬] 방어도 7, 뒷면 우세면 방어도 +3 (강화 기본 10)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>어두운 객석</strong></td><td class="left">[1 공격] 모든 적 피해 6 (강화 8)</td><td class="left">[1 스킬] 방어도 8, 적 하나에 약화 1 (강화 방어 10)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>엇갈린 발걸음</strong></td><td class="left">[1 공격] 피해 7, 균형이면 카드 1장 드로우 (강화 피해 10)</td><td class="left">[1 스킬] 방어도 6, 균형이면 카드 1장 드로우 (강화 방어 9)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>소품 점검</strong></td><td class="left">[0 스킬] 방어도 3 (강화 5)</td><td class="left">[1 스킬] 방어도 8, 다음 턴 방어도 2 (강화 현재 11)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>가벼운 분장</strong></td><td class="left">[0 스킬] 방어도 3, 다른 양면 1장 반전, 소멸 (강화 방어 5)</td><td class="left">[0 공격] 피해 5, 다른 양면 1장 반전, 소멸 (강화 피해 7)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>출입구 수비</strong></td><td class="left">[1 공격] 피해 9 (강화 12)</td><td class="left">[1 스킬] 방어도 7, 방어도가 없는 적 하나에 피해 3 (강화 방어 10)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>무대 뒤편</strong></td><td class="left">[1 스킬] 방어도 7, 뽑을 더미 맨 위 2장 중 1장 버림 (강화 방어 10)</td><td class="left">[1 스킬] 방어도 6, 다음 턴 카드 1장 추가 드로우 (강화 방어 9)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>막실의 횃불</strong></td><td class="left">[2 공격] 피해 17 (강화 21)</td><td class="left">[2 공격] 모든 적 피해 11 (강화 14)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>뒤따르는 박수</strong></td><td class="left">[1 공격] 피해 8, 이번 턴 반전했다면 피해 +4 (강화 기본 11)</td><td class="left">[1 스킬] 방어도 7, 이번 턴 반전했다면 방어도 +4 (강화 기본 10)</td></tr>
-                  <tr data-rarity="common"><td><span class="pill-rarity is-common">일반</span></td><td><strong>완급 조절</strong></td><td class="left">[1 스킬] 방어도 7, 손의 카드 1장 이번 턴 보존 (강화 방어 10)</td><td class="left">[1 공격] 피해 8, 반전될 때 이번 턴 첫 1회 드로우 1 (강화 피해 11)</td></tr>
-
-                  <!-- 고급 양면 18종 -->
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>속성 분장</strong></td><td class="left">[1 스킬] 방어도 3, 손의 다른 양면 최대 2장 반전 (강화 방어 5)</td><td class="left">[1 공격] 피해 6, 다른 양면 1장 반전 (강화 피해 9)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>장막 뒤 교환</strong></td><td class="left">[1 스킬] 드로우 2, 그중 비고정 양면 1장 반전, 소멸 (강화 드로우 3)</td><td class="left">[1 스킬] 방어도 8, 손의 비고정 모든 양면 반전, 소멸 (강화 방어 11)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>방향 지시</strong></td><td class="left">[1 스킬] 방어도 5, 다른 양면 1장 반전 (강화 방어 7)</td><td class="left">[1 스킬] 방어도 4, 반전 1, 뒷면 우세면 방어도 +3 (강화 기본 6)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>거짓과 진실</strong></td><td class="left">[0 스킬] 방어도 2, 반전될 때 에너지 1, 소멸 (강화 방어 5)</td><td class="left">[0 스킬] 드로우 1, 다른 양면 1장 이번 턴 보존, 소멸 (강화 드로우 2)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>분장실 열쇠</strong></td><td class="left">[1 공격] 피해 6, 버린 더미 양면 1장 손으로, 소멸 (강화 피해 9)</td><td class="left">[1 스킬] 방어도 7, 버린 더미 양면 1장 뽑을 맨 위로 (강화 방어 10)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>속삭이는 가면</strong></td><td class="left">[1 공격] 피해 7, 반전될 때 방어도 2 (강화 기본 피해 10)</td><td class="left">[1 스킬] 방어도 7, 반전될 때 최저 체력 적에게 피해 6 (강화 10 / 반전 8)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>양분된 무대</strong></td><td class="left">[1 공격] 모든 적 피해 6, 균형이면 피해 +7 (강화 기본 8, 합계 15)</td><td class="left">[1 스킬] 방어도 6, 균형이면 방어도 +6 (강화 기본 8, 합계 14)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>가장자리 연기</strong></td><td class="left">[1 공격] 피해 8, 앞면 우세면 취약 2 (강화 피해 11)</td><td class="left">[1 스킬] 방어도 8, 뒷면 우세면 약화 2 (강화 방어 11)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>반쪽 박자</strong></td><td class="left">[1 공격] 피해 7, 뒷면 우세면 다음 턴 드로우 1 (강화 피해 10)</td><td class="left">[1 공격] 피해 7, 앞면 우세면 피해 +5 (강화 기본 10)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>가면끈</strong></td><td class="left">[2 스킬] 방어도 6, 다른 양면 1장 현재 면 고정, 소멸 (강화 비용 1)</td><td class="left">[2 스킬] 방어도 9, 다른 뒷면 1장 고정, 소멸 (강화 비용 1)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>받침대</strong></td><td class="left">[1 스킬] 방어도 7, 고정된 양면 최대 2장 이번 턴 보존 (강화 방어 10)</td><td class="left">[1 공격] 피해 6, 손에 고정된 양면이 있으면 피해 +7 (강화 기본 9)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>독무의 환호</strong></td><td class="left">[1 공격] 피해 7, 고정된 공격을 이미 썼다면 피해 +6 (강화 기본 10)</td><td class="left">[1 스킬] 방어도 7, 고정된 스킬을 이미 썼다면 방어도 +6 (강화 기본 10)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>마지막 대기표</strong></td><td class="left">[1 스킬] 방어도 6, 뽑을 맨 위 3장 중 고정 1장 손으로 (강화 방어 9)</td><td class="left">[1 공격] 피해 8, 손의 카드 1장을 뽑을 맨 위로 (강화 피해 11)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>빛과 그림자</strong></td><td class="left">[1 공격] 피해 7, 균형이면 취약 2 (강화 피해 10)</td><td class="left">[1 스킬] 방어도 7, 균형이면 다음 턴 방어도 6 (강화 방어 10)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>은빛 가면</strong></td><td class="left">[2 공격] 피해 19, 이 카드를 고정했다면 취약 1 추가 (강화 피해 24)</td><td class="left">[1 스킬] 방어도 5 (강화 7)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>뒤틀린 왕관</strong></td><td class="left">[1 공격] 피해 18 (강화 22)</td><td class="left">[1 스킬] 방어도 4, 자신에게 취약 1 (강화 방어 7)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>빈 왕좌</strong></td><td class="left">[2 스킬] 방어도 19 (강화 24)</td><td class="left">[1 공격] 피해 5, 자신에게 약화 1 (강화 피해 8)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급</span></td><td><strong>두 번째 막</strong></td><td class="left">[1 스킬] 방어도 8, 다음 턴 손의 첫 비고정 양면 반전 (강화 방어 11)</td><td class="left">[1 공격] 피해 7, 앞면 우세면 피해 +5 (강화 기본 10)</td></tr>
-
-                  <!-- 고급 단면 파워 4종 -->
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급 파워</span></td><td><strong>연기 숙련</strong></td><td class="left">[2 단면 파워] 카드를 반전할 때마다 에너지 1 획득 (강화 비용 1)</td><td class="left">— (단면 파워)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급 파워</span></td><td><strong>정돈된 객석</strong></td><td class="left">[1 단면 파워] 턴 시작 기본 드로우 후 균형이면 방어도 5 (강화 8)</td><td class="left">— (단면 파워)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급 파워</span></td><td><strong>전담 소품 담당</strong></td><td class="left">[1 단면 파워] 매 턴 처음 고정된 양면 직접 사용 시 방어도 4 (강화 6)</td><td class="left">— (단면 파워)</td></tr>
-                  <tr data-rarity="uncommon"><td><span class="pill-rarity is-uncommon">고급 파워</span></td><td><strong>막간 리허설</strong></td><td class="left">[1 단면 파워] 기본 드로우 후 손에 고정된 양면 있으면 드로우 1 (강화 비용 0)</td><td class="left">— (단면 파워)</td></tr>
-
-                  <!-- 희귀 양면 6종 -->
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀</span></td><td><strong>검은 리본</strong></td><td class="left">[1 스킬] 방어도 7, 다른 앞면 1장 고정, 소멸 (강화 방어 10)</td><td class="left">[1 스킬] 방어도 7, 다른 뒷면 1장 고정, 소멸 (강화 방어 10)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀</span></td><td><strong>다섯 걸음의 침묵</strong></td><td class="left">[2 공격] 피해 22, 앞면 우세면 피해 +8 (강화 기본 27)</td><td class="left">[2 스킬] 방어도 16, 뒷면 우세면 다음 턴 방어도 8 (강화 기본 20)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀</span></td><td><strong>쌍가면의 판결</strong></td><td class="left">[2 공격] 모든 적 피해 11, 균형이면 1회 추가 적용 (강화 타격당 14)</td><td class="left">[2 스킬] 방어도 10, 균형이면 방어도 +10 및 드로우 1 (강화 기본 14)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀</span></td><td><strong>객석의 장막</strong></td><td class="left">[1 스킬] 방어도 8, 비고정 손패 전체 반전, 소멸 (강화 방어 12)</td><td class="left">[1 공격] 모든 적 피해 7, 비고정 손패 전체 반전, 소멸 (강화 피해 10)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀</span></td><td><strong>붉은 피날레</strong></td><td class="left">[2 공격] 모든 적 피해 23 (강화 28)</td><td class="left">[2 스킬] 방어도 5 (강화 9)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀</span></td><td><strong>주연 교체</strong></td><td class="left">[2 스킬] 방어도 6, 다른 양면 1장 반전 후 고정, 소멸 (강화 비용 1)</td><td class="left">[2 스킬] 방어도 13, 다른 양면 1장 현재 면 고정, 소멸 (강화 비용 1)</td></tr>
-
-                  <!-- 희귀 단면 파워 4종 -->
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀 파워</span></td><td><strong>이중인격</strong></td><td class="left">[2 단면 파워] 카드를 반전할 때마다 카드 1장 드로우 (강화 비용 1)</td><td class="left">— (단면 파워)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀 파워</span></td><td><strong>관객의 숨결</strong></td><td class="left">[2 단면 파워] 매 턴 첫 균형 보너스 발동 시 모든 적 피해 5 (강화 비용 1)</td><td class="left">— (단면 파워)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀 파워</span></td><td><strong>무대의 주인</strong></td><td class="left">[2 단면 파워] 매 턴 첫 고정 카드 직접 사용 시 공격이면 광역 4, 스킬이면 방어 4 (강화 6)</td><td class="left">— (단면 파워)</td></tr>
-                  <tr data-rarity="rare"><td><span class="pill-rarity is-rare">희귀 파워</span></td><td><strong>암전의 박수</strong></td><td class="left">[1 단면 파워] 매 턴 다른 양면 카드를 뒤집은 직접 사용이 두 번째가 되면 방어도 6 (강화 9)</td><td class="left">— (단면 파워)</td></tr>
-                </tbody>
-              </table>
+            <div class="card-gallery-grid">
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="희극과 비극 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">희극과 비극</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-01.jpg" alt="희극과 비극 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 10 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 10→13</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">희극과 비극</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-01.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 9 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 9→12</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="재빠른 인사 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">0</span><span class="gcard-name">재빠른 인사</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-02.jpg" alt="재빠른 인사 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 4 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 4→6</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">재빠른 인사</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-02.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 9 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 9→12</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="독백과 합창 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">독백과 합창</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-03.jpg" alt="독백과 합창 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 11 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 11→14</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">독백과 합창</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-03.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">모든 적에게 피해를 6 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 광역 피해 6→8</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="잔향 맞추기 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">잔향 맞추기</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-04.jpg" alt="잔향 맞추기 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 4 얻습니다. 다른 양면 카드 1장을 반전할 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 4→6</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">잔향 맞추기</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-04.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 4 줍니다. 다른 양면 카드 1장을 반전할 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 4→6</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="관객 인사 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">관객 인사</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-05.jpg" alt="관객 인사 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 6 얻습니다. 카드 1장을 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 6→9</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">관객 인사</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-05.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 카드 1장을 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="발소리 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">발소리</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-06.jpg" alt="발소리 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해 5를 2번 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 타격당 피해 5→6</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">발소리</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-06.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 8 줍니다. 취약 1을 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 8→11</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="장막 걷기 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">장막 걷기</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-07.jpg" alt="장막 걷기 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 손의 다른 카드 1장을 버릴 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">장막 걷기</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-07.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 5 얻습니다. 카드 1장을 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 5→8</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="낮은 자세 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">낮은 자세</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-08.jpg" alt="낮은 자세 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 9 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 9→12</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">낮은 자세</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-08.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 5 얻습니다. 적에게 약화 1을 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 5→8</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="삐걱이는 바닥 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">삐걱이는 바닥</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-09.jpg" alt="삐걱이는 바닥 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 8 줍니다. 앞면 우세면 피해 3을 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 8→11</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">삐걱이는 바닥</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-09.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 뒷면 우세면 방어도 3을 추가로 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="어두운 객석 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">어두운 객석</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-10.jpg" alt="어두운 객석 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">모든 적에게 피해를 6 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 광역 피해 6→8</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">어두운 객석</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-10.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 8 얻습니다. 적 하나에 약화 1을 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 8→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="엇갈린 발걸음 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">엇갈린 발걸음</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-11.jpg" alt="엇갈린 발걸음 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 균형이면 카드 1장을 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">엇갈린 발걸음</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-11.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 6 얻습니다. 균형이면 카드 1장을 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 6→9</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="소품 점검 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">0</span><span class="gcard-name">소품 점검</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-12.jpg" alt="소품 점검 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 3 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 3→5</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">소품 점검</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-12.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 8 얻습니다. 다음 턴 방어도 2를 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 현재 방어도 8→11</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="가벼운 분장 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">0</span><span class="gcard-name">가벼운 분장</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-13.jpg" alt="가벼운 분장 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 3 얻습니다. 다른 양면 카드 1장을 반전할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 방어도 3→5</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">0</span><span class="gcard-name">가벼운 분장</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-13.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 5 줍니다. 다른 양면 카드 1장을 반전할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 피해 5→7</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="출입구 수비 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">출입구 수비</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-14.jpg" alt="출입구 수비 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 9 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 9→12</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">출입구 수비</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-14.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 방어도가 없는 적 한 명에게 피해 3을 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="무대 뒤편 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">무대 뒤편</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-15.jpg" alt="무대 뒤편 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 뽑을 카드 더미 맨 위 2장 중 1장을 골라 버릴 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">무대 뒤편</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-15.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 6 얻습니다. 다음 턴 카드 1장을 더 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 6→9</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="막실의 횃불 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">막실의 횃불</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-16.jpg" alt="막실의 횃불 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 17 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 단일 피해 17→21</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">막실의 횃불</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-16.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">모든 적에게 피해를 11 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 광역 피해 11→14</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="뒤따르는 박수 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">뒤따르는 박수</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-17.jpg" alt="뒤따르는 박수 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 8 줍니다. 이번 턴에 카드를 반전했다면 피해 4를 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 8→11</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">뒤따르는 박수</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-17.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 이번 턴에 카드를 반전했다면 방어도 4를 추가로 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="common" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="완급 조절 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">완급 조절</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-18.jpg" alt="완급 조절 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 손의 카드 1장을 이번 턴 보존할 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">완급 조절</span></span>
+                        <span class="pill-rarity is-common">일반</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-18.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 8 줍니다. 반전될 때 이번 턴 처음 1회에 한해 카드 1장을 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 8→11</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="속성 분장 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">속성 분장</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-19.jpg" alt="속성 분장 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 3 얻습니다. 손의 다른 양면 카드 중 최대 2장을 선택해 반전합니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 3→5</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">속성 분장</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-19.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 6 줍니다. 다른 양면 카드 1장을 반전할 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 6→9</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="장막 뒤 교환 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">장막 뒤 교환</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-20.jpg" alt="장막 뒤 교환 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">카드 2장을 뽑습니다. 그중 고정되지 않은 양면 카드 1장을 반전할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 드로우 2→3장</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">장막 뒤 교환</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-20.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 8 얻습니다. 현재 손에 있는 고정되지 않은 모든 양면 카드를 반전합니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 방어도 8→11</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="방향 지시 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">방향 지시</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-21.jpg" alt="방향 지시 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 5 얻습니다. 다른 양면 카드 1장을 반전할 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 5→7</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">방향 지시</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-21.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 4 얻습니다. 다른 양면 카드 1장을 반전할 수 있습니다. 사용 직전 뒷면 우세면 방어도 3을 추가로 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 4→6</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="거짓과 진실 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">0</span><span class="gcard-name">거짓과 진실</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-22.jpg" alt="거짓과 진실 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 2 얻습니다. 반전될 때 에너지 1을 얻습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 방어도 2→5</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">0</span><span class="gcard-name">거짓과 진실</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-22.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">카드 1장을 뽑습니다. 손의 다른 양면 카드 1장을 이번 턴 보존할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 드로우 1→2장</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="분장실 열쇠 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">분장실 열쇠</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-23.jpg" alt="분장실 열쇠 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 6 줍니다. 버린 더미에서 양면 카드 1장을 손으로 가져올 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 피해 6→9</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">분장실 열쇠</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-23.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 버린 더미에서 양면 카드 1장을 뽑을 더미 맨 위에 놓을 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="속삭이는 가면 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">속삭이는 가면</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-24.jpg" alt="속삭이는 가면 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 반전될 때 방어도 2를 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">속삭이는 가면</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-24.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 반전될 때 가장 체력이 낮은 적에게 피해 6을 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 방어 7→10 · 반전 피해 6→8</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="양분된 무대 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">양분된 무대</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-25.jpg" alt="양분된 무대 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">모든 적에게 피해를 6 줍니다. 균형이면 모든 적에게 피해 7을 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 6→8 (균형 13→15)</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">양분된 무대</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-25.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 6 얻습니다. 균형이면 방어도 6을 추가로 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 6→8 (균형 12→14)</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="가장자리 연기 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">가장자리 연기</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-26.jpg" alt="가장자리 연기 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 8 줍니다. 앞면 우세면 취약 2를 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 8→11</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">가장자리 연기</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-26.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 8 얻습니다. 뒷면 우세면 약화 2를 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 8→11</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="반쪽 박자 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">반쪽 박자</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-27.jpg" alt="반쪽 박자 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 뒷면 우세면 다음 턴 카드 1장을 더 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">반쪽 박자</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-27.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 앞면 우세면 피해 5를 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="가면끈 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">가면끈</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-28.jpg" alt="가면끈 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 6 얻습니다. 다른 양면 카드 1장을 현재 면으로 고정할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 비용 2→1</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">가면끈</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-28.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 9 얻습니다. 다른 양면 카드 중 뒷면인 1장을 고정할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 비용 2→1</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="받침대 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">받침대</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-29.jpg" alt="받침대 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 고정된 양면 카드 최대 2장을 이번 턴 보존합니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">받침대</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-29.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 6 줍니다. 사용 직전 손에 고정된 양면 카드가 있으면 피해 7을 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 6→9</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="독무의 환호 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">독무의 환호</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-30.jpg" alt="독무의 환호 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 이번 턴에 고정된 공격 카드를 이미 사용했다면 피해 6을 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">독무의 환호</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-30.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 이번 턴에 고정된 스킬 카드를 이미 사용했다면 방어도 6을 추가로 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="마지막 대기표 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">마지막 대기표</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-31.jpg" alt="마지막 대기표 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 6 얻습니다. 뽑을 더미 맨 위 3장 중 고정된 카드 1장을 손에 가져올 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 6→9</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">마지막 대기표</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-31.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 8 줍니다. 손의 카드 1장을 뽑을 더미 맨 위에 놓을 수 있습니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 8→11</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="빛과 그림자 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">빛과 그림자</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-32.jpg" alt="빛과 그림자 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 균형이면 적에게 취약 2를 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">빛과 그림자</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-32.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 균형이면 다음 턴 방어도 6을 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="은빛 가면 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">은빛 가면</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-33.jpg" alt="은빛 가면 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 19 줍니다. 이 카드를 고정했다면 취약 1을 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 19→24</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">은빛 가면</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-33.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 5 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 5→7</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="뒤틀린 왕관 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">뒤틀린 왕관</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-34.jpg" alt="뒤틀린 왕관 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 18 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 18→22</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">뒤틀린 왕관</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-34.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 4 얻습니다. 자신에게 취약 1을 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 4→7</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="빈 왕좌 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">빈 왕좌</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-35.jpg" alt="빈 왕좌 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 19 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 19→24</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">빈 왕좌</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-35.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 5 줍니다. 자신에게 약화 1을 부여합니다.</span>
+                    <span class="gcard-upgrade">강화: 피해 5→8</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="두 번째 막 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">두 번째 막</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-36.jpg" alt="두 번째 막 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 8 얻습니다. 다음 턴에 손의 고정되지 않은 첫 양면 카드 한 장을 왼쪽부터 반전합니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 8→11</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">두 번째 막</span></span>
+                        <span class="pill-rarity is-uncommon">고급</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-36.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 7 줍니다. 앞면 우세면 피해 5를 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">연기 숙련</span></span>
+                      <span class="pill-rarity is-uncommon">고급</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-37.jpg" alt="연기 숙련 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">카드를 반전할 때마다 에너지 1을 얻습니다.</div>
+                  <div class="gcard-upgrade">강화: 비용 2→1</div>
+                </div>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">정돈된 객석</span></span>
+                      <span class="pill-rarity is-uncommon">고급</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-38.jpg" alt="정돈된 객석 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">턴 시작의 기본 드로우를 마친 뒤 손패가 균형이면 방어도 5를 얻습니다.</div>
+                  <div class="gcard-upgrade">강화: 방어도 5→8</div>
+                </div>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">전담 소품 담당</span></span>
+                      <span class="pill-rarity is-uncommon">고급</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-39.jpg" alt="전담 소품 담당 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">매 턴 처음 고정된 양면 카드를 직접 사용하면 방어도 4를 얻습니다.</div>
+                  <div class="gcard-upgrade">강화: 방어도 4→6</div>
+                </div>
+              </div>
+              <div class="gcard-slot" data-rarity="uncommon" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">막간 리허설</span></span>
+                      <span class="pill-rarity is-uncommon">고급</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-40.jpg" alt="막간 리허설 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">턴 시작의 기본 드로우를 마친 뒤 손에 고정된 양면 카드가 있으면 카드 1장을 더 뽑습니다.</div>
+                  <div class="gcard-upgrade">강화: 비용 1→0</div>
+                </div>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="검은 리본 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">검은 리본</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-41.jpg" alt="검은 리본 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 다른 양면 카드 중 앞면인 1장을 고정할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">검은 리본</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-41.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 7 얻습니다. 다른 양면 카드 중 뒷면인 1장을 고정할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 방어도 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="다섯 걸음의 침묵 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">다섯 걸음의 침묵</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-42.jpg" alt="다섯 걸음의 침묵 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">피해를 22 줍니다. 앞면 우세면 피해 8을 추가합니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 피해 22→27</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">다섯 걸음의 침묵</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-42.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 16 얻습니다. 뒷면 우세면 다음 턴 방어도 8을 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 16→20</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="쌍가면의 판결 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">쌍가면의 판결</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-43.jpg" alt="쌍가면의 판결 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">모든 적에게 피해를 11 줍니다. 균형이면 같은 효과를 한 번 더 적용합니다.</span>
+                    <span class="gcard-upgrade">강화: 타격당 피해 11→14</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">쌍가면의 판결</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-43.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 10 얻습니다. 균형이면 방어도 10을 추가로 얻고 카드 1장을 뽑습니다.</span>
+                    <span class="gcard-upgrade">강화: 기본 방어도 10→14</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="객석의 장막 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">객석의 장막</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-44.jpg" alt="객석의 장막 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 8 얻습니다. 고정되지 않은 모든 손패 양면 카드를 반전합니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 방어도 8→12</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">객석의 장막</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 공격</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-44.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">모든 적에게 피해를 7 줍니다. 고정되지 않은 모든 손패 양면 카드를 반전합니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 광역 피해 7→10</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="붉은 피날레 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">붉은 피날레</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 공격</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-45.jpg" alt="붉은 피날레 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">모든 적에게 피해를 23 줍니다.</span>
+                    <span class="gcard-upgrade">강화: 광역 피해 23→28</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">붉은 피날레</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-45.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 5 얻습니다.</span>
+                    <span class="gcard-upgrade">강화: 방어도 5→9</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="false">
+                <button type="button" class="gcard-flip" aria-pressed="false" aria-label="주연 교체 앞면과 뒷면 뒤집어 보기">
+                  <span class="gcard-face gcard-face-front">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">주연 교체</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">앞면 스킬</span><span class="gcard-hint">클릭해 뒷면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-46.jpg" alt="주연 교체 카드 아트워크" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 6 얻습니다. 손의 다른 양면 카드 1장을 반전한 뒤 그 면으로 고정할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 비용 2→1</span>
+                  </span>
+                  <span class="gcard-face gcard-face-back">
+                    <span class="gcard-head">
+                      <span class="gcard-top">
+                        <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">주연 교체</span></span>
+                        <span class="pill-rarity is-rare">희귀</span>
+                      </span>
+                      <span class="gcard-sub"><span class="gcard-type">뒷면 스킬</span><span class="gcard-hint">클릭해 앞면 ↻</span></span>
+                    </span>
+                    <span class="gcard-art"><img src="../assets/cards/card-46.jpg" alt="" loading="lazy"></span>
+                    <span class="gcard-effect">방어도를 13 얻습니다. 손의 다른 양면 카드 1장을 현재 면으로 고정할 수 있습니다. 소멸.</span>
+                    <span class="gcard-upgrade">강화: 비용 2→1</span>
+                  </span>
+                </button>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">이중인격</span></span>
+                      <span class="pill-rarity is-rare">희귀</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-47.jpg" alt="이중인격 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">카드를 반전할 때마다 카드 1장을 뽑습니다.</div>
+                  <div class="gcard-upgrade">강화: 비용 2→1</div>
+                </div>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">관객의 숨결</span></span>
+                      <span class="pill-rarity is-rare">희귀</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-48.jpg" alt="관객의 숨결 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">매 턴 처음 사용하는 균형 카드가 균형 보너스를 실제로 받으면 모든 적에게 피해 5를 줍니다.</div>
+                  <div class="gcard-upgrade">강화: 비용 2→1</div>
+                </div>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">2</span><span class="gcard-name">무대의 주인</span></span>
+                      <span class="pill-rarity is-rare">희귀</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-49.jpg" alt="무대의 주인 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">매 턴 처음 직접 사용하는 고정된 양면 카드가 공격이면 적 모두에게 피해 4를 주고, 스킬이면 방어도 4를 얻습니다.</div>
+                  <div class="gcard-upgrade">강화: 광역 피해 4→6 · 방어도 4→6</div>
+                </div>
+              </div>
+              <div class="gcard-slot" data-rarity="rare" data-power="true">
+                <div class="gcard-static">
+                  <div class="gcard-head">
+                    <div class="gcard-top">
+                      <span class="gcard-title-row"><span class="gcard-cost">1</span><span class="gcard-name">암전의 박수</span></span>
+                      <span class="pill-rarity is-rare">희귀</span>
+                    </div>
+                    <div class="gcard-sub"><span class="gcard-type">단면 파워</span><span class="gcard-hint">단면 유지</span></div>
+                  </div>
+                  <div class="gcard-art"><img src="../assets/cards/card-50.jpg" alt="암전의 박수 카드 아트워크" loading="lazy"></div>
+                  <div class="gcard-effect">매 턴 다른 양면 카드를 실제로 뒤집은 직접 카드 사용이 두 번째가 되면 방어도를 6 얻습니다.</div>
+                  <div class="gcard-upgrade">강화: 방어도 6→9</div>
+                </div>
+              </div>
             </div>
 
             <section class="case-end">
