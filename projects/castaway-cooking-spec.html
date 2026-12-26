@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 요리 시스템 기획서. 64종 식재료 조합 계산, 실제 조리 원리 기반 조리법 5종, 채점 공식, 140조합 및 5,000건 난이도 검증.">
+  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 요리 시스템 기획서. 64종 식재료 조합 계산, 조리법 5종, 난이도 3단계 정중앙 100점 채점 공식, 모구 시식 점수 및 전수 검증.">
   <meta name="theme-color" content="#f6efe2">
   <title>요리 시스템 기획서 | 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1619%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23f0c980%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
@@ -29,10 +29,10 @@
   <section class="spec-hero">
     <div class="container">
       <p class="section-kicker">SYSTEM DESIGN · 요리 시스템 기획서</p>
-      <h1>재료 성질 기반 요리 조합 &amp; AI 로봇 맛 평가 설계</h1>
+      <h1>재료 성질 기반 요리 조합 &amp; 모구 시식 채점 설계</h1>
       <p class="section-desc" style="max-width:740px;">
-        64종 식재료의 맛·향·분류와 실제 조리 원리를 반영한 조리법 5종·가공 3종이 맞물려 요리와 AI 로봇 평가로 이어지는 규칙,
-        그리고 140개 분류 조합 및 무작위 5,000건 난이도 검증 결과를 정리한 시스템 기획서입니다.
+        64종 식재료의 맛·향·분류와 조리법 5종·가공 3종이 맞물려 결과 요리와 모구의 시식 점수로 이어지는 규칙,
+        그리고 난이도별 정상 조합 풀 전수 검증 결과를 정리한 시스템 기획서입니다.
       </p>
     </div>
   </section>
@@ -44,9 +44,9 @@
         <li><a href="#s1">01. 조합 경우의 수와 설계 구조</a></li>
         <li><a href="#s2">02. 식재료 64종 · 조리 5종 · 가공 3종</a></li>
         <li><a href="#s3">03. 2단계 분류 조합 판정</a></li>
-        <li><a href="#s4">04. 채점 공식과 난이도 밸런스</a></li>
-        <li><a href="#s5">05. AI 로봇 맛 평가 구조</a></li>
-        <li><a href="#s6">06. 시뮬레이션 검증 결과</a></li>
+        <li><a href="#s4">04. 난이도별 채점 공식과 도달 검증</a></li>
+        <li><a href="#s5">05. 모구 시식 점수와 맛 평가 구조</a></li>
+        <li><a href="#s6">06. 140조합 및 시나리오 검증 결과</a></li>
       </ol>
     </aside>
 
@@ -80,14 +80,14 @@
         <div class="img-slot ratio-16-8">
           <span class="img-slot-badge">이미지 예정 · 시스템 구조 도식</span>
           <strong>407만 조합 → 성질·분류 2단계 판정 구조 흐름도</strong>
-          <span>식재료 투입(2~4개) → 분류 집합 매칭 → 조리 원리 보정 → 적정 맛 구간 채점 → AI 로봇 반응 출력</span>
+          <span>식재료 투입(2~4개) → 분류 집합 매칭 → 조리 보정 → 난이도별 정중앙 채점 → 모구 점수·평가 출력</span>
         </div>
 
         <div class="callout-note">
           <strong>적용한 3가지 설계 기준</strong><br>
-          ① <strong>분류 조합 판정</strong>: <code>사과+멧돼지</code>든 <code>산딸기+멧돼지</code>든 같은 <code>과일+육류+조리기</code> 규칙으로 <strong>과일소스 고기조림</strong>이 성립한다.<br>
-          ② <strong>적정 맛 구간과 과다 감점</strong>: 단순 하한선(≥) 대신 최적 구간과 과다 경계를 두어, 아무 재료나 많이 넣는 방식으로는 고득점을 얻을 수 없게 만든다.<br>
-          ③ <strong>내부 수치 비노출 + 자연어 평가</strong>: 플레이어 화면에 “단맛 부족” 같은 수치 게이지를 띄우지 않고, AI 로봇의 자연스러운 감상으로만 맛의 방향을 파악하게 한다.
+          ① <strong>분류 조합 판정</strong>: <code>사과+멧돼지</code>든 <code>야생 감귤+멧돼지</code>든 같은 <code>과일+육류+조리기</code> 규칙으로 <strong>과일소스 고기조림</strong>이 성립한다.<br>
+          ② <strong>정중앙 100점 &amp; 난이도 분리</strong>: 기본 요리는 직관적인 조합으로 100점을 노릴 수 있게 두고, 복합·고급 요리는 모든 핵심 맛이 적정 구간 정중앙에 맞고 복합 향까지 채워야 90~100점에 도달하도록 설계했다.<br>
+          ③ <strong>내부 수치 비노출 + 점수와 감상 피드백</strong>: 인게임 화면에 적정 맛 수치를 노출하지 않는 대신, 모구가 노래방 채점처럼 0~100점 점수와 자연스러운 한마디 평가를 함께 알려 준다.
         </div>
       </section>
 
@@ -95,7 +95,7 @@
       <section id="s2">
         <h2>02. 식재료 64종 · 조리법 5종 · 가공 3종</h2>
         <p>
-          무인도에서 얻을 수 있는 식재료 64종은 <strong>8개 분류(주재료 7종 + 약초·양념 1종)</strong>로 나뉘며, 각 재료는 <strong>맛 수치(단맛·짠맛·신맛·감칠맛·매운맛·쓴맛, 각 0~5)</strong>와 <strong>고유 향(15종)</strong>을 가진다.
+          무인도 식재료 64종은 <strong>8개 분류(주재료 7종 + 약초·양념 1종)</strong>로 나뉘며, 각 재료는 <strong>맛 수치(단맛·짠맛·신맛·감칠맛·매운맛·쓴맛, 각 0~5)</strong>와 <strong>고유 향(15종)</strong>을 가진다.
         </p>
 
         <div class="table-wrap">
@@ -111,11 +111,11 @@
               <tr><td><strong>어류·해산물</strong></td><td>10종</td><td class="left">은빛 전갱이 · 붉은 도미 · 바닷게 · 오징어 · 대왕 조개 · 생 다시마 · 민물 송어 · 계곡 민물새우 · 겨울 빙어 · 염장 전갱이</td></tr>
               <tr><td><strong>육류</strong></td><td>8종</td><td class="left">멧돼지 살코기 · 멧돼지 갈비 · 야생 꿩고기 · 산새 고기 · 토끼고기 · 들새 알 · 훈제 멧돼지 고기 · 염장 육포</td></tr>
               <tr><td><strong>곤충</strong></td><td>6종</td><td class="left">들판 메뚜기 · 야자 바구미 애벌레 · 참나무 굼벵이 · 바위 귀뚜라미 · 꿀개미 · 훈제 귀뚜라미</td></tr>
-              <tr><td><strong>과일</strong></td><td>9종</td><td class="left">야생 사과 · 산딸기 · 야생 감귤 · 코코넛 과육 · 야생 무화과 · 돌배 · 산자두 · 섬 바나나 · 발효 감귤식초</td></tr>
+              <tr><td><strong>과일</strong></td><td>9종</td><td class="left">야생 사과 · 산딸기 · 야생 감귤 · 코코넛 과육 · 야생 무화과 · 돌배 · 산자두 · 섬 바나나 · 감귤식초</td></tr>
               <tr><td><strong>채소·산나물</strong></td><td>9종</td><td class="left">쌉쌀한 산나물 · 야생 달래 · 동굴 뿌리 · 산 고사리 · 섬 양배추 · 야생 무 · 죽순 · 바닷가 갯나물 · 야생 마</td></tr>
               <tr><td><strong>버섯</strong></td><td>7종</td><td class="left">숲 갈색버섯 · 느타리버섯 · 동굴 흑버섯 · 소나무 송이 · 황금 송로 · 쓴 갓버섯 · 훈연 건버섯</td></tr>
               <tr><td><strong>곡물·견과</strong></td><td>6종</td><td class="left">야생 밀 반죽 · 야생 벼 · 도토리 묵가루 · 산밤 · 잣 · 야생 콩</td></tr>
-              <tr><td><strong>약초·양념</strong></td><td>9종</td><td class="left">바닷소금 · 동굴 암염 · 야생 벌꿀 · 야생 고추 · 산마늘 · 덖은 찻잎 · 야생 허브 · 섬 약초 뿌리 · 숙성 간장장</td></tr>
+              <tr><td><strong>약초·양념</strong></td><td>9종</td><td class="left">바닷소금 · 동굴 암염 · 야생 벌꿀 · 야생 고추 · 산마늘 · 덖은 찻잎 · 야생 허브 · 섬 약초 뿌리 · 간장</td></tr>
             </tbody>
           </table>
         </div>
@@ -126,47 +126,47 @@
           <span>재료 슬롯 2~4칸 투입, 조리법 5종 선택, 가공 변환 팝업 화면</span>
         </div>
 
-        <h3>조리법 5종 (실제 열전달·조리 현상 반영)</h3>
+        <h3>조리법 5종</h3>
         <div class="table-wrap">
           <table class="spec-table">
             <thead>
               <tr>
                 <th>조리법</th>
-                <th>조리 원리</th>
+                <th>시설</th>
                 <th class="left">맛 · 향 수치 보정 규칙</th>
                 <th class="left">주의 · 리스크</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>굽기</strong><br><small>모닥불 석쇠</small></td>
-                <td>직화 · 건열</td>
-                <td class="left">단백질·버섯 포함 시 감칠맛 +2(마이야르) · 당분 있는 식물 단맛 +1(카라멜화) · 신맛 -1(열분해) · 불향 부여</td>
-                <td class="left">당분 과다(9+) 또는 잎채소만 직화 시 탄맛(쓴맛 +2) 발생</td>
+                <td><strong>굽기</strong></td>
+                <td>모닥불 석쇠</td>
+                <td class="left">어류·육류·곤충·버섯 감칠맛 +2 · 단맛 2 이상 식물 단맛 +1 · 신맛 -1 · 불향 추가</td>
+                <td class="left">단맛 10 이상이거나 채소만 구우면 탄맛(쓴맛 +2) 발생</td>
               </tr>
               <tr>
-                <td><strong>끓이기</strong><br><small>모닥불 냄비</small></td>
-                <td>습열 · 용출</td>
-                <td class="left">어류·육류·곤충·버섯 포함 시 감칠맛 +2(육수 우러남) · 짠맛 -1 · 매운맛 -1(수분 희석) · 쓴맛 -1(데침, 찻잎·약초 제외)</td>
-                <td class="left">간이 약한 재료만 끓이면 짠맛이 빠져 싱거워짐</td>
+                <td><strong>끓이기</strong></td>
+                <td>모닥불 냄비</td>
+                <td class="left">어류·육류·곤충·버섯 감칠맛 +2 · 짠맛 -1 · 매운맛 -1 · 쓴맛 -1 (찻잎·약초 제외)</td>
+                <td class="left">간이 약한 재료만 끓이면 짠맛이 줄어 싱거워짐</td>
               </tr>
               <tr>
-                <td><strong>조리기</strong><br><small>모닥불 냄비</small></td>
-                <td>약불 농축</td>
-                <td class="left">단맛 ≥ 2이면 단맛 +2 · 짠맛 ≥ 1이면 짠맛 +1(수분 증발 농축) · 어류/육류/버섯 감칠맛 +1 · 신맛 -1</td>
-                <td class="left">농축 폭이 커 당분·소금을 많이 넣으면 바로 과다 구간 초과</td>
+                <td><strong>조리기</strong></td>
+                <td>모닥불 냄비</td>
+                <td class="left">단맛 2 이상이면 +2 · 짠맛 1 이상이면 +1 · 어류·육류·버섯 감칠맛 +1 · 신맛 -1</td>
+                <td class="left">단맛·짠맛이 강하게 올라가 과다 구간을 넘기기 쉬움</td>
               </tr>
               <tr>
-                <td><strong>볶기</strong><br><small>납작 돌팬</small></td>
-                <td>고온 · 기름 코팅</td>
-                <td class="left">매운맛 ≥ 1이면 매운맛 +2(지용성 캡사이신 증폭) · 감칠맛 +1 · 쓴맛 ≥ 2이면 쓴맛 -1(기름 코팅으로 떫은맛 완화)</td>
+                <td><strong>볶기</strong></td>
+                <td>납작 돌팬</td>
+                <td class="left">매운맛 1 이상이면 +2 · 감칠맛 +1 · 쓴맛 2 이상이면 -1 (찻잎·약초 제외)</td>
                 <td class="left">매운 재료를 겹치면 매운맛 과다 감점이 크게 발생</td>
               </tr>
               <tr>
-                <td><strong>찌기</strong><br><small>대나무 찜기</small></td>
-                <td>간접 증기</td>
-                <td class="left">짠맛·매운맛·쓴맛 각 -1 완화 · 채소·과일·곡물 단맛 +1(자연 당도 상승) · 충돌 감점 20% 완화</td>
-                <td class="left">강한 간이나 불향 시너지가 필요한 요리에는 고득점 불리</td>
+                <td><strong>찌기</strong></td>
+                <td>대나무 찜기</td>
+                <td class="left">짠맛·매운맛·쓴맛 각 -1 · 과일·채소·곡물 단맛 +1 · 충돌 감점 20% 완화</td>
+                <td class="left">강한 간이나 불향이 필요한 요리에는 고득점 불리</td>
               </tr>
             </tbody>
           </table>
@@ -185,8 +185,8 @@
             </thead>
             <tbody>
               <tr><td><strong>염장</strong></td><td>소금 절임통</td><td class="left">짠맛 +2 · 감칠맛 +1</td><td class="left">은빛 전갱이 → 염장 전갱이 · 육포</td></tr>
-              <tr><td><strong>훈제</strong></td><td>나무 훈연통</td><td class="left">감칠맛 +2 · 훈연향 부여</td><td class="left">멧돼지 살코기 → 훈제 멧돼지 · 훈제 귀뚜라미</td></tr>
-              <tr><td><strong>발효·숙성</strong></td><td>동굴 항아리</td><td class="left">과일은 신맛 +2 · 단맛 +1 / 곡물은 감칠맛 +2 · 짠맛 +1 + 발효향</td><td class="left">야생 감귤 → 발효 감귤식초 · 숙성 간장장</td></tr>
+              <tr><td><strong>훈제</strong></td><td>나무 훈연통</td><td class="left">감칠맛 +2 · 훈연향 추가</td><td class="left">멧돼지 살코기 → 훈제 멧돼지 · 훈제 귀뚜라미</td></tr>
+              <tr><td><strong>발효·숙성</strong></td><td>동굴 항아리</td><td class="left">과일은 신맛 +2 · 단맛 +1 / 곡물은 감칠맛 +2 · 짠맛 +1 + 발효향</td><td class="left">야생 감귤 → 감귤식초 · 야생 콩 → 간장</td></tr>
             </tbody>
           </table>
         </div>
@@ -212,9 +212,9 @@
             <tbody>
               <tr><td><strong>1순위</strong></td><td>특수 예외 레시피</td><td class="left"><code>야생 사과+밀 반죽+굽기</code> → 무인도 애플파이 · <code>코코넛+야생 벼+끓이기</code> → 코코넛 밀크죽 · <code>황금 송로</code> 코스</td></tr>
               <tr><td><strong>2순위</strong></td><td>약초·양념 단독</td><td class="left">찻잎·약초·허브 + 끓이기 → 은은한 야생 찻물 (그 외 양념 단독은 실패작)</td></tr>
-              <tr><td><strong>3순위</strong></td><td>주재료 3종 이상 혼합</td><td class="left">조리법별 무인도 모둠 구이 · 전골 · 조림 · 볶음 · 찜</td></tr>
+              <tr><td><strong>3순위</strong></td><td>주재료 3종 이상 혼합</td><td class="left">조리법별 무인도 모둠 구이 · 전골 · 조림 · 볶음 · 찜 (고급 난이도)</td></tr>
               <tr><td><strong>4순위</strong></td><td>주재료 2종 복합 (21쌍 × 5조리법 = 105종)</td><td class="left"><code>육류+과일+조리기</code> → <strong>과일소스 고기조림</strong> / <code>어류+육류+굽기</code> → <strong>해륙 모둠구이</strong></td></tr>
-              <tr><td><strong>5순위</strong></td><td>단일 주재료 (7분류 × 5조리법 = 35종)</td><td class="left"><code>곤충+굽기</code> → <strong>바삭 곤충 꼬치구이</strong> / <code>버섯+볶기</code> → <strong>불향 버섯볶음</strong></td></tr>
+              <tr><td><strong>5순위</strong></td><td>단일 주재료 (7분류 × 5조리법 = 35종)</td><td class="left"><code>육류+굽기</code> → <strong>모닥불 고기구이</strong> / <code>곤충+굽기</code> → <strong>바삭 곤충 꼬치구이</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -222,43 +222,97 @@
 
       <!-- 04 -->
       <section id="s4">
-        <h2>04. 채점 공식과 난이도 밸런스</h2>
+        <h2>04. 난이도별 채점 공식과 도달 가능성 검증</h2>
         <div class="formula-box">
-          최종 점수 = clamp( 0, 100,  28 + 핵심 맛 적정 구간(최대 +52) + 향 시너지(최대 +20) − 부족·과다·충돌 감점 )
+          최종 점수 = clamp( 0, 100,  기본점 + 핵심 맛 정중앙 점수(최대 66) + 복합 향 시너지(최대 16~24) − 부족·과다·충돌·중복 감점 )
         </div>
         <p>
-          요리가 너무 쉬워 아무 재료나 넣어도 만점이 나오지 않도록 기본 점수를 28점으로 낮추고, 핵심 맛 적정 구간(52점)과 향 시너지(20점) 비중을 높였다.
-          핵심 맛이 빠져 있거나 과다 경계를 넘기면 감점이 적용된다.
+          <strong>정중앙(피크) 100점 규칙</strong>: 각 핵심 맛은 <code>(하한, 정중앙, 상한, 과다 경계)</code>를 가진다. 예를 들어 단맛 적정선이 <code>6~8</code>이면 정확히 <strong>정중앙 <code>7</code></strong>일 때만 해당 맛에서 100% 만점을 받으며, 경계값(<code>6</code> 또는 <code>8</code>)은 부분 점수만 인정된다. 따라서 모든 핵심 맛을 동시에 정중앙에 맞추고 요구 향까지 충족해야 100점이 나온다.
         </p>
+        <p>
+          <strong>충돌 감점</strong>은 그 요리와 어울리지 않는 금기 맛이 기준 이상 섞였을 때 깎는 감점이다(예: 과일조림의 짠맛·쓴맛, 생선구이의 강한 단맛). 또한 같은 식재료를 반복 투입하면 중복 감점이 적용돼 억지 조합으로 고득점을 노릴 수 없다.
+        </p>
+
+        <h3>요리 난이도 3단계 구조</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>난이도 단계</th>
+                <th>대상 요리 예시</th>
+                <th>핵심 맛</th>
+                <th>정중앙 이탈 시</th>
+                <th class="left">향 · 중복 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>기본 요리</strong></td>
+                <td>고기구이 · 생선구이 · 곤충구이 · 과일조림</td>
+                <td>2종</td>
+                <td>경계 85% 인정</td>
+                <td class="left">어울리는 향 2종 (굽기 불향 포함) · 중복 -4점</td>
+              </tr>
+              <tr>
+                <td><strong>복합 요리</strong></td>
+                <td>해물탕 · 매콤 볶음 · 생선찜 · 야생 찻물</td>
+                <td>3종</td>
+                <td>경계 78% 인정</td>
+                <td class="left">서로 다른 향 2~3종 필요 · 중복 -6점</td>
+              </tr>
+              <tr>
+                <td><strong>고급 · 어려운 요리</strong></td>
+                <td>과일소스 고기조림 · 해륙 모둠 · 버섯 고기조림 · 3종 모둠 · 애플파이 · 코코넛죽 · 황금 코스</td>
+                <td>3~4종</td>
+                <td>경계 68% 인정</td>
+                <td class="left">서로 다른 <strong>필수 향 계통</strong> 3~4종 충족 필수 · 중복 -10점 · 충돌 감점 강화</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="img-slot ratio-16-8">
           <span class="img-slot-badge">이미지 예정 · 밸런스 구간 도표</span>
-          <strong>적정 맛 4구간(부족 · 허용 · 최적 · 과다 감점) 점수 곡선 그래프</strong>
-          <span>최적 밴드 구간과 과다 투입 시 점수 하락 기울기 시각화</span>
+          <strong>난이도별 정중앙 피크 점수 곡선 그래프</strong>
+          <span>적정 구간 정중앙(100%) vs 경계값 감점 vs 과다 경계 급락 기울기 비교</span>
         </div>
 
-        <h3>무작위 5,000건 조합 난이도 분포 검증</h3>
+        <h3>정상 조합 풀(Plausible Pool) 90+ · 100점 도달 가능성 전수 검증</h3>
         <p>
-          64종 식재료에서 무작위로 2~4개와 조리법 1종을 뽑는 시험을 5,000회 실행해 난이도 분포를 확인했다.
-          아무렇게나 섞으면 절반 이상이 실패하거나 평범한 점수에 머물고, 간과 조리법을 맞춰 조합하면 90~100점에 도달하도록 조정했다.
+          전체 407만 조합 중 소수만 100점이 나온다고 해서 실제로 어려운 요리는 아니다. 플레이어가 해당 요리를 만들려 할 때 <strong>실제로 넣을 법한 정상 식재료 풀</strong> 안에서 전수 검사해, 기본 요리는 100점을 노려볼 만하고 고급 요리는 90점 돌파 자체가 어렵되 <strong>모든 요리에서 실제 100점 조합이 최소 1건 이상 존재함</strong>을 검증했다.
         </p>
         <div class="table-wrap">
           <table class="spec-table">
             <thead>
               <tr>
-                <th>점수 구간</th>
-                <th>무작위 5,000건 비율</th>
-                <th class="left">의미</th>
+                <th>난이도</th>
+                <th>대표 요리 (조리법)</th>
+                <th>정상 조합 수</th>
+                <th>90점+ 비율</th>
+                <th>100점 건수</th>
+                <th class="left">실제 100점 도달 레시피 예시</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>실패작 (0~30점)</strong></td><td>12.7%</td><td class="left">당분·염분·쓴맛 과다 또는 어울리지 않는 맛 충돌</td></tr>
-              <tr><td><strong>평범 · 아쉬움 (31~69점)</strong></td><td>37.8%</td><td class="left">먹을 수는 있으나 간이 부족하거나 조리법 궁합이 어긋남</td></tr>
-              <tr><td><strong>우수 (70~87점)</strong></td><td>39.6%</td><td class="left">기본 맛 균형이 맞은 안정적인 한 끼</td></tr>
-              <tr><td><strong>완벽 (88~100점)</strong></td><td><strong>9.9%</strong></td><td class="left">무작위로는 약 10회 중 1회 이하, 의도적 조리·가공 조합으로 안정 달성</td></tr>
+              <tr><td>기본</td><td><strong>모닥불 고기구이</strong> (굽기)</td><td>2,950건</td><td>8.1% (238건)</td><td>33건 (1.12%)</td><td class="left">멧돼지 살코기 + 바닷소금</td></tr>
+              <tr><td>기본</td><td><strong>숯불 생선구이</strong> (굽기)</td><td>4,770건</td><td>5.3% (252건)</td><td>17건 (0.36%)</td><td class="left">염장 전갱이 + 야생 고추</td></tr>
+              <tr><td>복합</td><td><strong>시원한 해물탕</strong> (끓이기)</td><td>4,770건</td><td>2.9% (136건)</td><td>9건 (0.19%)</td><td class="left">은빛 전갱이 + 민물새우 + 바닷소금</td></tr>
+              <tr><td>복합</td><td><strong>매콤 고기볶음</strong> (볶기)</td><td>2,950건</td><td>3.4% (99건)</td><td>5건 (0.17%)</td><td class="left">멧돼지 살코기 + 들새 알 + 바닷소금 + 야생 고추</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>과일소스 고기조림</strong> (조리기)</td><td>10,896건</td><td><strong>0.3%</strong> (32건)</td><td><strong>4건</strong> (0.04%)</td><td class="left">멧돼지 갈비 + 야생 감귤 + 간장</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>해륙 모둠구이</strong> (굽기)</td><td>12,860건</td><td><strong>0.9%</strong> (122건)</td><td><strong>24건</strong> (0.19%)</td><td class="left">은빛 전갱이 + 대왕 조개 + 야생 꿩고기 + 산마늘</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>버섯 고기조림</strong> (조리기)</td><td>6,012건</td><td><strong>0.5%</strong> (32건)</td><td><strong>6건</strong> (0.10%)</td><td class="left">야생 꿩고기 + 동굴 흑버섯 + 간장</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>무인도 애플파이</strong> (굽기)</td><td>154건</td><td><strong>1.3%</strong> (2건)</td><td><strong>2건</strong> (1.30%)</td><td class="left">야생 사과 + 야생 밀 반죽 + 산딸기</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>코코넛 밀크죽</strong> (끓이기)</td><td>106건</td><td><strong>3.8%</strong> (4건)</td><td><strong>1건</strong> (0.94%)</td><td class="left">코코넛 과육 + 야생 벼 + 야생 밀 반죽 + 바닷소금</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>무인도 모둠 전골</strong> (끓이기)</td><td>5,520건</td><td><strong>0.1%</strong> (5건)</td><td><strong>1건</strong> (0.02%)</td><td class="left">은빛 전갱이 + 염장 육포 + 야생 달래 + 야생 무</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>무인도 황금 코스</strong> (끓이기)</td><td>6,801건</td><td><strong>0.1%</strong> (10건)</td><td><strong>1건</strong> (0.01%)</td><td class="left">황금 송로 + 훈제 멧돼지 + 대왕 조개 + 감귤식초</td></tr>
             </tbody>
           </table>
         </div>
+
+        <h3>무작위 5,000건 분포 및 억지 조합 차단</h3>
+        <p>
+          전체 64종에서 무작위로 2~4개와 조리법을 뽑은 5,000회 시험에서는 평균 <strong>39.1점</strong>(실패작 39.3% · 보통 49.6% · 우수 8.6% · 90~99점 2.12% · 100점 0.30%)이 나왔으며, <code>멧돼지 + 꿀개미 × 2 + 꿩고기</code> 같은 억지 조합은 모든 조리법에서 <strong>0~16점 실패작</strong>으로 차단된다.
+        </p>
 
         <div class="callout-note warn">
           <strong>인게임 UI 비노출 원칙</strong>: 위 적정 구간 수치와 부족·과다 판정 기준은 내부 규칙으로만 작동하며,
@@ -268,15 +322,16 @@
 
       <!-- 05 -->
       <section id="s5">
-        <h2>05. AI 로봇 맛 평가 구조</h2>
+        <h2>05. 모구 시식 점수와 맛 평가 구조</h2>
         <p>
-          기계적인 경고 문구 대신, 요리의 우세 맛·과다/충돌 여부·어울리는 향·특수 재료(곤충 등)에 따라 자연스러운 감상이 이어지도록 문장 조각을 조합한다.
+          요리를 완성해 모구에게 건네면 전면 입 해치가 열려 맛을 본 뒤, 노래방 채점처럼 <strong>0~100점 점수</strong>를 띄우고 자연스러운 한마디 평가를 출력한다.
+          기계적인 경고 문구 대신 우세 맛·과다/충돌 여부·어울리는 향·특수 재료에 따라 반응이 달라지며, 90점 이상 고득점 기록은 진엔딩 달성 조건과도 연결된다.
         </p>
 
         <div class="img-slot ratio-16-9">
           <span class="img-slot-badge">이미지 예정 · 인게임 연출 UI 시안</span>
-          <strong>AI 로봇 전면 입 해치 시식 &amp; 맛 평가 말풍선 UI 시안</strong>
-          <span>요리를 건네면 해치가 열려 맛을 보고 별점과 자연스러운 한마디가 출력되는 연출 화면</span>
+          <strong>모구 전면 입 해치 시식 &amp; 0~100점 점수판 연출 UI 시안</strong>
+          <span>요리를 먹은 모구 옆으로 점수가 올라가며 한마디 감상 말풍선이 출력되는 화면</span>
         </div>
 
         <div class="table-wrap">
@@ -289,8 +344,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>최적 균형 + 향</td><td class="left">단맛과 감칠맛이 적정 범위에 도달했습니다.</td><td class="left">“감칠맛과 단맛의 밸런스가 딱 좋아요! 은은한 사과향이 뒤따라와서 기분 좋네요.”</td></tr>
-              <tr><td>곤충 고득점</td><td class="left">곤충 분류 조리 성공. 100점입니다.</td><td class="left">“처음엔 살짝 망설였는데, 의외로 고소하고 간이 딱 맞아서 깜짝 놀랐어요!”</td></tr>
+              <tr><td>100점 완벽</td><td class="left">모든 핵심 맛이 정중앙에 일치했습니다.</td><td class="left">“와, 이건 정말 완벽해요! 상큼한 감귤향 덕분에 느끼하지 않고 깔끔해요.”</td></tr>
+              <tr><td>90~99점 고득점</td><td class="left">감칠맛과 짠맛이 적정 범위입니다.</td><td class="left">“감칠맛과 짠맛의 밸런스가 딱 좋아요! 모닥불에서 갓 구운 불향이 식욕을 돋우네요.”</td></tr>
+              <tr><td>곤충 고득점</td><td class="left">곤충 분류 조리 성공. 100점입니다.</td><td class="left">“처음엔 살짝 망설였는데, 간이랑 향까지 빈틈없이 완벽해서 깜짝 놀랐어요!”</td></tr>
               <tr><td>단맛 과다</td><td class="left">단맛 기준치 초과. 단 재료를 줄이세요.</td><td class="left">“으, 단맛이 너무 강해서 한 입만 먹어도 금방 물려요.”</td></tr>
               <tr><td>쓴맛 잔여</td><td class="left">쓴맛 페널티가 적용되었습니다.</td><td class="left">“깊은 맛은 있는데 끝맛이 조금 쓰게 남아요.”</td></tr>
               <tr><td>맛 충돌</td><td class="left">허용되지 않은 짠맛이 감지되었습니다.</td><td class="left">“기본 맛은 괜찮은 편인데, 짠맛이 살짝 겉돌아서 조금 어색해요.”</td></tr>
@@ -301,10 +357,10 @@
 
       <!-- 06 -->
       <section id="s6">
-        <h2>06. 140조합 매트릭스 및 시뮬레이션 검증 결과</h2>
+        <h2>06. 140조합 매트릭스 및 시나리오 검증 결과</h2>
         <p>
           <strong>단일 주재료 35종 + 2종 복합 105종 = 총 140개 분류×조리 조합</strong> 전수 검증에서 <strong>빈칸 0건</strong>을 확인했고,
-          대표 12개 시나리오로 조리 원리·과다 감점·특수 예외·로봇 반응을 점검했다.
+          대표 시나리오로 정중앙 100점·90점 문턱·억지 조합 차단을 점검했다.
         </p>
 
         <div class="table-wrap">
@@ -314,20 +370,18 @@
                 <th class="left">테스트 조합</th>
                 <th>결과 요리</th>
                 <th>점수</th>
-                <th class="left">로봇 시식 평</th>
+                <th class="left">모구 시식 평</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td class="left">야생 사과 + 멧돼지 + 숙성 간장장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">92점</span></td><td class="left">감칠맛과 단맛의 밸런스가 딱 좋아요! 은은한 사과향이 뒤따라와서 기분 좋네요.</td></tr>
-              <tr><td class="left">산딸기 + 멧돼지 + 숙성 간장장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">100점</span></td><td class="left">감칠맛과 단맛의 밸런스가 딱 좋아요! 포근한 과실향이 입안에 기분 좋게 맴돌아요.</td></tr>
-              <tr><td class="left">은빛 전갱이 + 멧돼지 + 바닷소금 (굽기)</td><td><strong>해륙 모둠구이</strong></td><td><span class="pill-pass">100점</span></td><td class="left">감칠맛과 짠맛의 밸런스가 딱 좋아요! 모닥불에서 갓 구운 불향이 식욕을 돋우네요.</td></tr>
-              <tr><td class="left">야자 바구미 애벌레 + 산마늘 + 바닷소금 (굽기)</td><td><strong>바삭 곤충 꼬치구이</strong></td><td><span class="pill-pass">100점</span></td><td class="left">처음엔 살짝 망설였는데, 의외로 고소하고 간이 딱 맞아서 깜짝 놀랐어요!</td></tr>
-              <tr><td class="left">붉은 도미 + 죽순 + 야생 허브 (찌기)</td><td><strong>나물 곁들인 해물찜</strong></td><td><span class="pill-pass">94점</span></td><td class="left">감칠맛과 단맛의 밸런스가 딱 좋아요! 무인도에서 이런 요리를 먹게 될 줄 몰랐어요.</td></tr>
-              <tr><td class="left">덖은 찻잎 + 야생 벌꿀 (끓이기)</td><td><strong>은은한 야생 찻물</strong></td><td><span class="pill-pass">94점</span></td><td class="left">단맛과 쓴맛의 밸런스가 딱 좋아요! 꿀향이 부드럽게 퍼져서 따뜻하게 넘어가요.</td></tr>
-              <tr><td class="left">쌉쌀한 산나물 + 쓴 갓버섯 + 동굴 뿌리 (볶기)</td><td><strong>산채 버섯볶음</strong></td><td><span class="pill-fail">56점</span></td><td class="left">깊은 맛은 있는데 끝맛이 조금 쓰게 남아요.</td></tr>
-              <tr><td class="left">야생 사과 + 야생 벌꿀 × 2 (조리기)</td><td><strong>너무 단 덩어리 (실패작)</strong></td><td><span class="pill-fail">4점</span></td><td class="left">으, 단맛이 너무 강해서 한 입만 먹어도 금방 물려요.</td></tr>
-              <tr><td class="left">야생 사과 + 동굴 암염 + 야생 고추 (조리기)</td><td><strong>소금 덩어리 (실패작)</strong></td><td><span class="pill-fail">0점</span></td><td class="left">으, 너무 짜서 바닷물을 마신 기분이에요. 물이 계속 당기네요.</td></tr>
-              <tr><td class="left">황금 송로 + 훈제 멧돼지 + 감귤식초 + 붉은 도미 (끓이기)</td><td><strong>무인도 황금 코스 한 상</strong></td><td><span class="pill-pass">92점</span></td><td class="left">감칠맛과 단맛의 밸런스가 딱 좋아요! 숙성된 깊은 향이 재료들을 잘 묶어 줘요.</td></tr>
+              <tr><td class="left">멧돼지 살코기 + 바닷소금 (굽기)</td><td><strong>모닥불 고기구이</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 모닥불에서 갓 구운 불향이 식욕을 돋우네요.</td></tr>
+              <tr><td class="left">붉은 도미 + 바닷소금 (굽기)</td><td><strong>숯불 생선구이</strong></td><td><span class="pill-pass">95점</span></td><td class="left">감칠맛과 짠맛의 밸런스가 딱 좋아요! 모닥불에서 갓 구운 불향이 식욕을 돋우네요.</td></tr>
+              <tr><td class="left">멧돼지 갈비 + 야생 감귤 + 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 상큼한 감귤향 덕분에 느끼하지 않고 깔끔해요.</td></tr>
+              <tr><td class="left">멧돼지 갈비 + 산딸기 + 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">89점</span></td><td class="left">맛있게 잘 됐어요. 포근한 과실향이 입안에 기분 좋게 맴돌아요.</td></tr>
+              <tr><td class="left">야생 사과 + 멧돼지 살코기 + 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">88점</span></td><td class="left">맛있게 잘 됐어요. 은은한 사과향이 뒤따라와서 기분 좋네요.</td></tr>
+              <tr><td class="left">야생 사과 + 야생 밀 반죽 + 산딸기 (굽기)</td><td><strong>무인도 애플파이</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 은은한 사과향이 뒤따라와서 기분 좋네요.</td></tr>
+              <tr><td class="left">황금 송로 + 훈제 멧돼지 + 대왕 조개 + 감귤식초 (끓이기)</td><td><strong>무인도 황금 코스 한 상</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 숙성된 깊은 향이 재료들을 잘 묶어 줘요.</td></tr>
+              <tr><td class="left">멧돼지 살코기 + 꿀개미 × 2 + 야생 꿩고기 (굽기)</td><td><strong>너무 단 덩어리 (실패작)</strong></td><td><span class="pill-fail">0점</span></td><td class="left">으, 단맛이 너무 강해서 한 입만 먹어도 금방 물려요.</td></tr>
             </tbody>
           </table>
         </div>
