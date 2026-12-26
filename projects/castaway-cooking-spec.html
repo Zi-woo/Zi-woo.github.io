@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 요리 조합 시스템 상세 기획 및 검증 문서">
+  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 요리 시스템 기획서. 식재료 성질, 분류 조합 판정, 적정 맛 구간, 자연어 AI 로봇 평가, 75조합 검증 수록.">
   <meta name="theme-color" content="#f6efe2">
-  <title>상세 시스템 기획 | 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</title>
+  <title>요리 시스템 기획서 | 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1619%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23f0c980%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="castaway-theme.css">
@@ -15,11 +15,12 @@
   <header class="site-header on-paper">
     <div class="container header-inner">
       <a class="brand" href="castaway-cooking.html">
-        <span class="brand-name">← 게임 소개</span>
+        <span class="brand-name">← 게임 개요서</span>
         <span class="brand-role">무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</span>
       </a>
-      <nav class="site-nav no-print" aria-label="상세 기획 메뉴">
-        <a href="../index.html#projects" class="hide-sm">전체 프로젝트</a>
+      <nav class="site-nav no-print" aria-label="기획서 메뉴">
+        <a href="castaway-cooking-world.html" class="hide-sm">월드 · 탐험 기획서</a>
+        <a href="../index.html" class="hide-sm">포트폴리오 홈</a>
         <button type="button" onclick="window.print()" class="btn btn-paper-outline" style="padding:7px 14px; font-size:13px;">인쇄 / PDF 저장</button>
       </nav>
     </div>
@@ -27,11 +28,11 @@
 
   <section class="spec-hero">
     <div class="container">
-      <p class="section-kicker">SYSTEM SPECIFICATION · 상세 시스템 기획</p>
+      <p class="section-kicker">SYSTEM DESIGN · 요리 시스템 기획서</p>
       <h1>재료 성질 기반 요리 조합 &amp; AI 로봇 맛 평가 설계</h1>
       <p class="section-desc" style="max-width:740px;">
         36종 식재료의 맛·향·분류와 조리법 5종·가공 3종이 맞물려 요리와 AI 로봇 평가로 이어지는 규칙,
-        그리고 75개 분류 조합을 대상으로 실행한 Python 검증 결과를 정리한 문서입니다.
+        그리고 75개 분류 조합을 대상으로 실행한 Python 검증 결과를 정리한 시스템 기획서입니다.
       </p>
     </div>
   </section>
@@ -57,6 +58,13 @@
           무인도에서 30~40종의 식재료를 모아 2~4개를 조합하면 가능한 경우의 수가 수만 가지에 이른다.
           고정 조합식만 두면 새 재료를 넣어 볼 때마다 실패작이 나오고, 반대로 “단맛 3 이상이면 성공” 같은 단순 하한선(≥)만 두면 재료를 많이 넣을수록 무조건 유리해진다.
         </p>
+
+        <div class="img-slot ratio-16-8">
+          <span class="img-slot-badge">이미지 예정 · 시스템 구조 도식</span>
+          <strong>재료 조합 폭발(수만 가지) → 성질·분류 2단계 판정 흐름도</strong>
+          <span>식재료 투입(2~4개) → 분류 집합 매칭 → 조리법 보정 → 적정 맛 구간 채점 → AI 로봇 자연어 반응</span>
+        </div>
+
         <div class="callout-note">
           <strong>적용한 3가지 기준</strong><br>
           ① <strong>분류 조합 판정</strong>: <code>사과+멧돼지고기</code>든 <code>산딸기+멧돼지고기</code>든 같은 <code>과일+육류+조리기</code> 규칙으로 <strong>과일소스 고기조림</strong>이 성립한다.<br>
@@ -70,8 +78,13 @@
         <h2>02. 식재료 성질 · 조리법 5종 · 가공 3종</h2>
         <p>
           식재료 36종은 각각 <strong>분류(6종)</strong>, <strong>맛 수치(단맛·짠맛·신맛·감칠맛·매운맛·쓴맛, 각 0~5)</strong>, <strong>고유 향(10종)</strong>을 가진다.
-          판정이 모호해지기 쉬운 ‘식감’은 제외했다.
         </p>
+
+        <div class="img-slot ratio-16-9">
+          <span class="img-slot-badge">이미지 예정 · 인게임 UI 시안</span>
+          <strong>모닥불 조리창 &amp; 가공 시설(염장·훈제·발효) 인게임 UI 시안</strong>
+          <span>재료 투입 슬롯 2~4칸, 조리법 5종 선택, 가공 변환 팝업(내부 맛 수치 비노출 구조 콜아웃 포함)</span>
+        </div>
 
         <h3>조리법 5종 (맛·향 수치 보정)</h3>
         <div class="table-wrap">
@@ -153,6 +166,12 @@
           화면에 보이지 않는 부수 맛 때문에 억울하게 감점되는 모순을 없앴다.
         </p>
 
+        <div class="img-slot ratio-16-8">
+          <span class="img-slot-badge">이미지 예정 · 밸런스 구간 도표</span>
+          <strong>적정 맛 4구간(부족 · 허용 · 최적 · 과다 감점) 점수 곡선 그래프</strong>
+          <span>단순 하한선(≥)과 적정 밴드 방식의 점수 차이 비교 시각화</span>
+        </div>
+
         <div class="table-wrap">
           <table class="spec-table">
             <thead>
@@ -186,6 +205,13 @@
           로봇이 기계적인 튜토리얼 경고(“기준치를 넘었어요. 재료를 줄이세요”)를 내뱉지 않도록,
           <strong>[우세 맛 1~2개] + [밸런스 호평 또는 튀는 맛 한마디] + [고유 향 리액션]</strong> 3단으로 자연스러운 말투를 조합한다.
         </p>
+
+        <div class="img-slot ratio-16-9">
+          <span class="img-slot-badge">이미지 예정 · 인게임 연출 UI 시안</span>
+          <strong>AI 로봇 전면 입 해치 시식 &amp; 자연어 맛 평가 말풍선 UI 시안</strong>
+          <span>요리를 건네면 해치가 열려 분석하고, 별점과 담백한 맛 감상 한마디가 출력되는 연출 화면</span>
+        </div>
+
         <div class="table-wrap">
           <table class="spec-table">
             <thead>
@@ -239,12 +265,12 @@
 
         <nav class="case-nav" aria-label="페이지 이동">
           <a href="castaway-cooking.html">
-            <small>이전 페이지</small>
-            <strong>← 게임 소개 페이지로</strong>
+            <small>상위 문서</small>
+            <strong>← 게임 개요서로 돌아가기</strong>
           </a>
-          <a class="next" href="../index.html#projects">
-            <small>포트폴리오</small>
-            <strong>전체 프로젝트 목록 →</strong>
+          <a class="next" href="castaway-cooking-world.html">
+            <small>세부 기획서 02</small>
+            <strong>월드 · 탐험 콘텐츠 기획서 →</strong>
           </a>
         </nav>
       </section>
@@ -253,10 +279,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>임지우 · 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! · 상세 시스템 기획</span>
+      <span>임지우 · 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! · 요리 시스템 기획서</span>
       <div class="footer-links">
-        <a href="castaway-cooking.html">게임 소개</a>
-        <a href="../index.html#projects">전체 프로젝트</a>
+        <a href="castaway-cooking.html">게임 개요서</a>
+        <a href="castaway-cooking-world.html">월드 · 탐험 기획서</a>
+        <a href="../index.html">포트폴리오 홈</a>
         <a href="#top">맨 위로 ↑</a>
       </div>
     </div>

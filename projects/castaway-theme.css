@@ -406,6 +406,86 @@ a {
   color: var(--twilight-muted);
 }
 
+/* Clean Image Slot Placeholders (for upcoming UI-included gameplay & map assets) */
+.img-slot {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--sand-line-strong);
+  background: rgba(252, 249, 242, 0.72);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.img-slot.ratio-16-9 { aspect-ratio: 16 / 9; }
+.img-slot.ratio-16-8 { aspect-ratio: 16 / 8; }
+.img-slot.ratio-4-3 { aspect-ratio: 4 / 3; }
+
+.band-twilight .img-slot {
+  background: rgba(41, 33, 38, 0.72);
+  border-color: rgba(240, 201, 128, 0.34);
+}
+
+.img-slot-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--terra-soft);
+  color: var(--terra);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.band-twilight .img-slot-badge {
+  background: rgba(240, 201, 128, 0.14);
+  color: var(--honey-light);
+}
+
+.img-slot strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-wood);
+}
+
+.band-twilight .img-slot strong {
+  color: var(--twilight-ink);
+}
+
+.img-slot span {
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-subtle);
+}
+
+.band-twilight .img-slot span {
+  color: var(--twilight-muted);
+}
+
+.img-slot-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.img-slot-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.spec-article .img-slot {
+  margin: 18px 0 22px;
+}
+
 /* Visual American Comic 6-Panel Page Staging */
 .comic-page {
   padding: 18px;
@@ -1127,6 +1207,8 @@ details.ref-fold[open] summary {
   .split-2col,
   .weather-grid,
   .season-plan-strip,
+  .img-slot-grid-2,
+  .img-slot-grid-3,
   .spec-layout,
   .case-nav {
     grid-template-columns: minmax(0, 1fr);

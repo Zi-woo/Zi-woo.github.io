@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 월드·탐험 콘텐츠 기획서. 섬 지도, 낚시·사냥·동굴 탐험 규칙, 날씨·계절별 자원 변화표 수록.">
+  <meta name="theme-color" content="#f6efe2">
+  <title>월드 · 탐험 콘텐츠 기획서 | 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1619%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23f0c980%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="castaway-theme.css">
+</head>
+<body id="top">
+
+  <header class="site-header on-paper">
+    <div class="container header-inner">
+      <a class="brand" href="castaway-cooking.html">
+        <span class="brand-name">← 게임 개요서</span>
+        <span class="brand-role">무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</span>
+      </a>
+      <nav class="site-nav no-print" aria-label="기획서 메뉴">
+        <a href="castaway-cooking-spec.html" class="hide-sm">요리 시스템 기획서</a>
+        <a href="../index.html" class="hide-sm">포트폴리오 홈</a>
+        <button type="button" onclick="window.print()" class="btn btn-paper-outline" style="padding:7px 14px; font-size:13px;">인쇄 / PDF 저장</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="spec-hero">
+    <div class="container">
+      <p class="section-kicker">CONTENT &amp; WORLD DESIGN · 월드 · 탐험 콘텐츠 기획서</p>
+      <h1>무인도 월드 구조 · 파밍 콘텐츠(낚시·사냥·동굴) · 날씨별 자원 변화</h1>
+      <p class="section-desc" style="max-width:760px;">
+        해변 거점에서 출발해 도구를 만들어 섬 안쪽으로 영역을 넓히는 월드 구성과,
+        낚시·사냥·동굴 탐험 규칙 및 날씨·계절에 따른 출현 식재료 변화를 정리한 기획서입니다.
+      </p>
+    </div>
+  </section>
+
+  <main class="container spec-layout">
+    <aside class="spec-toc" aria-label="문서 목차">
+      <p class="spec-toc-title">CONTENTS</p>
+      <ol>
+        <li><a href="#w1">01. 무인도 지도와 8구역 구성</a></li>
+        <li><a href="#w2">02. 낚시 콘텐츠</a></li>
+        <li><a href="#w3">03. 사냥 · 채집 콘텐츠</a></li>
+        <li><a href="#w4">04. 동굴 탐험</a></li>
+        <li><a href="#w5">05. 날씨 · 계절별 자원 변화표</a></li>
+      </ol>
+    </aside>
+
+    <article class="spec-article">
+      <!-- 01 -->
+      <section id="w1">
+        <h2>01. 무인도 지도와 8구역 구성</h2>
+        <p>
+          무인도는 횡스크롤 8개 구역으로 이루어져 있다. 구역 이동은 좌우 끝 포탈뿐만 아니라 맵 가운데 배경 진입로(숲길 입구·암벽 계단·폭포 뒤 동굴)로도 이어지며,
+          깊게 들어가기만 하면 돌아오는 길이 지나치게 길어지지 않도록 같은 장소도 여러 경로로 오갈 수 있는 연결 통로(통나무 다리·하류 뗏목·해식 터널)를 두었다.
+        </p>
+
+        <div class="img-slot ratio-16-8">
+          <span class="img-slot-badge">이미지 예정 · 인게임 UI 시안</span>
+          <strong>[M] 무인도 전체 지도 UI 및 8구역 연결 도식</strong>
+          <span>해변 거점~동굴 심층 8개 구역 배치, 맵 중앙 진입로 3곳, 다중 연결 경로 및 현재 위치 아이콘 표시</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>구역</th>
+                <th>진입 조건</th>
+                <th>주요 콘텐츠</th>
+                <th class="left">대표 식재료</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Z01 · 해변 거점</strong></td><td>초기 개방 (D+1)</td><td>정착 · 모닥불 조리 · 해변 낚시</td><td class="left">바닷소금 · 은빛 전갱이 · 바닷게 · 다시마</td></tr>
+              <tr><td><strong>Z02 · 야자숲</strong></td><td>초기 개방 (D+1)</td><td>기초 채집 · 목재 확보</td><td class="left">코코넛 · 야생 사과 · 야생 허브</td></tr>
+              <tr><td><strong>Z03 · 바위 해안</strong></td><td>초기 개방</td><td>조개 채집 · 갯바위 낚시</td><td class="left">붉은 도미 · 오징어 · 대왕 조개</td></tr>
+              <tr><td><strong>Z04 · 깊은 숲</strong></td><td>돌도끼 · 나무 활</td><td>활 사냥 · 버섯/열매 채집</td><td class="left">멧돼지 살코기 · 산딸기 · 야생 벌꿀 · 쌉쌀한 산나물</td></tr>
+              <tr><td><strong>Z05 · 고지대 초원</strong></td><td>암벽 계단 진입</td><td>산새 사냥 · 야생 곡물/찻잎 채집</td><td class="left">야생 밀 · 덖음용 찻잎 · 야생 감귤 · 산새 고기</td></tr>
+              <tr><td><strong>Z06 · 폭포 계곡</strong></td><td>깊은 숲 진입</td><td>민물 낚시 · 야생 향신 채집</td><td class="left">민물 송어 · 계곡 민물새우 · 야생고추 · 맑은 식수</td></tr>
+              <tr><td><strong>Z07 · 석회 동굴 입구</strong></td><td>횃불 / 랜턴</td><td>광물·암염 채집 · 습지 탐험</td><td class="left">암염 결정 · 동굴 흑버섯 · 발효용 항아리 점토</td></tr>
+              <tr><td><strong>Z08 · 동굴 심층</strong></td><td>기름 랜턴 권장</td><td>어둠 시야 탐험 · 희귀 재료 수색</td><td class="left">황금 송로 · 동굴 뿌리 · 희귀 버섯류</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section id="w2">
+        <h2>02. 낚시 콘텐츠 (해변 · 바위 해안 · 폭포 계곡)</h2>
+        <p>
+          낚시는 낚싯대 제작 후 해변 거점·바위 해안·폭포 계곡의 수면 상호작용 지점에서 진행한다.
+          단순 자동 획득이 아니라 미끼 선택과 입질·텐션 조절로 어종을 끌어올리는 짧은 미니루프로 구성했다.
+        </p>
+
+        <div class="img-slot ratio-16-9">
+          <span class="img-slot-badge">이미지 예정 · 인게임 플레이 UI 시안</span>
+          <strong>해변 낚시 플레이 화면 (찌 입질 알림 · 텐션 바 UI)</strong>
+          <span>낚싯대를 드리운 주인공, 옆에서 수면을 들여다보는 AI 로봇, 물고기 입질 느낌표 및 텐션 유지 게이지 UI 포함</span>
+        </div>
+
+        <h3>조작 흐름 및 판정 규칙</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>단계</th>
+                <th>플레이어 조작</th>
+                <th class="left">시스템 판정 및 피드백</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. 미끼 장착 · 캐스팅</strong></td><td>미끼 선택 후 <code>[Space / 좌클릭]</code> 홀드</td><td class="left">게이지 길이에 따라 근거리(잡어/게)·원거리(도미/송어) 수심 구간 결정</td></tr>
+              <tr><td><strong>2. 입질 대기 · 챔질</strong></td><td>찌가 가라앉고 <code>!</code> 표시 시 0.8초 내 입력</td><td class="left">타이밍 성공 시 릴링 진입, 늦거나 헛챔질 시 미끼만 소모</td></tr>
+              <tr><td><strong>3. 텐션 유지 (3~5초)</strong></td><td>물고기가 당길 때 놓고, 잠잠할 때 감기</td><td class="left">텐션이 빨간 구간에서 1.2초 지속되면 줄 끊어짐, 안전 구간 유지로 포획 완료</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>미끼 · 시간대 · 날씨별 어종 출현 확률표</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>장소</th>
+                <th>미끼</th>
+                <th>시간 · 날씨 조건</th>
+                <th class="left">출현 어종 및 확률 (합계 100%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>해변 거점</td><td>무미끼</td><td>맑은 낮</td><td class="left">은빛 전갱이 55% · 바닷게 25% · 다시마 20%</td></tr>
+              <tr><td>해변 · 바위 해안</td><td>지렁이</td><td>노을 · 밤</td><td class="left">붉은 도미 40% · 은빛 전갱이 35% · 바닷게 15% · 오징어 10%</td></tr>
+              <tr><td>바위 해안</td><td>새우살</td><td>비 오는 날</td><td class="left">붉은 도미 45% · 오징어 35% · 대왕 조개 20%</td></tr>
+              <tr><td>폭포 계곡</td><td>과일 조각</td><td>맑은 낮 · 노을</td><td class="left">민물 송어 55% · 계곡 민물새우 35% · 은어 10%</td></tr>
+              <tr><td>폭포 계곡</td><td>새우살</td><td>겨울 (눈)</td><td class="left">빙어 50% · 민물 송어 40% · 진주조개 10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section id="w3">
+        <h2>03. 사냥 · 채집 콘텐츠 (깊은 숲 · 고지대 초원)</h2>
+        <p>
+          육류 식재료는 나무 활 제작 후 깊은 숲과 고지대 초원에서 사냥으로 얻는다.
+          전투 게임처럼 복잡한 액션이 아니라, <strong>거리 유지 · 조용한 접근 · 활 차지 조준</strong>으로 야생 동물의 경계심을 피하는 리듬에 초점을 두었다.
+        </p>
+
+        <div class="img-slot ratio-16-9">
+          <span class="img-slot-badge">이미지 예정 · 인게임 플레이 UI 시안</span>
+          <strong>깊은 숲 활 사냥 &amp; 채집 플레이 화면 (조준선 · 동물 경계 아이콘)</strong>
+          <span>활을 당겨 조준하는 주인공, 멧돼지 머리 위 경계 게이지(<code>?</code> / <code>!</code>), 주변 채집 가능 식물 반짝임 표시</span>
+        </div>
+
+        <h3>활 조준 및 사냥 판정</h3>
+        <div class="callout-note">
+          <strong>활 차지 2단계</strong>: 짧게 당기면 사거리 4타일(기본 피해 1, 소형 동물 즉사), 끝까지 당기면(0.7초) 사거리 7타일(관통력 상승, 멧돼지 2발 처치).
+          달리기 상태에서는 발소리 감지 반경이 2배로 넓어져 동물이 먼저 경계 상태에 들어간다.
+        </div>
+
+        <h3>야생 동물별 행동 패턴과 획득 식재료</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>동물</th>
+                <th>출현 구역</th>
+                <th>감지 반경 (걷기/달리기)</th>
+                <th class="left">경계 · 이탈 행동 패턴</th>
+                <th class="left">획득 재료</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>야생 멧돼지</strong></td><td>깊은 숲</td><td>4 / 8 타일</td><td class="left"><code>?</code> 경계 1.5초 → 시야 내 접근 시 짧은 돌진 후 도주, 피격 2회로 처치</td><td class="left">멧돼지 살코기 · 뼈육수 재료</td></tr>
+              <tr><td><strong>산새 · 꿩</strong></td><td>고지대 초원</td><td>5 / 10 타일</td><td class="left">소리에 민감해 달리기 시 즉시 비행 이탈, 풀숲 은신 후 풀차지 1발로 포획</td><td class="left">산새 고기 · 깃털(화살 제작)</td></tr>
+              <tr><td><strong>야생 토끼</strong></td><td>야자숲 · 초원</td><td>3 / 7 타일</td><td class="left">시야에 닿으면 빠르게 굴로 도망, 측면 대기 후 단발 사격으로 포획</td><td class="left">토끼고기</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>채집 자원 수확과 재생성</h3>
+        <p>
+          과일·열매·허브·나물은 맨손으로도 채집 가능하며, 돌도끼·돌낫 제작 후에는 나무 벌목·야생 곡물 수확량이 1회당 1개 → 2개로 늘어난다.
+          채집한 일반 식재료는 2일 뒤, 희귀 버섯과 꿀은 3일 뒤 같은 구역에 다시 자란다.
+        </p>
+      </section>
+
+      <!-- 04 -->
+      <section id="w4">
+        <h2>04. 동굴 탐험 (석회 동굴 입구 · 동굴 심층)</h2>
+        <p>
+          동굴은 고급 요리 재료(암염 결정 · 동굴 흑버섯 · 황금 송로)와 발효 항아리용 점토를 얻는 심층 파밍 구역이다.
+          바깥과 달리 빛과 습기가 핵심 제약으로 작동한다.
+        </p>
+
+        <div class="img-slot ratio-16-9">
+          <span class="img-slot-badge">이미지 예정 · 인게임 플레이 UI 시안</span>
+          <strong>동굴 심층 탐험 화면 (랜턴 광원 시야 · 어둠 속 희귀 버섯 채집 UI)</strong>
+          <span>어두운 동굴 안에서 랜턴 불빛과 AI 로봇 바이저 광원만 밝아지고, 바닥의 황금 송로가 미세하게 반짝이는 장면</span>
+        </div>
+
+        <h3>조명 수단 및 동굴 환경 규칙</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>조명 / 환경 요소</th>
+                <th>시야 반경</th>
+                <th class="left">동굴 내부 작동 규칙</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>무조명 진입</strong></td><td>1.5 타일</td><td class="left">주변 지형과 희귀 채집물 식별 불가 (입구 구역 외 진입 비권장)</td></tr>
+              <tr><td><strong>나무 횃불 (초중반)</strong></td><td>4.5 타일</td><td class="left">입구(Z07) 탐험 가능, 천장 물방울·습기 구역을 지나면 불꽃이 약해져 시야가 2.5타일로 축소</td></tr>
+              <tr><td><strong>기름 랜턴 (중후반)</strong></td><td>6.5 타일</td><td class="left">습기 영향 없음, 심층(Z08) 전체를 안정적으로 탐색하며 숨겨진 균열 지름길 식별 가능</td></tr>
+              <tr><td><strong>동굴 환경 리스크</strong></td><td>—</td><td class="left">낙석 예고 먼지 구간 회피, 어두운 구역에서 과도한 체류 시 허기·수분 소모 소폭 증가</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>동굴 희귀 재료 배치 원칙</h3>
+        <p>
+          암염 결정과 동굴 흑버섯은 입구 구역(Z07)에서도 안정적으로 채집할 수 있게 두고,
+          궁극의 요리 재료인 <strong>황금 송로</strong>와 <strong>동굴 뿌리</strong>는 기름 랜턴을 준비해 심층(Z08)의 습기 구역 너머까지 들어갔을 때 미세한 포자 반짝임 단서로 발견하도록 배치했다.
+        </p>
+      </section>
+
+      <!-- 05 -->
+      <section id="w5">
+        <h2>05. 날씨 · 계절별 자원 변화표</h2>
+        <p>
+          같은 무인도라도 날씨와 계절이 바뀌면 화면 분위기와 함께 얻을 수 있는 식재료와 유리한 활동이 달라진다.
+          플레이어가 그날 날씨를 보고 오늘 낚시를 갈지, 숲으로 갈지, 동굴로 들어갈지 스스로 정하게 만든다.
+        </p>
+
+        <div class="img-slot-grid-3">
+          <div class="img-slot ratio-4-3">
+            <span class="img-slot-badge">이미지 예정 · 날씨 UI 시안</span>
+            <strong>맑은 낮</strong>
+            <span>해변 낚시 · 야생 과일 채집 · 햇볕 쬐는 로봇</span>
+          </div>
+          <div class="img-slot ratio-4-3">
+            <span class="img-slot-badge">이미지 예정 · 날씨 UI 시안</span>
+            <strong>비 오는 날</strong>
+            <span>빗줄기 HUD · 버섯 대량 출현 · 바위 해안 도미/오징어</span>
+          </div>
+          <div class="img-slot ratio-4-3">
+            <span class="img-slot-badge">이미지 예정 · 계절 UI 시안</span>
+            <strong>겨울 · 눈</strong>
+            <span>목도리 착용 주인공 · 빙어 낚시 · 따뜻한 탕 요리</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>날씨 · 계절</th>
+                <th class="left">증가 · 신규 출현 식재료</th>
+                <th class="left">감소 · 제약 요소</th>
+                <th class="left">추천 플레이 변화</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>맑은 날 (기본)</strong></td>
+                <td class="left">야생 사과 · 산딸기 · 야생 벌꿀 · 야생 밀 · 은빛 전갱이</td>
+                <td class="left">버섯류 기본 출현율 유지</td>
+                <td class="left">활 사냥, 과일·곡물 채집, 섬 안쪽 길 개척에 적합</td>
+              </tr>
+              <tr>
+                <td><strong>비 오는 날</strong></td>
+                <td class="left">숲/동굴 버섯류 2배 · 붉은 도미 · 오징어 · 대왕 조개 · 빗물 식수 자동 보충</td>
+                <td class="left">야외 모닥불은 지붕 아래에서만 유지, 산새 사냥 출현 감소</td>
+                <td class="left">바위 해안 낚시와 동굴·숲 버섯 채집, 오두막 안 가공 시설 정리에 유리</td>
+              </tr>
+              <tr>
+                <td><strong>겨울 · 눈</strong></td>
+                <td class="left">빙어 · 진주조개 · 뿌리채소(동굴 뿌리/감자류) · 숙성·훈제 보존 식재료 활용도 상승</td>
+                <td class="left">과일·산딸기·허브 야외 채집량 대폭 감소</td>
+                <td class="left">미리 염장·훈제·발효해 둔 보존 재료와 빙어·뿌리채소로 끓이기/조리기 중심 식단 운용</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="case-nav" aria-label="페이지 이동">
+          <a href="castaway-cooking-spec.html">
+            <small>세부 기획서 01</small>
+            <strong>← 요리 시스템 기획서</strong>
+          </a>
+          <a class="next" href="castaway-cooking.html">
+            <small>상위 문서</small>
+            <strong>게임 개요서로 돌아가기 →</strong>
+          </a>
+        </nav>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>임지우 · 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! · 월드 · 탐험 콘텐츠 기획서</span>
+      <div class="footer-links">
+        <a href="castaway-cooking.html">게임 개요서</a>
+        <a href="castaway-cooking-spec.html">요리 시스템 기획서</a>
+        <a href="../index.html">포트폴리오 홈</a>
+        <a href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
