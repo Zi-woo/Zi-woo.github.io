@@ -486,6 +486,60 @@ a {
   margin: 18px 0 22px;
 }
 
+/* Vertical Scroll-Reading Opening Comic */
+.comic-scroll-reader {
+  max-width: 740px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.comic-scroll-page {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid var(--sand-line-strong);
+  box-shadow: 0 18px 44px rgba(42, 33, 28, 0.12);
+}
+
+.comic-scroll-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ending-art-frame {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--sand-line-strong);
+  background: #1a1619;
+}
+
+.ending-art-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.spec-diagram-frame {
+  margin: 18px 0 22px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--sand-line-strong);
+  background: #fbf7ee;
+  box-shadow: 0 8px 24px rgba(42, 33, 28, 0.05);
+}
+
+.spec-diagram-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Visual American Comic 6-Panel Page Staging */
 .comic-page {
   padding: 18px;
