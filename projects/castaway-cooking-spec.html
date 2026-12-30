@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 요리 시스템 기획서. 64종 식재료 조합 계산, 조리법 5종, 난이도 3단계 정중앙 100점 채점 공식, 모구 시식 점수 및 전수 검증.">
+  <meta name="description" content="무인도라고 해도 고급 요리가 먹고 싶어! 시스템 기획서. 64종 식재료 조합 계산, 조리법 5종, 난이도 3단계 정중앙 100점 채점 공식, 시식 점수 및 전수 검증.">
   <meta name="theme-color" content="#f6efe2">
-  <title>요리 시스템 기획서 | 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</title>
+  <title>시스템 기획서 | 무인도라고 해도 고급 요리가 먹고 싶어!</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1619%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23f0c980%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="castaway-theme.css">
@@ -16,22 +16,23 @@
     <div class="container header-inner">
       <a class="brand" href="castaway-cooking.html">
         <span class="brand-name">← 게임 개요서</span>
-        <span class="brand-role">무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</span>
+        <span class="brand-role">무인도라고 해도 고급 요리가 먹고 싶어!</span>
       </a>
       <nav class="site-nav no-print" aria-label="기획서 메뉴">
-        <a href="castaway-cooking-world.html" class="hide-sm">월드 · 탐험 기획서</a>
+        <a href="castaway-cooking-world.html" class="hide-sm">콘텐츠 기획서</a>
         <a href="../index.html" class="hide-sm">포트폴리오 홈</a>
-        <button type="button" onclick="window.print()" class="btn btn-paper-outline" style="padding:7px 14px; font-size:13px;">인쇄 / PDF 저장</button>
+        <a href="../documents/castaway-cooking-spec.pdf" target="_blank" rel="noopener" class="btn btn-paper-outline" style="padding:7px 14px; font-size:13px;">PDF 열기 ↗</a>
+        <a href="../documents/castaway-cooking-spec.pdf" download class="btn btn-warm" style="padding:7px 14px; font-size:13px;">다운로드 ↓</a>
       </nav>
     </div>
   </header>
 
   <section class="spec-hero">
     <div class="container">
-      <p class="section-kicker">SYSTEM DESIGN · 요리 시스템 기획서</p>
-      <h1>재료 성질 기반 요리 조합 &amp; 모구 시식 채점 설계</h1>
+      <p class="section-kicker">SYSTEM DESIGN · 시스템 기획서</p>
+      <h1>재료 성질 기반 요리 조합 및 시식 채점 설계</h1>
       <p class="section-desc" style="max-width:740px;">
-        64종 식재료의 맛·향·분류와 조리법 5종·가공 3종이 맞물려 결과 요리와 모구의 시식 점수로 이어지는 규칙,
+        64종 식재료의 맛·향·분류와 조리법 5종·가공 3종이 맞물려 결과 요리와 시식 점수로 이어지는 규칙,
         그리고 난이도별 정상 조합 풀 전수 검증 결과를 정리한 시스템 기획서입니다.
       </p>
     </div>
@@ -45,9 +46,9 @@
         <li><a href="#s2">02. 식재료 64종 · 조리 5종 · 가공 3종</a></li>
         <li><a href="#s3">03. 2단계 분류 조합 판정</a></li>
         <li><a href="#s4">04. 난이도별 채점 공식과 도달 검증</a></li>
-        <li><a href="#s5">05. 모구 시식 점수와 맛 평가 구조</a></li>
+        <li><a href="#s5">05. 시식 점수와 맛 평가 구조</a></li>
         <li><a href="#s6">06. 140조합 및 시나리오 검증 결과</a></li>
-        <li><a href="#simulator">07. 요리 조합 · 모구 시식 체험</a></li>
+        <li><a href="#simulator">07. 요리 조합 · 시식 체험</a></li>
       </ol>
     </aside>
 
@@ -320,17 +321,17 @@
 
       <!-- 05 -->
       <section id="s5">
-        <h2>05. 모구 시식 점수와 맛 평가 구조</h2>
+        <h2>05. 시식 점수와 맛 평가 구조</h2>
         <p>
-          요리를 완성해 모구에게 건네면 전면 입 해치가 열려 맛을 본 뒤 <strong>0~100점 점수</strong>를 띄우고 자연스러운 한마디 평가를 출력한다.
+          요리를 완성해 AI 로봇(모구)에게 건네면 전면 입 해치가 열려 맛을 본 뒤 <strong>0~100점 점수</strong>를 띄우고 자연스러운 한마디 평가를 출력한다.
           기계적인 경고 문구 대신 우세 맛·과다/충돌 여부·어울리는 향·특수 재료에 따라 반응이 달라지며, 90점 이상 고득점 기록은 진엔딩 달성 조건과도 연결된다.
         </p>
 
         <figure style="margin:18px 0 22px;">
           <div class="cinema-frame">
-            <img src="../assets/castaway/ingame-mogu-tasting.png" alt="모구 시식 평가 연출 UI: 과일소스 고기조림 96점 점수와 한마디 평가 말풍선">
+            <img src="../assets/castaway/ingame-mogu-tasting.png" alt="AI 로봇 시식 평가 연출 UI: 과일소스 고기조림 96점 점수와 한마디 평가 말풍선">
           </div>
-          <figcaption class="frame-caption">모구 시식 &amp; 0~100점 점수판 연출 UI</figcaption>
+          <figcaption class="frame-caption">시식 &amp; 0~100점 점수판 연출 UI</figcaption>
         </figure>
 
         <div class="table-wrap">
@@ -369,7 +370,7 @@
                 <th class="left">테스트 조합</th>
                 <th>결과 요리</th>
                 <th>점수</th>
-                <th class="left">모구 시식 평</th>
+                <th class="left">시식 평가</th>
               </tr>
             </thead>
             <tbody>
@@ -388,10 +389,10 @@
 
       <!-- 07 INTERACTIVE MINI-GAME -->
       <section id="simulator" class="no-print">
-        <h2>07. 요리 조합 · 모구 시식 체험</h2>
+        <h2>07. 요리 조합 · 시식 체험</h2>
         <p>
           위에서 설계한 64종 식재료와 5가지 조리법, 난이도별 정중앙 채점 공식을 그대로 반영한 체험 도구입니다.
-          재료를 2~4개 골라 모구에게 먹여 보고 결과 요리와 점수·평가를 직접 확인해 볼 수 있습니다.
+          재료를 2~4개 골라 시식해 보고 결과 요리와 점수·평가를 직접 확인해 볼 수 있습니다.
         </p>
 
         <div class="sim-app" id="cookingSimulatorApp">
@@ -428,12 +429,12 @@
 
         <nav class="case-nav" aria-label="페이지 이동">
           <a href="castaway-cooking.html">
-            <small>상위 문서</small>
-            <strong>← 게임 개요서로 돌아가기</strong>
+            <small>게임 개요서</small>
+            <strong>← 무인도라고 해도 고급 요리가 먹고 싶어!</strong>
           </a>
           <a class="next" href="castaway-cooking-world.html">
-            <small>상세 기획서 02</small>
-            <strong>월드 · 탐험 콘텐츠 기획서 →</strong>
+            <small>콘텐츠 기획서</small>
+            <strong>구역 동선 · 파밍 콘텐츠(낚시·사냥·동굴) · 날씨별 자원 변화 →</strong>
           </a>
         </nav>
       </section>
@@ -442,10 +443,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>임지우 · 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! · 요리 시스템 기획서</span>
+      <span>임지우 · 무인도라고 해도 고급 요리가 먹고 싶어! · 시스템 기획서</span>
       <div class="footer-links">
         <a href="castaway-cooking.html">게임 개요서</a>
-        <a href="castaway-cooking-world.html">월드 · 탐험 기획서</a>
+        <a href="castaway-cooking-world.html">콘텐츠 기획서</a>
         <a href="../index.html">포트폴리오 홈</a>
         <a href="#top">맨 위로 ↑</a>
       </div>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! 월드·탐험 콘텐츠 기획서. 섬 지도, 낚시·사냥·동굴 탐험 규칙, 날씨·계절별 자원 변화표 수록.">
+  <meta name="description" content="무인도라고 해도 고급 요리가 먹고 싶어! 콘텐츠 기획서. 구역 동선, 낚시·사냥·동굴 탐험 규칙, 날씨·계절별 자원 변화표 수록.">
   <meta name="theme-color" content="#f6efe2">
-  <title>월드 · 탐험 콘텐츠 기획서 | 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</title>
+  <title>콘텐츠 기획서 | 무인도라고 해도 고급 요리가 먹고 싶어!</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1619%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23f0c980%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="castaway-theme.css">
@@ -16,23 +16,24 @@
     <div class="container header-inner">
       <a class="brand" href="castaway-cooking.html">
         <span class="brand-name">← 게임 개요서</span>
-        <span class="brand-role">무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어!</span>
+        <span class="brand-role">무인도라고 해도 고급 요리가 먹고 싶어!</span>
       </a>
       <nav class="site-nav no-print" aria-label="기획서 메뉴">
-        <a href="castaway-cooking-spec.html" class="hide-sm">요리 시스템 기획서</a>
+        <a href="castaway-cooking-spec.html" class="hide-sm">시스템 기획서</a>
         <a href="../index.html" class="hide-sm">포트폴리오 홈</a>
-        <button type="button" onclick="window.print()" class="btn btn-paper-outline" style="padding:7px 14px; font-size:13px;">인쇄 / PDF 저장</button>
+        <a href="../documents/castaway-world-spec.pdf" target="_blank" rel="noopener" class="btn btn-paper-outline" style="padding:7px 14px; font-size:13px;">PDF 열기 ↗</a>
+        <a href="../documents/castaway-world-spec.pdf" download class="btn btn-warm" style="padding:7px 14px; font-size:13px;">다운로드 ↓</a>
       </nav>
     </div>
   </header>
 
   <section class="spec-hero">
     <div class="container">
-      <p class="section-kicker">CONTENT &amp; WORLD DESIGN · 월드 · 탐험 콘텐츠 기획서</p>
-      <h1>무인도 월드 구조 · 파밍 콘텐츠(낚시·사냥·동굴) · 날씨별 자원 변화</h1>
+      <p class="section-kicker">CONTENT DESIGN · 콘텐츠 기획서</p>
+      <h1>구역 동선 · 파밍 콘텐츠(낚시·사냥·동굴) · 날씨별 자원 변화</h1>
       <p class="section-desc" style="max-width:760px;">
-        해변 거점에서 출발해 도구를 만들어 섬 안쪽으로 영역을 넓히는 월드 구성과,
-        낚시·사냥·동굴 탐험 규칙 및 날씨·계절에 따른 출현 식재료 변화를 정리한 기획서입니다.
+        해변 거점에서 출발해 도구를 만들어 섬 안쪽으로 영역을 넓히는 구역 동선과,
+        낚시·사냥·동굴 탐험 규칙 및 날씨·계절에 따른 출현 식재료 변화를 정리한 콘텐츠 기획서입니다.
       </p>
     </div>
   </section>
@@ -41,7 +42,7 @@
     <aside class="spec-toc" aria-label="문서 목차">
       <p class="spec-toc-title">CONTENTS</p>
       <ol>
-        <li><a href="#w1">01. 무인도 지도와 8구역 구성</a></li>
+        <li><a href="#w1">01. 전체 지도와 구역 동선</a></li>
         <li><a href="#w2">02. 낚시 콘텐츠</a></li>
         <li><a href="#w3">03. 사냥 · 채집 콘텐츠</a></li>
         <li><a href="#w4">04. 동굴 탐험</a></li>
@@ -52,9 +53,9 @@
     <article class="spec-article">
       <!-- 01 -->
       <section id="w1">
-        <h2>01. 무인도 지도와 8구역 구성</h2>
+        <h2>01. 전체 지도와 구역 동선</h2>
         <p>
-          무인도는 횡스크롤 8개 구역으로 이루어져 있다. 구역 이동은 좌우 끝 포탈뿐만 아니라 맵 가운데 배경 진입로(숲길 입구·암벽 계단·폭포 뒤 동굴)로도 이어지며,
+          섬은 횡스크롤 8개 구역으로 이루어져 있다. 구역 이동은 좌우 끝 포탈뿐만 아니라 맵 가운데 배경 진입로(숲길 입구·암벽 계단·폭포 뒤 동굴)로도 이어지며,
           깊게 들어가기만 하면 돌아오는 길이 지나치게 길어지지 않도록 같은 장소도 여러 경로로 오갈 수 있는 연결 통로(통나무 다리·하류 뗏목·해식 터널)를 두었다.
         </p>
 
@@ -297,12 +298,12 @@
 
         <nav class="case-nav" aria-label="페이지 이동">
           <a href="castaway-cooking-spec.html">
-            <small>상세 기획서 01</small>
-            <strong>← 요리 시스템 기획서</strong>
+            <small>시스템 기획서</small>
+            <strong>← 재료 성질 기반 요리 조합 및 시식 채점 설계</strong>
           </a>
           <a class="next" href="castaway-cooking.html">
-            <small>상위 문서</small>
-            <strong>게임 개요서로 돌아가기 →</strong>
+            <small>게임 개요서</small>
+            <strong>무인도라고 해도 고급 요리가 먹고 싶어! →</strong>
           </a>
         </nav>
       </section>
@@ -311,10 +312,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>임지우 · 무인도라 할지라도 내 입에 들어가는 건 포기할 수 없어! · 월드 · 탐험 콘텐츠 기획서</span>
+      <span>임지우 · 무인도라고 해도 고급 요리가 먹고 싶어! · 콘텐츠 기획서</span>
       <div class="footer-links">
         <a href="castaway-cooking.html">게임 개요서</a>
-        <a href="castaway-cooking-spec.html">요리 시스템 기획서</a>
+        <a href="castaway-cooking-spec.html">시스템 기획서</a>
         <a href="../index.html">포트폴리오 홈</a>
         <a href="#top">맨 위로 ↑</a>
       </div>
