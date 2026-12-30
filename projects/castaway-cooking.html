@@ -125,7 +125,7 @@
             </div>
             <div class="char-block">
               <h3>모구 · AI 로봇</h3>
-              <p>쿠루와 함께 무인도에 표류하게 된 소형 AI 로봇. 음식을 섭취해 맛과 향, 식감, 영양 성분을 분석할 수 있다. 정확하고 객관적인 평가를 내리도록 설계되었지만, 유독 맛있는 음식 앞에서는 감정을 숨기지 못한다. 쿠루의 요리를 평가하고 새로운 레시피 개발을 도우며 무인도 생활을 함께한다.</p>
+              <p>쿠루와 함께 무인도에 표류하게 된 소형 AI 로봇. 음식을 섭취해 맛과 향을 정밀하게 분석할 수 있다. 정확하고 객관적인 평가를 내리도록 설계되었지만, 유독 맛있는 음식 앞에서는 감정을 숨기지 못한다. 쿠루의 요리를 평가하고 새로운 레시피 개발을 도우며 무인도 생활을 함께한다.</p>
             </div>
           </div>
         </div>
@@ -234,7 +234,7 @@
           <h2>요리와 모구의 시식 점수</h2>
           <p class="section-desc">
             섬 곳곳에서 모은 식재료와 조리법을 조합해 요리를 만들고 모구에게 먹입니다.
-            모구는 맛을 본 뒤 0~100점 점수와 함께 자연스러운 한마디 평가를 들려주며, 고득점 요리를 쌓을수록 진엔딩에 가까워집니다.
+            모구는 맛을 본 뒤 0~100점 점수와 함께 한마디 평가를 들려주며, 고득점 요리를 쌓을수록 진엔딩에 가까워집니다.
           </p>
         </div>
 
@@ -276,7 +276,7 @@
             <div class="compare-inputs">야생 사과 + 야생 벌꿀 × 2 · 조리기</div>
             <div class="compare-head">
               <div class="compare-dish">너무 단 덩어리</div>
-              <span class="compare-score is-fail">0점</span>
+              <span class="compare-score is-fail">12점</span>
             </div>
             <p class="compare-quote">“으, 단맛이 너무 강해서 한 입만 먹어도 금방 물려요.”</p>
           </div>
@@ -321,7 +321,7 @@
             <div class="ending-slide-body">
               <span class="ending-slide-label">NORMAL ENDING</span>
               <h3>일반 엔딩 · 무인도 정착</h3>
-              <p>특정 일자까지 거처와 식사, 식수를 챙기며 무사히 살아남으면, 무인도에서 이렇게 살아가는 것도 괜찮겠다며 모구와 평화롭게 눌러앉아 일상을 이어가는 결말입니다.</p>
+              <p>D+30까지 거처와 식사, 식수를 챙기며 무사히 살아남으면, 무인도에서 이렇게 살아가는 것도 괜찮겠다며 모구와 평화롭게 눌러앉아 일상을 이어가는 결말입니다.</p>
             </div>
           </div>
 
@@ -332,7 +332,7 @@
             <div class="ending-slide-body">
               <span class="ending-slide-label">TRUE ENDING</span>
               <h3>진엔딩 · 무인도 맛집</h3>
-              <p>기한 안에 90점 이상 고득점 요리를 쌓거나 궁극의 요리를 완성하면, 어느 날 갑자기 수많은 사람들이 배를 타고 섬으로 찾아옵니다.</p>
+              <p>D+30 안에 서로 다른 90점 이상 고득점 요리를 5종 이상 쌓거나 궁극의 요리(무인도 황금 코스 한 상)를 완성하면, 어느 날 갑자기 수많은 사람들이 배를 타고 섬으로 찾아옵니다.</p>
               <div class="ending-quote-box">
                 알고 보니 모구가 그동안의 요리를 몰래 포스팅해 ‘무인도 맛집’으로 유명해지면서 사람들이 배를 타고 찾아온다.<br>
                 <strong>“통신이 되면 나한테 말을 했어야지!” — “안 물어보셨잖아요.”</strong>
@@ -413,13 +413,11 @@
 
   <script>
     const header = document.getElementById("siteHeader");
-    const opening = document.getElementById("opening");
-    const cooking = document.getElementById("cooking");
+    const hero = document.getElementById("hero");
     function syncHeader() {
       const y = window.scrollY;
-      const darkEnd = opening.offsetTop + opening.offsetHeight - 66;
-      const inCooking = y >= cooking.offsetTop - 66 && y < cooking.offsetTop + cooking.offsetHeight - 66;
-      header.classList.toggle("on-paper", !(y < darkEnd || inCooking));
+      const darkEnd = hero.offsetTop + hero.offsetHeight - 66;
+      header.classList.toggle("on-paper", y >= darkEnd);
     }
     window.addEventListener("scroll", syncHeader, { passive: true });
     window.addEventListener("resize", syncHeader);

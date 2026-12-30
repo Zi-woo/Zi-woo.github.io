@@ -276,7 +276,9 @@
 
     if (finalScore <= 30) {
       if (issues.includes("over_sweet")) dishName = "너무 단 덩어리 (실패작)";
-      else if (issues.includes("over_bitter") || issues.includes("clash_bitter")) dishName = "까맣게 탄 쓴 요리 (실패작)";
+      else if (issues.includes("over_bitter") || issues.includes("clash_bitter")) {
+        dishName = (method === "boil" || method === "steam") ? "지나치게 쓴 요리 (실패작)" : "까맣게 탄 쓴 요리 (실패작)";
+      }
       else if (issues.includes("over_salty") || issues.includes("clash_salty")) dishName = "소금 덩어리 (실패작)";
       else dishName = "정체불명의 혼합물 (실패작)";
     }

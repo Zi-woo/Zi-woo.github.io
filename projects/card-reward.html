@@ -81,6 +81,9 @@
           <section id="s1" class="webdoc-section">
             <h2>01. 보상 생성·저장 분리 구조</h2>
             <p>재접속이나 화면 재진입으로 좋은 카드를 다시 뽑거나 같은 카드를 두 번 얻지 못하도록 <strong>보상 생성과 지급을 분리</strong>한다. 전투 승리 직후 유물과 확률을 적용해 후보와 난수 상태를 함께 저장하고, 보상 화면을 다시 열어도 저장된 후보만 표시한다.</p>
+            <div class="webdoc-callout">
+              <strong>원작 동작과의 구분</strong>: 실제 <em>Slay The Spire</em> 원작은 방 진입 시점에 상태를 저장하고 결정론적 난수 시드(<code>cardRng</code>)로 재추첨을 막는다. 본 문서에서는 보상 화면 재진입·중복 수령 예외를 시스템 단위로 명확히 통제하기 위해 <strong>보상 생성과 지급 트랜잭션을 분리한 저장 구조</strong>로 재정리했다.
+            </div>
 
             <div class="webdoc-slide-grid is-single">
               <figure class="webdoc-figure">

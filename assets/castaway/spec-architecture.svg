@@ -23,7 +23,7 @@
   <!-- Top Input Banner -->
   <rect class="card-dark" x="28" y="24" width="904" height="62" rx="12"/>
   <text class="t-white" x="52" y="51">식재료 64종 (2~4개 투입) × 조리법 5종  =  중복 허용 4,071,600가지 조합</text>
-  <text class="t-white-sub" x="52" y="72">1:1 레시피 대신 분류 조합(140) + 특수 예외(4) = 144개 결과 틀과 맛·향 수치 계산으로 압축 처리</text>
+  <text class="t-white-sub" x="52" y="72">1:1 레시피 대신 분류 조합(140) + 3종 모둠(5) + 특수 예외(4) = 149개 결과 틀과 맛·향 수치 계산으로 압축 처리</text>
 
   <!-- Arrow down from banner -->
   <line class="line" x1="160" y1="86" x2="160" y2="124" marker-end="url(#arr)"/>
