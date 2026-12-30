@@ -6,6 +6,13 @@
   <meta name="description" content="Slay The Spire 카드 보상 시스템의 유물 적용 순서, 희귀도 보정 확률, 저장·재진입·지급 처리와 검증 기준을 정리한 시스템 역기획서">
   <meta name="theme-color" content="#151b1d">
   <title>카드 보상 시스템 | 임지우</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="임지우 게임기획 포트폴리오">
+  <meta property="og:title" content="카드 보상 시스템 | 임지우">
+  <meta property="og:description" content="Slay The Spire 카드 보상 시스템의 유물 적용 순서, 희귀도 보정 확률, 저장·재진입·지급 처리와 검증 기준을 정리한 시스템 역기획서">
+  <meta property="og:url" content="https://zi-woo.github.io/projects/card-reward.html">
+  <meta property="og:image" content="https://zi-woo.github.io/assets/previews/card-reward-visual.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23151b1d%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23d9bf90%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../style.css">
@@ -55,10 +62,10 @@
         </div>
 
         <dl class="spec-strip">
-          <div class="spec-item"><dt>기획 유형</dt><dd>시스템 역기획</dd></div>
+          <div class="spec-item"><dt>기획 유형</dt><dd>시스템 역기획서</dd></div>
           <div class="spec-item"><dt>대상 게임</dt><dd>Slay The Spire</dd></div>
           <div class="spec-item"><dt>핵심 범위</dt><dd>유물 적용 순서 · 희귀도 보정 · 저장/지급</dd></div>
-          <div class="spec-item"><dt>원본 분량</dt><dd>16쪽 전문 수록</dd></div>
+          <div class="spec-item"><dt>원본 분량</dt><dd>17쪽 전문 수록</dd></div>
         </dl>
       </div>
     </section>
@@ -271,10 +278,29 @@
               </figure>
             </div>
 
+            <h3>개발자 전달용 데이터 스키마 (재구성 명세)</h3>
+            <p>확률 규칙과 런 상태를 테이블로 분리해 밸런스 수정 시 코드 변경 없이 데이터로 대응할 수 있게 정리했다. 원작 내부 클래스 추출이 아닌 협업용 설계 명세다.</p>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>테이블</th><th class="left">핵심 필드</th><th>타입</th><th class="left">제약 및 역할</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>CardMaster</strong></td><td class="left"><code>card_id (PK)</code>, <code>character</code>, <code>rarity</code>, <code>type</code>, <code>reward_pool</code></td><td>string / enum / bool</td><td class="left">기본 보상 풀 필터링 (강화판 동일 ID, 특수·저주 제외)</td></tr>
+                  <tr><td><strong>RewardRule</strong></td><td class="left"><code>rule_id (PK)</code>, <code>encounter_type</code>, <code>pack_count</code>, <code>candidate_count</code>, <code>rare_pct</code></td><td>enum / int / decimal</td><td class="left">전투 유형별 보상 횟수·후보 수·기본 희귀도 확률</td></tr>
+                  <tr><td><strong>UpgradeRule</strong></td><td class="left"><code>act</code>, <code>ascension_min/max (PK)</code>, <code>upgrade_pct</code></td><td>int / decimal</td><td class="left">막·승천별 일반/고급 강화 확률 (구간 중복 금지)</td></tr>
+                  <tr><td><strong>RelicRule</strong></td><td class="left"><code>relic_id</code>, <code>phase (PK)</code>, <code>operation</code>, <code>value</code></td><td>string / enum / decimal</td><td class="left">적용 시점(<code>COUNT/PACK/RARITY/POOL/UPGRADE/RESOLVE</code>) 분리</td></tr>
+                  <tr><td><strong>RunRewardState</strong></td><td class="left"><code>run_id (PK)</code>, <code>rare_offset_pp</code>, <code>rng_state</code></td><td>string / int / opaque</td><td class="left">누적 희귀도 보정값(<code>-5~+40</code>) 및 난수 상태 영속화</td></tr>
+                  <tr><td><strong>RewardPack</strong></td><td class="left"><code>pack_id (PK)</code>, <code>run_id (FK)</code>, <code>rule_id (FK)</code>, <code>status</code></td><td>string / enum</td><td class="left">보상 묶음 상태(<code>PENDING / TAKEN / SKIPPED / BOWL</code>)</td></tr>
+                  <tr><td><strong>Candidate</strong></td><td class="left"><code>pack_id</code>, <code>slot_index (PK)</code>, <code>card_id (FK)</code>, <code>upgraded</code></td><td>int / string / bool</td><td class="left">동일 <code>pack_id</code> 내 <code>card_id</code> 중복 금지, 강화 표시 일치</td></tr>
+                </tbody>
+              </table>
+            </div>
+
             <section class="case-end">
               <div>
                 <h2>카드 보상 시스템</h2>
-                <p>16쪽 전체 PDF 원본 · 유물 적용 순서·확률 보정·데이터 및 검증</p>
+                <p>17쪽 전체 PDF 원본 · 유물 적용 순서·확률 보정·데이터 스키마 및 검증</p>
               </div>
               <div class="actions">
                 <a class="btn btn-primary" href="../documents/card-reward.pdf" target="_blank" rel="noopener">원본 PDF 열기 ↗</a>

@@ -6,6 +6,13 @@
   <meta name="description" content="Slay The Spire 2 1막 보스 밴텀·의식의 신수·혈족의 특수 규칙에 따라 달라지는 카드 효율을 덱 비교로 검증한 전투 밸런스 분석서">
   <meta name="theme-color" content="#151b1d">
   <title>과성장 보스와 카드 선택 | 임지우</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="임지우 게임기획 포트폴리오">
+  <meta property="og:title" content="과성장 보스와 카드 선택 | 임지우">
+  <meta property="og:description" content="Slay The Spire 2 1막 보스 밴텀·의식의 신수·혈족의 특수 규칙에 따라 달라지는 카드 효율을 덱 비교로 검증한 전투 밸런스 분석서">
+  <meta property="og:url" content="https://zi-woo.github.io/projects/overgrowth.html">
+  <meta property="og:image" content="https://zi-woo.github.io/assets/previews/overgrowth-visual.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23151b1d%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23d9bf90%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../style.css">
@@ -55,10 +62,10 @@
         </div>
 
         <dl class="spec-strip">
-          <div class="spec-item"><dt>기획 유형</dt><dd>전투 밸런스 분석</dd></div>
+          <div class="spec-item"><dt>기획 유형</dt><dd>전투 밸런스 분석서</dd></div>
           <div class="spec-item"><dt>대상 게임</dt><dd>Slay The Spire 2</dd></div>
-          <div class="spec-item"><dt>검증 조건</dt><dd>승천 10 아이언클래드 · 덱별 32회</dd></div>
-          <div class="spec-item"><dt>원본 분량</dt><dd>22쪽 전문 수록</dd></div>
+          <div class="spec-item"><dt>검증 조건</dt><dd>v0.111.1 · 승천 10 · 덱별 32회</dd></div>
+          <div class="spec-item"><dt>원본 분량</dt><dd>23쪽 전문 수록</dd></div>
         </dl>
       </div>
     </section>
@@ -138,7 +145,8 @@
 
             <p>미끈거림이 5회 이상 남은 턴에 타격 2장·수비 2장과 함께 들어오면 몽둥이질은 쓰지 못해 손패 한 칸을 낭비(제거 2회)하지만, 부메랑 칼날은 5회, 이중 타격은 4회까지 미끈거림을 깎아낸다.</p>
 
-            <h3>보상 카드 1장 추가 및 2장 조합 덱 비교 (각 32회)</h3>
+            <h3>보상 카드 1장 추가(공통 17장 + 1장) 및 2장 조합 덱 비교 (각 32회)</h3>
+            <p>1장 추가 비교는 시작 10장 + 공통 보상 6장에 <strong>폼멜 타격 1장</strong>을 고정한 17장 기준으로 진행했다.</p>
             <div class="webdoc-table-wrap">
               <table class="webdoc-table">
                 <thead>
@@ -290,10 +298,25 @@
               </div>
             </div>
 
+            <h3>실험 조건 · 해석 한계 및 밸런스 시사점</h3>
+            <div class="webdoc-table-wrap">
+              <table class="webdoc-table">
+                <thead>
+                  <tr><th>검증 항목</th><th class="left">적용 기준 및 해석 보완</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>분석 기준 판본</strong></td><td class="left"><em>Slay The Spire 2</em> 얼리액세스 <code>v0.111.1</code> 수치 기준 (향후 패치에 따라 보스 체력·행동 수치는 변동 가능)</td></tr>
+                  <tr><td><strong>통제 조건 · 표본</strong></td><td class="left">공통 유물 3종·물약 2종 고정(힘 획득 카드·유물 제외) · 조건당 <strong>n = 32회</strong> 반복 검증 (승률 70~90% 구간 95% 신뢰구간 폭 약 ±10~16%p)</td></tr>
+                  <tr><td><strong>밴텀 1장 vs 2장</strong></td><td class="left">1장 비교(<code>부메랑 칼날 + 폼멜 타격</code>, 91% / 체력 9.5)가 2장 비교(<code>부메랑 칼날 + 이중 타격</code>, 75% / 체력 13.0)보다 승률이 높은 이유는 폼멜 타격의 드로우 순환 효과와 n=32 표본 분산 영향이며, 종료 평균 체력은 연타 2장 덱이 더 높다.</td></tr>
+                  <tr><td><strong>혈족 타깃 정책</strong></td><td class="left">광역 0/1/2장 비교는 턴별 처치 각에 따라 대상을 바꾸는 <strong>상황 대응 타깃팅</strong> 기준이고, 사제·추종자 우선 비교는 단일 공격 대상을 끝까지 고정한 대조 실험이므로 절대 승률 수치가 다르다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
             <section class="case-end">
               <div>
                 <h2>과성장 보스와 카드 선택</h2>
-                <p>22쪽 전체 PDF 원본 · 3종 보스 덱 비교 시뮬레이션 수록</p>
+                <p>23쪽 전체 PDF 원본 · 3종 보스 덱 비교 및 실험 조건·한계 보완 수록</p>
               </div>
               <div class="actions">
                 <a class="btn btn-primary" href="../documents/overgrowth.pdf" target="_blank" rel="noopener">원본 PDF 열기 ↗</a>

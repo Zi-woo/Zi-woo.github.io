@@ -6,6 +6,13 @@
   <meta name="description" content="무인도라고 해도 고급 요리가 먹고 싶어! 시스템 기획서. 64종 식재료 조합 압축 구조, 조리법 5종, 난이도별 채점 공식, 시식 점수 및 시뮬레이션 검증.">
   <meta name="theme-color" content="#f6efe2">
   <title>시스템 기획서 | 무인도라고 해도 고급 요리가 먹고 싶어!</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="임지우 게임기획 포트폴리오">
+  <meta property="og:title" content="시스템 기획서 | 무인도라고 해도 고급 요리가 먹고 싶어!">
+  <meta property="og:description" content="무인도라고 해도 고급 요리가 먹고 싶어! 시스템 기획서. 64종 식재료 조합 압축 구조, 조리법 5종, 난이도별 채점 공식, 시식 점수 및 시뮬레이션 검증.">
+  <meta property="og:url" content="https://zi-woo.github.io/projects/castaway-cooking-spec.html">
+  <meta property="og:image" content="https://zi-woo.github.io/assets/castaway/ingame-cooking-ui.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1619%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-weight=%27800%27 font-size=%2728%27 fill=%27%23f0c980%27%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="castaway-theme.css">
@@ -425,10 +432,36 @@
               <tr><td class="left">붉은 도미 + 바닷소금 (굽기)</td><td><strong>숯불 생선구이</strong></td><td><span class="pill-pass">95점</span></td><td class="left">감칠맛과 짠맛의 밸런스가 딱 좋아요! 모닥불에서 갓 구운 불향이 식욕을 돋우네요.</td></tr>
               <tr><td class="left">야생 꿩고기 × 2 + 바닷소금 + 야생 고추 (볶기)</td><td><strong>매콤 고기볶음</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 화끈한 고추향이 뒤에서 톡 쏘는 매력이 있어요. (1개 투입 시 87점)</td></tr>
               <tr><td class="left">멧돼지 갈비 + 야생 감귤 + 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 상큼한 감귤향 덕분에 느끼하지 않고 깔끔해요.</td></tr>
-              <tr><td class="left">야생 사과 + 멧돼지 살코기 + 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">88점</span></td><td class="left">맛있게 잘 됐어요. 은은한 사과향이 뒤따라와서 기분 좋네요.</td></tr>
+              <tr><td class="left">야생 사과 + 멧돼지 살코기 + 간장 (조리기)</td><td><strong>과일소스 고기조림</strong></td><td><span class="pill-pass">88점</span></td><td class="left">맛있게 잘 됐어요. 은은한 사과향이 뒤따라와서 기분 좋네요. 신맛이 살짝만 더 살면 완벽하겠어요.</td></tr>
               <tr><td class="left">야생 사과 + 야생 밀 반죽 + 산딸기 (굽기)</td><td><strong>무인도 애플파이</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 은은한 사과향이 뒤따라와서 기분 좋네요.</td></tr>
               <tr><td class="left">황금 송로 + 훈제 멧돼지 고기 + 대왕 조개 + 감귤식초 (끓이기)</td><td><strong>무인도 황금 코스 한 상</strong></td><td><span class="pill-pass">100점</span></td><td class="left">와, 이건 정말 완벽해요! 숙성된 깊은 향이 재료들을 잘 묶어 줘요.</td></tr>
               <tr><td class="left">야생 사과 + 야생 벌꿀 × 2 (조리기)</td><td><strong>너무 단 덩어리 (실패작)</strong></td><td><span class="pill-fail">12점</span></td><td class="left">으, 단맛이 너무 강해서 한 입만 먹어도 금방 물려요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>개발자 전달용 데이터 테이블 구조</h3>
+        <p>신규 식재료나 요리 프로필을 코드 수정 없이 데이터 행 추가만으로 확장할 수 있도록 테이블 컬럼과 타입을 분리했다.</p>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>테이블</th>
+                <th>필드명</th>
+                <th>타입</th>
+                <th class="left">제약 및 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>IngredientTable</strong></td><td><code>ingredient_id</code></td><td>string (PK)</td><td class="left">고유 식재료 키 (예: <code>boar_rib</code>, <code>wild_citrus</code>)</td></tr>
+              <tr><td><strong>IngredientTable</strong></td><td><code>category</code></td><td>enum</td><td class="left"><code>FISH / MEAT / INSECT / FRUIT / VEG / MUSHROOM / GRAIN / SEASONING</code></td></tr>
+              <tr><td><strong>IngredientTable</strong></td><td><code>taste_vec[6]</code></td><td>uint8[6]</td><td class="left">단·짠·신·감칠·매운·쓴맛 각 <code>0~5</code> 정수 벡터</td></tr>
+              <tr><td><strong>IngredientTable</strong></td><td><code>aroma_id</code></td><td>enum</td><td class="left">재료 고유 향 19종 중 1종 (<code>roast</code>는 굽기 시 동적 부여)</td></tr>
+              <tr><td><strong>DishProfileTable</strong></td><td><code>profile_id</code></td><td>string (PK)</td><td class="left">채점 프로필 키 (예: <code>fruit_meat_braise</code>, <code>golden_course</code>)</td></tr>
+              <tr><td><strong>DishProfileTable</strong></td><td><code>tier</code></td><td>enum</td><td class="left"><code>BASIC / MID / HARD</code> (기본점·경계 인정률·감점 배율 결정)</td></tr>
+              <tr><td><strong>DishProfileTable</strong></td><td><code>core_bands</code></td><td>map&lt;taste, int[4]&gt;</td><td class="left">핵심 맛별 <code>(lo, peak, hi, over_at)</code> 4튜플 (예: <code>sweet: [5,7,8,11]</code>)</td></tr>
+              <tr><td><strong>DishProfileTable</strong></td><td><code>clash_limits</code></td><td>map&lt;taste, uint8&gt;</td><td class="left">충돌 금기 맛 하한선 (초과 시 티어별 감점 적용)</td></tr>
+              <tr><td><strong>DishProfileTable</strong></td><td><code>req_aromas / aroma_groups</code></td><td>uint8 / enum[][]</td><td class="left">어울리는 향 요구 수 및 고급 요리 필수 향 계통 그룹</td></tr>
             </tbody>
           </table>
         </div>

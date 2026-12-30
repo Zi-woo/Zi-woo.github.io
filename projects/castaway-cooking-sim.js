@@ -163,11 +163,27 @@
       return `${base} 무인도에서 이런 요리를 먹게 될 줄 몰랐어요.`;
     }
     if (score >= 75) {
-      if (hasInsect) return "생각보다 고소하고 담백해서 무난하게 잘 넘어가네요.";
-      if (matchedAromas.length && AROMA_LINES[matchedAromas[0]]) {
-        return `맛있게 잘 됐어요. ${AROMA_LINES[matchedAromas[0]]}`;
+      const lowIssues = issues.filter((x) => x.startsWith("low_")).map((x) => x.slice(4));
+      const highIssues = issues.filter((x) => x.startsWith("high_")).map((x) => x.slice(5));
+      let hint = "";
+      if (lowIssues.length > 0) {
+        hint = ` ${TASTE_KO[lowIssues[0]]}이 살짝만 더 살면 완벽하겠어요.`;
+      } else if (highIssues.length > 0) {
+        hint = ` ${TASTE_KO[highIssues[0]]}만 조금 덜하면 더 깔끔하겠어요.`;
       }
-      return "부담 없이 먹기 좋은 따뜻한 한 끼네요. 맛있게 잘 먹었습니다.";
+      if (hasInsect) return `생각보다 고소하고 담백해서 무난하게 잘 넘어가네요.${hint}`;
+      if (matchedAromas.length && AROMA_LINES[matchedAromas[0]]) {
+        return `맛있게 잘 됐어요. ${AROMA_LINES[matchedAromas[0]]}${hint}`;
+      }
+      return `부담 없이 먹기 좋은 따뜻한 한 끼네요. 맛있게 잘 먹었습니다.${hint}`;
+    }
+    const lowIssues = issues.filter((x) => x.startsWith("low_")).map((x) => x.slice(4));
+    const highIssues = issues.filter((x) => x.startsWith("high_")).map((x) => x.slice(5));
+    if (lowIssues.length > 0) {
+      return `먹을 만은 한데 ${TASTE_KO[lowIssues[0]]}이 조금 부족해서 한 끗 아쉽네요.`;
+    }
+    if (highIssues.length > 0) {
+      return `먹을 만은 한데 ${TASTE_KO[highIssues[0]]}이 조금 센 편이라 아쉽네요.`;
     }
     return "먹을 만은 한데 맛이 조금 아쉽거나 한 끗이 부족한 느낌이에요.";
   }
