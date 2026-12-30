@@ -23,7 +23,7 @@
   <!-- Top Input Banner -->
   <rect class="card-dark" x="28" y="24" width="904" height="62" rx="12"/>
   <text class="t-white" x="52" y="51">식재료 64종 (2~4개 투입) × 조리법 5종  =  중복 허용 4,071,600가지 조합</text>
-  <text class="t-white-sub" x="52" y="72">1:1 개별 레시피 작성 대신, 분류 집합 매칭 + 맛·향 수치 계산 2단계 파이프라인으로 전 조합을 결정적으로 처리</text>
+  <text class="t-white-sub" x="52" y="72">1:1 레시피 대신 분류 조합(140) + 특수 예외(4) = 144개 결과 틀과 맛·향 수치 계산으로 압축 처리</text>
 
   <!-- Arrow down from banner -->
   <line class="line" x1="160" y1="86" x2="160" y2="124" marker-end="url(#arr)"/>
@@ -46,20 +46,20 @@
   <!-- Step 2 -->
   <rect class="card-hi" x="346" y="128" width="268" height="176" rx="12"/>
   <text class="t-kicker" x="366" y="156">STEP 02 · 맛 · 향 보정 및 채점</text>
-  <text class="t-title" x="366" y="180">조리 보정 + 정중앙 채점</text>
+  <text class="t-title" x="366" y="180">조리 보정 + 난이도별 채점</text>
   <text class="t-sub" x="366" y="206">• 조리법 5종별 맛·향 보정 적용</text>
   <text class="t-sub" x="366" y="227">• 난이도 3단계 (기본 / 복합 / 고급)</text>
-  <text class="t-sub" x="366" y="248">• 모든 핵심 맛 정중앙 일치 시 100점</text>
-  <text class="t-sub" x="366" y="269">• 필수 향 계통 충족 + 중복·충돌 감점</text>
-  <text class="t-sub" x="366" y="290">• 30점 이하 시 실패작으로 치환</text>
+  <text class="t-sub" x="366" y="248">• 모든 핵심 맛 최적값 일치 시 100점</text>
+  <text class="t-sub" x="366" y="269">• 향 시너지 가점 + 과다·충돌 감점</text>
+  <text class="t-sub" x="366" y="290">• 30점 이하 시 실패작으로 분기</text>
 
   <!-- Arrow 2 -> 3 -->
   <line class="line" x1="614" y1="216" x2="660" y2="216" marker-end="url(#arr)"/>
 
   <!-- Step 3 -->
   <rect class="card" x="664" y="128" width="268" height="176" rx="12"/>
-  <text class="t-kicker" x="684" y="156">STEP 03 · 모구 시식 출력</text>
-  <text class="t-title" x="684" y="180">0~100점 &amp; 자연어 평가</text>
+  <text class="t-kicker" x="684" y="156">STEP 03 · 시식 출력</text>
+  <text class="t-title" x="684" y="180">0~100점 &amp; 시식평</text>
   <text class="t-sub" x="684" y="206">• 내부 적정 수치는 UI 비노출</text>
   <text class="t-sub" x="684" y="227">• 점수판(0~100점) 즉시 발표</text>
   <text class="t-sub" x="684" y="248">• 우세 맛·향·과다/충돌·곤충 반응</text>

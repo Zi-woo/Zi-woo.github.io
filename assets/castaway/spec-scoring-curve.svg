@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="난이도별 정중앙 피크 점수 곡선 그래프">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="난이도별 핵심 맛 점수 곡선 그래프">
   <defs>
     <style>
       .bg { fill: #fbf7ee; }
@@ -15,8 +15,8 @@
   </defs>
 
   <rect class="bg" width="960" height="420" rx="14"/>
-  <text class="t-title" x="34" y="36">핵심 맛 1종 기준 — 정중앙(피크) 대비 획득 비율 및 과다 경계 하락 곡선</text>
-  <text class="t-sub" x="34" y="56">예시: 적정 구간 6~8 (정중앙 7, 과다 경계 10 이상) · 모든 핵심 맛이 정중앙 7에 일치해야 100% 만점 달성</text>
+  <text class="t-title" x="34" y="36">핵심 맛 1종 기준 — 최적값 대비 획득 비율 및 과다 구간 하락 곡선</text>
+  <text class="t-sub" x="34" y="56">예시: 적정 구간 6~8 (최적값 7, 과다 경계 10 이상) · 모든 핵심 맛이 최적값에 일치해야 만점 달성</text>
 
   <!-- Zone shading (x: 80..910 for taste values 2..12 -> step = 83px) -->
   <!-- Low deficit: 2..4 (80..246) -->
@@ -34,7 +34,7 @@
 
   <!-- Zone headers -->
   <text class="t-zone" x="163" y="96" text-anchor="middle" fill="#a84e34">부족 감점 구간</text>
-  <text class="t-zone" x="454" y="96" text-anchor="middle" fill="#466033">적정 구간 (6~8) · 정중앙 7 = 100%</text>
+  <text class="t-zone" x="454" y="96" text-anchor="middle" fill="#466033">적정 구간 (6~8) · 최적값 7 = 100%</text>
   <text class="t-zone" x="785" y="96" text-anchor="middle" fill="#a84e34">과다 경계 급락 (10+)</text>
 
   <!-- Horizontal Grid (y: 110=100%, 154=75%, 198=50%, 242=25%, 286=0%, 330=-25% penalty) -->
@@ -60,7 +60,7 @@
   <text class="t-lbl" x="246" y="350" text-anchor="middle">4</text>
   <text class="t-lbl" x="329" y="350" text-anchor="middle">5</text>
   <text class="t-lbl" x="412" y="350" text-anchor="middle">6</text>
-  <text class="t-lbl" x="495" y="350" text-anchor="middle" fill="#466033">7 (정중앙)</text>
+  <text class="t-lbl" x="495" y="350" text-anchor="middle" fill="#466033">7 (최적값)</text>
   <text class="t-lbl" x="578" y="350" text-anchor="middle">8</text>
   <text class="t-lbl" x="661" y="350" text-anchor="middle">9</text>
   <text class="t-lbl" x="744" y="350" text-anchor="middle" fill="#a84e34">10</text>
