@@ -15,7 +15,7 @@
   </defs>
 
   <rect class="bg" width="960" height="420" rx="14"/>
-  <text class="t-title" x="34" y="36">핵심 맛 1종의 점수 인정률</text>
+  <text class="t-title" x="34" y="36">맛 수치에 따라 받는 점수 비율</text>
   <text class="t-sub" x="34" y="56">예시: 적정 구간 6~8 · 최적값 7 · 과다 경계 10</text>
 
   <rect x="80" y="78" width="207.5" height="208" fill="#b0563a" opacity="0.06"/>
@@ -69,18 +69,18 @@
   <circle cx="412" cy="149" r="4.5" fill="#c48035"/>
   <circle cx="412" cy="166" r="5" fill="#c96a4b"/>
   <circle cx="578" cy="166" r="5" fill="#c96a4b"/>
-  <text class="t-sub" x="588" y="170" fill="#c96a4b">고급 적정 68%</text>
-  <text class="t-sub" x="588" y="139" fill="#3f7c79">기본 적정 85%</text>
+  <text class="t-sub" x="588" y="170" fill="#c96a4b">고급 68%</text>
+  <text class="t-sub" x="588" y="139" fill="#3f7c79">기본 85%</text>
 
   <!-- Legend -->
   <text class="t-sub" x="80" y="333">부족(4 이하): (5 − 맛 수치) × 6점 / 고급 7.5점</text>
   <text class="t-sub" x="80" y="352">과다(10 이상): (맛 수치 − 9) × 13점 / 고급 15점 · 점수 인정률과 별도로 감점</text>
   <g transform="translate(80, 382)">
     <line x1="0" y1="0" x2="26" y2="0" class="c-basic"/>
-    <text class="t-lbl" x="34" y="4">기본 요리 (적정 85% · 인접 50%)</text>
+    <text class="t-lbl" x="34" y="4">기본 요리 (85% · 50%)</text>
     <line x1="255" y1="0" x2="281" y2="0" class="c-mid"/>
-    <text class="t-lbl" x="289" y="4">복합 요리 (적정 78% · 인접 42%)</text>
+    <text class="t-lbl" x="289" y="4">복합 요리 (78% · 42%)</text>
     <line x1="510" y1="0" x2="536" y2="0" class="c-hard"/>
-    <text class="t-lbl" x="544" y="4">고급 요리 (적정 68% · 인접 30%)</text>
+    <text class="t-lbl" x="544" y="4">고급 요리 (68% · 30%)</text>
   </g>
 </svg>

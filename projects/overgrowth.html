@@ -49,7 +49,7 @@
             <p class="case-cat">전투 밸런스 분석 · Slay The Spire 2</p>
             <h1>과성장 보스와 카드 선택</h1>
             <h2 class="case-question">같은 카드라도 상대할 보스에 따라 가치가 어떻게 달라질까?</h2>
-            <p class="case-lead">1막 과성장의 세 보스(밴텀·의식의 신수·혈족)를 승천 10 아이언클래드 기준 18장 동일 조건 덱으로 각 32회의 모형 계산으로 비교해, 보스 특수 규칙에 따른 카드 효율 차이를 정리했습니다.</p>
+            <p class="case-lead">1막 과성장의 세 보스(밴텀·의식의 신수·혈족)를 상대로 카드 선택에 따른 전투 결과를 비교했습니다.</p>
             <div class="actions">
               <a class="btn btn-gold" href="#doc-body">본문 바로 읽기 ↓</a>
               <a class="btn btn-dark-outline" target="_blank" rel="noopener" href="../documents/overgrowth.pdf">원본 PDF 열기 ↗</a>
@@ -87,7 +87,7 @@
           <!-- 01 -->
           <section id="s1" class="webdoc-section">
             <h2>01. 비교 조건과 18장 덱 구성</h2>
-            <p>보스마다 대응해야 할 규칙이 다르다. 1막 후반에 도달할 수 있는 현실적인 18장 덱을 기준점으로 고정하고, 비교 대상 카드 2장만 교체해 승천 10 아이언클래드 보스전을 덱마다 32회의 동일 난수 조건으로 보스전 모형을 계산했다. 실제 게임 엔진의 플레이 기록은 아니다.</p>
+            <p>승천 10의 1막 후반을 가정해 아이언클래드의 18장 덱을 구성했다. 비교할 카드 1~2장만 교체하고 각 덱으로 같은 난수 조건에서 보스전 시뮬레이션을 32회씩 진행했다. 실제 게임 플레이 결과는 아니다.</p>
 
             <div class="webdoc-grid-3">
               <div class="webdoc-card">
@@ -114,9 +114,9 @@
                   <tr><th>항목</th><th class="left">세부 구성</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>시작 덱 잔류 (10장)</strong></td><td class="left">타격 4장 · 수비 4장 · 강타 1장 · 등반자의 골칫거리 1장 (타격 제거 1장, 강화 2회 반영)</td></tr>
+                  <tr><td><strong>시작 덱에서 남은 카드 (10장)</strong></td><td class="left">타격 4장 · 수비 4장 · 강타 1장 · 등반자의 골칫거리 1장 (타격 제거 1장, 강화 2회 반영)</td></tr>
                   <tr><td><strong>공통 보상 (6장)</strong></td><td class="left">폼멜 타격+ · 광란+ · 흘려보내기 2장 · 어퍼컷 · 사혈 (일반 7회·엘리트 2회 보상 중 8장 선택, 1회 건너뛰기를 가정)</td></tr>
-                  <tr><td><strong>교체 비교 카드</strong></td><td class="left">비교 대상 카드 2장 교체 → 완성 덱 총 18장</td></tr>
+                  <tr><td><strong>비교할 카드</strong></td><td class="left">비교 대상 카드 2장 교체 → 완성 덱 총 18장</td></tr>
                   <tr><td><strong>전투 시작 상태</strong></td><td class="left">체력 64 / 80 · 기본 에너지 3 · 기본 손패 5장 · 힘 획득 카드 및 유물 제외 (종료 평균 체력은 사망 시 0으로 계산)</td></tr>
                   <tr><td><strong>공통 유물 · 물약</strong></td><td class="left">준비된 가방(첫 턴 드로우 +2) · 랜턴(첫 턴 에너지 +1) · 소뿔모양 걸이(2턴 방어도 +14) / 방어도 물약(+12) · 에너지 물약(+2)</td></tr>
                 </tbody>
@@ -143,7 +143,7 @@
               </table>
             </div>
 
-            <p>미끈거림이 5회 이상 남은 턴에 타격 2장·수비 2장과 함께 들어오면 몽둥이질을 보류하고 타격 2장과 수비 1장을 쓰면 제거 2회에 그치지만, 부메랑 칼날은 5회, 이중 타격은 4회까지 미끈거림을 깎아낸다.</p>
+            <p>미끈거림이 5회 이상 남았고 손에 타격 2장과 수비 2장이 있다고 가정한다. 몽둥이질 대신 타격 2장과 수비 1장을 쓰면 미끈거림을 2회 없앤다. 부메랑 칼날과 타격 2장을 쓰면 5회, 이중 타격과 타격 2장을 쓰면 4회 없앨 수 있다.</p>
 
             <h3>보상 카드 1장 추가(공통 17장 + 1장) 및 2장 조합 덱 비교 (각 32회)</h3>
             <p>1장 추가 비교는 시작 10장 + 공통 보상 6장에 <strong>폼멜 타격 1장</strong>을 고정한 17장 기준으로 진행했다.</p>
@@ -154,7 +154,7 @@
                 </thead>
                 <tbody>
                   <tr><td>1장 추가</td><td class="left">몽둥이질 (미끈거림 중 버린 횟수 평균 1.3회)</td><td>4.1턴</td><td>69%</td><td>10.0</td></tr>
-                  <tr><td>1장 추가</td><td class="left"><strong>부메랑 칼날</strong> (표시 평균 기준 1.2턴 먼저 해제)</td><td><strong>2.9턴</strong></td><td><strong>91%</strong></td><td>9.5</td></tr>
+                  <tr><td>1장 추가</td><td class="left"><strong>부메랑 칼날</strong> (평균 1.2턴 빠르게 해제)</td><td><strong>2.9턴</strong></td><td><strong>91%</strong></td><td>9.5</td></tr>
                   <tr><td>1장 추가</td><td class="left">이중 타격</td><td>3.5턴</td><td>72%</td><td>8.2</td></tr>
                   <tr><td>2장 덱 비교</td><td class="left"><strong>연타 덱</strong> (부메랑 칼날 + 이중 타격)</td><td><strong>2.7턴</strong></td><td><strong>75%</strong></td><td><strong>13.0</strong></td></tr>
                   <tr><td>2장 덱 비교</td><td class="left">단타 덱 (몽둥이질 + 폼멜 타격)</td><td>4.1턴</td><td>69%</td><td>10.0</td></tr>
@@ -262,7 +262,7 @@
             </div>
 
             <div class="webdoc-callout is-rust">
-              <strong>핵심 발견</strong>: 광역 카드 추가만으로 첫 추종자 처치가 크게 빨라지지는 않았다(0장 3.4턴 / 1장 4.0턴 / 2장 3.7턴). 대신 <strong>단일 공격 덱은 사제 우선(승률 69%)</strong>, <strong>광역 덱은 추종자 우선(승률 50~53%)</strong>으로 대상을 선택해야 덱 구조에 맞는 결과를 얻는다.
+              <strong>비교 결과</strong>: 광역 카드 추가만으로 첫 추종자 처치가 크게 빨라지지는 않았다(0장 3.4턴 / 1장 4.0턴 / 2장 3.7턴). 대신 <strong>단일 공격 덱은 사제 우선(승률 69%)</strong>, <strong>광역 덱은 추종자 우선(승률 50~53%)</strong>일 때 비교 결과가 더 좋았다.
             </div>
 
             <div class="webdoc-slide-grid is-single">
@@ -288,27 +288,27 @@
               </div>
               <div class="webdoc-card">
                 <small>의식의 신수</small>
-                <h4>기절 가속 + 고효율 단타</h4>
+                <h4>빠른 기절과 강한 공격 카드</h4>
                 <p>공격으로 기절을 앞당겨 적의 행동과 누적 힘을 지우고, 공명 턴에 대비해 1장 효율이 높은 카드를 챙긴다.</p>
               </div>
               <div class="webdoc-card">
                 <small>혈족</small>
-                <h4>덱 성향에 맞는 대상 집중</h4>
+                <h4>덱에 맞는 공격 대상 선택</h4>
                 <p>단일 화력 덱은 사제 집중, 광역 덱은 추종자 동시 처리처럼 현재 덱에서 적의 공격을 더 빨리 줄이는 쪽을 택한다.</p>
               </div>
             </div>
 
-            <h3>실험 조건 · 해석 한계 및 밸런스 시사점</h3>
+            <h3>비교 조건과 결과 해석</h3>
             <div class="webdoc-table-wrap">
               <table class="webdoc-table">
                 <thead>
-                  <tr><th>검증 항목</th><th class="left">적용 기준 및 해석 보완</th></tr>
+                  <tr><th>비교 항목</th><th class="left">비교 방법과 주의점</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>분석 기준 판본</strong></td><td class="left"><em>Slay The Spire 2</em> 얼리액세스 <code>v0.111.1</code> 수치 기준 (향후 패치에 따라 보스 체력·행동 수치는 변동 가능)</td></tr>
-                  <tr><td><strong>통제 조건 · 표본</strong></td><td class="left">공통 유물 3종·물약 2종 고정(힘 획득 카드·유물 제외) · 조건당 <strong>n = 32회</strong> 모형 비교(1승 차이 = 3.125%p). 제한된 표본이며 실제 게임 승률은 아님</td></tr>
+                  <tr><td><strong>게임 버전</strong></td><td class="left"><em>Slay The Spire 2</em> 얼리액세스 <code>v0.111.1</code> 수치 기준 (향후 패치에 따라 보스 체력·행동 수치는 변동 가능)</td></tr>
+                  <tr><td><strong>공통 조건과 비교 횟수</strong></td><td class="left">공통 유물 3종·물약 2종 고정(힘 획득 카드·유물 제외) · 조건당 <strong>n = 32회</strong> 모형 비교(1승 차이 = 3.125%p). 제한된 표본이며 실제 게임 승률은 아님</td></tr>
                   <tr><td><strong>밴텀 1장 vs 2장</strong></td><td class="left">1장 비교(<code>부메랑 칼날 + 폼멜 타격</code>, 91% / 체력 9.5)가 2장 비교(<code>부메랑 칼날 + 이중 타격</code>, 75% / 체력 13.0)보다 승률은 각각 29/32와 24/32다. 교체 카드의 드로우 효과와 표본 차이가 함께 작용할 수 있어 원인을 독립적으로 확정할 수 없다. 종료 평균 체력은 연타 2장 덱이 더 높다.</td></tr>
-                  <tr><td><strong>혈족 타깃 정책</strong></td><td class="left">광역 0/1/2장 비교는 턴별 처치 각에 따라 대상을 바꾸는 <strong>상황 대응 타깃팅</strong> 기준이고, 사제·추종자 우선 비교는 단일 공격 대상을 끝까지 고정한 대조 실험이므로 절대 승률 수치가 다르다.</td></tr>
+                  <tr><td><strong>혈족 공격 대상 선택 방법</strong></td><td class="left">광역 카드 장수만 비교할 때는 전투 상황에 따라 공격 대상을 바꿨다. 사제와 추종자 중 누구를 먼저 공격할지 비교할 때는 공격 대상을 정해 두고 진행했다. 공격 대상 선택 방식이 달라 두 비교의 승리 비율을 직접 비교하기는 어렵다.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -357,3 +357,4 @@
   <script src="../script.js"></script>
 </body>
 </html>
+

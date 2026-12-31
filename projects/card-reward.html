@@ -49,7 +49,7 @@
             <p class="case-cat">시스템 역기획 · Slay The Spire</p>
             <h1>카드 보상 시스템</h1>
             <h2 class="case-question">매번 다른 덱을 만드는 카드 보상은 어떤 규칙으로 동작할까?</h2>
-            <p class="case-lead">전투 승리 후 카드 후보 생성부터 유물 적용 시점, 희귀도 누적 보정, 강화 확률, 동시 보상 처리, 저장·재진입·지급 및 QA 검증까지 개발 구현 관점으로 정리했습니다.</p>
+            <p class="case-lead">전투 후 보상 카드가 결정되는 과정과 유물에 따른 변화, 희귀도·강화 확률, 보상 저장과 지급 방법을 정리했습니다.</p>
             <div class="actions">
               <a class="btn btn-gold" href="#doc-body">본문 바로 읽기 ↓</a>
               <a class="btn btn-dark-outline" target="_blank" rel="noopener" href="../documents/card-reward.pdf">원본 PDF 열기 ↗</a>
@@ -89,7 +89,7 @@
             <h2>01. 보상 생성·저장 분리 구조</h2>
             <p>재접속이나 화면 재진입으로 좋은 카드를 다시 뽑거나 같은 카드를 두 번 얻지 못하도록 <strong>보상 생성과 지급을 분리</strong>한다. 전투 승리 직후 유물과 확률을 적용해 후보와 난수 상태를 함께 저장하고, 보상 화면을 다시 열어도 저장된 후보만 표시한다.</p>
             <div class="webdoc-callout">
-              <strong>원작 동작과의 구분</strong>: 실제 <em>Slay The Spire</em> 원작은 방 진입 시점에 상태를 저장하고 결정론적 난수 시드(<code>cardRng</code>)로 재추첨을 막는다. 본 문서에서는 보상 화면 재진입·중복 수령 예외를 시스템 단위로 명확히 통제하기 위해 <strong>보상 생성과 지급 트랜잭션을 분리한 저장 구조</strong>로 재정리했다.
+              <strong>원작 동작과의 구분</strong>: 실제 <em>Slay The Spire</em> 원작은 방 진입 시점에 상태를 저장하고 저장된 난수 시드(<code>cardRng</code>)로 같은 보상이 나오게 한다. 본 문서에서는 보상 화면 재진입·중복 수령 예외를 시스템 단위로 명확히 통제하기 위해 <strong>보상 후보를 확정하는 시점과 지급하는 시점을 나누는 저장 방식</strong>로 재정리했다.
             </div>
 
             <div class="webdoc-slide-grid is-single">
@@ -183,7 +183,7 @@
             </div>
 
             <h3>느로스의 선물(기본 확률 3배) 적용 순서</h3>
-            <p>유물 효과가 누적 보정값에 이중 적용되지 않도록 <strong>기본 희귀 확률을 먼저 3배로 계산한 뒤 누적 보정값을 더한다.</strong></p>
+            <p>느로스의 선물은 기본 희귀 확률에만 적용한다. <strong>기본 희귀 확률을 먼저 3배로 계산한 뒤 누적 보정값을 더한다.</strong></p>
             <div class="webdoc-table-wrap">
               <table class="webdoc-table">
                 <thead>
@@ -202,8 +202,9 @@
           <!-- 04 -->
           <section id="s4" class="webdoc-section">
             <h2>04. 후보 추첨 · 강화 확률 · 동시 보상 처리</h2>
-            <p><strong>확률 경계 처리:</strong> 보정 후 희귀 원시값 r, 기본 고급 확률 u에 대해 A=clamp(r,0,100), B=clamp(r+u,0,100)으로 둔다. 희귀 A / 고급 B−A / 일반 100−B. 예: 엘리트 + 느로스 +40%p는 70% / 30% / 0%다(보스 확정 희귀는 제외).</p>
-            <p>후보마다 <code>난수 0~99로 등급 결정 → 해금된 해당 등급 카드 풀 확인 → 같은 보상 내 기존 후보 제외 → 카드와 강화 정보 저장</code> 순으로 생성한다. 예를 들어 일반 전투 보정값이 +4%p라면 <code>0~6 희귀 / 7~43 고급 / 44~99 일반</code> 구간이 된다. 구현 예외안: 해당 등급의 중복 없는 후보가 부족하면 남은 등급으로 재선택하고, 전체 후보 풀이 소진되면 가능한 장수만 표시한다. 재진입 시 재추첨하지 않는다.</p>
+            <p>보정된 희귀 확률이 0%보다 작으면 부족한 만큼 고급 확률에서도 차감한다. 희귀 확률이 높아져 전체 합이 100%를 넘으면 일반 확률부터 줄이고, 필요하면 고급 확률도 줄인다.</p>
+            <p>보정 후 희귀 확률 r, 기본 고급 확률 u에 대해 A=clamp(r,0,100), B=clamp(r+u,0,100)으로 계산한다. clamp는 값을 0~100 사이로 제한하는 함수다. 최종 희귀 A%, 고급 (B−A)%, 일반 (100−B)%. 예: 엘리트 + 느로스의 선물 +40%p는 70% / 30% / 0%다(보스 확정 희귀 제외).</p>
+            <p>후보마다 <code>난수 0~99로 등급 결정 → 해금된 해당 등급 카드 풀 확인 → 같은 보상 내 기존 후보 제외 → 카드와 강화 정보 저장</code> 순으로 생성한다. 예를 들어 일반 전투 보정값이 +4%p라면 <code>0~6 희귀 / 7~43 고급 / 44~99 일반</code> 구간이 된다. 제안하는 예외 처리: 해당 등급에서 중복되지 않은 카드를 더 뽑을 수 없다면 다른 등급에서 다시 선택한다. 더 이상 등장할 수 있는 카드가 없으면 남은 후보만 표시한다. 재진입 시 재추첨하지 않는다.</p>
 
             <h3>막 · 승천별 강화 카드 등장 확률 (일반·고급 카드, 알 유물 보유 시 희귀 포함)</h3>
             <div class="webdoc-table-wrap">
@@ -233,7 +234,7 @@
               </table>
             </div>
 
-            <p>최종 선택(카드 획득 / 포기 / 최대 체력 +2)이 확정되면 영구 덱·체력 변경과 보상 처리 완료 여부를 함께 저장해 재접속 중복 지급을 막는다.</p>
+            <p>최종 선택(카드 획득 / 포기 / 최대 체력 +2)이 확정되면 덱 또는 최대 체력의 변경 내용과 보상 처리 여부를 함께 저장해 재접속 시 중복 지급을 막는다.</p>
           </section>
 
           <!-- 05 -->
@@ -279,8 +280,8 @@
               </figure>
             </div>
 
-            <h3>개발자 전달용 데이터 스키마 (재구성 명세)</h3>
-            <p>확률 규칙과 런 상태를 테이블로 분리해 밸런스 수정 시 코드 변경 없이 데이터로 대응할 수 있게 정리했다. 원작 내부 클래스 추출이 아닌 협업용 설계 명세다.</p>
+            <h3>보상 시스템 데이터 테이블</h3>
+            <p>보상 확률과 현재 게임 진행 상태를 별도로 관리한다. 아래 표는 원작 동작을 참고해 작성한 구현용 데이터 구조다.</p>
             <div class="webdoc-table-wrap">
               <table class="webdoc-table">
                 <thead>
@@ -291,7 +292,7 @@
                   <tr><td><strong>RewardRule</strong></td><td class="left"><code>rule_id (PK)</code>, <code>encounter_type</code>, <code>pack_count</code>, <code>candidate_count</code>, <code>rare_pct</code>, <code>uncommon_pct</code></td><td>enum / int / decimal</td><td class="left">전투 유형별 보상 횟수·후보 수·기본 희귀도 확률</td></tr>
                   <tr><td><strong>UpgradeRule</strong></td><td class="left"><code>act</code>, <code>ascension_min/max (PK)</code>, <code>upgrade_pct</code></td><td>int / decimal</td><td class="left">막·승천별 일반/고급 강화 확률 (구간 중복 금지)</td></tr>
                   <tr><td><strong>RelicRule</strong></td><td class="left"><code>relic_id</code>, <code>phase (PK)</code>, <code>operation</code>, <code>value</code></td><td>string / enum / decimal</td><td class="left">적용 시점(<code>COUNT/PACK/RARITY/POOL/UPGRADE/RESOLVE</code>) 분리</td></tr>
-                  <tr><td><strong>RunRewardState</strong></td><td class="left"><code>run_id (PK)</code>, <code>rare_offset_pp</code>, <code>rng_state</code></td><td>string / int / opaque</td><td class="left">누적 희귀도 보정값(<code>-5~+40</code>) 및 난수 상태 영속화</td></tr>
+                  <tr><td><strong>RunRewardState</strong></td><td class="left"><code>run_id (PK)</code>, <code>rare_offset_pp</code>, <code>rng_state</code></td><td>string / int / opaque</td><td class="left">누적 희귀도 보정값(<code>-5~+40</code>) 및 난수 상태 저장</td></tr>
                   <tr><td><strong>RewardPack</strong></td><td class="left"><code>pack_id (PK)</code>, <code>run_id (FK)</code>, <code>rule_id (FK)</code>, <code>status</code></td><td>string / enum</td><td class="left">보상 묶음 상태(<code>PENDING / TAKEN / SKIPPED / BOWL</code>)</td></tr>
                   <tr><td><strong>Candidate</strong></td><td class="left"><code>pack_id (FK)</code>, <code>slot_index</code> (복합 PK), <code>card_id (FK)</code>, <code>upgraded</code></td><td>int / string / bool</td><td class="left">동일 <code>pack_id</code> 내 <code>card_id</code> 중복 금지, 강화 표시 일치</td></tr>
                 </tbody>
@@ -342,3 +343,4 @@
   <script src="../script.js"></script>
 </body>
 </html>
+
