@@ -75,7 +75,7 @@
         <p>
           무인도 식재료 64종 중 2~4개를 골라 5가지 조리법으로 요리하면 가능한 조합 수는 수백만 가지까지 늘어난다.
           모든 조합을 1:1 고정 레시피로 일일이 만드는 것은 현실적이지 않기 때문에, 식재료에 분류·맛·향 성질을 부여해
-          조합을 <strong>149개 결과 틀(단일 35 + 2종 복합 105 + 3종 모둠 5 + 특수 4)</strong>로 압축하는 구조를 택했다.
+          정상 요리명을 <strong>149개 결과 틀(단일 35 + 2종 복합 105 + 3종 모둠 5 + 특수 4)</strong>로 분류한다. 점수에 따른 실패작 명칭은 별도로 처리한다.
         </p>
 
         <div class="table-wrap">
@@ -280,7 +280,7 @@
       <section id="s4">
         <h2>04. 난이도별 채점 공식과 도달률</h2>
         <div class="formula-box">
-          최종 점수 = clamp( 0, 100,  기본점 + 핵심 맛 점수(최대 66) + 향 시너지(최대 16~24) − 부족·과다·충돌 감점 )
+          최종 점수 = clamp(0, 100, round(기본점 + 핵심 맛 점수(최대 66) + 향 점수 − 부족·과다·충돌 감점))
         </div>
         <p>
           각 핵심 맛은 <code>(하한, 최적값, 상한, 과다 경계)</code>를 가진다. 예를 들어 단맛 적정 구간이 <code>6~8</code>이면 <strong>최적값 <code>7</code></strong>일 때 해당 맛에서 100% 만점을 받으며, 경계값(<code>6</code> 또는 <code>8</code>)은 부분 점수만 인정된다. 모든 핵심 맛을 최적값에 맞추고 요구 향까지 충족해야 100점이 나온다.
@@ -298,7 +298,8 @@
                 <th>난이도 단계</th>
                 <th>대상 요리 예시</th>
                 <th>핵심 맛</th>
-                <th>경계값 인정률</th>
+                <th>기본점 / 향 최대</th>
+                <th>적정 / 인접 인정률</th>
                 <th class="left">향 · 감점 조건</th>
               </tr>
             </thead>
@@ -307,34 +308,36 @@
                 <td><strong>기본 요리</strong></td>
                 <td>고기구이 · 생선구이 · 곤충구이 · 과일조림</td>
                 <td>2종</td>
-                <td>85% 인정</td>
+                <td>18 / 16</td><td>85% / 50%</td>
                 <td class="left">어울리는 향 2종 (굽기 불향 포함)</td>
               </tr>
               <tr>
                 <td><strong>복합 요리</strong></td>
                 <td>해물탕 · 매콤 볶음 · 생선찜 · 야생 찻물</td>
                 <td>3종</td>
-                <td>78% 인정</td>
+                <td>14 / 20</td><td>78% / 42%</td>
                 <td class="left">서로 다른 향 2~3종 필요</td>
               </tr>
               <tr>
                 <td><strong>고급 · 어려운 요리</strong></td>
                 <td>과일소스 고기조림 · 해륙 모둠 · 버섯 고기조림 · 3종 모둠 · 애플파이 · 코코넛죽 · 황금 코스</td>
                 <td>3~4종</td>
-                <td>68% 인정</td>
-                <td class="left">서로 다른 <strong>필수 향 계통</strong> 3~4종 충족 필수 · 충돌 및 과다 감점 강화</td>
+                <td>10 / 24</td><td>68% / 30%</td>
+                <td class="left">서로 다른 향 3~4종 및 필수 향 계통 2~3개 충족 · 충돌 및 과다 감점 강화</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <figure class="spec-diagram-frame">
-          <img src="../assets/castaway/spec-scoring-curve.svg" alt="난이도별 핵심 맛 점수 곡선 그래프">
+          <img src="../assets/castaway/spec-scoring-curve.svg" alt="난이도별 핵심 맛 점수 인정률과 감점 기준">
         </figure>
+        <p>핵심 맛 66점을 핵심 맛 개수로 균등 배분한다. 적정 구간 내 최적값에서 벗어나면 적정 인정률을 적용하고, 하한보다 1 낮거나 상한 초과부터 과다 경계 직전까지는 인접 인정률을 적용한다. 그 외에는 해당 맛의 점수를 얻지 못하고 부족·과다 차이만큼 감점한다.</p>
+        <p>향은 중복 없이 센다. 요구 향 개수 충족률에 따라 향 점수를 계산하며, 필수 향 계통이 있는 고급 요리는 향 개수와 계통 충족률을 각각 50%씩 반영한다. 최적값이 아닌 핵심 맛 또는 감점 사유가 있으면 100점으로 반올림될 때 99점으로 제한한다.</p>
 
         <h3>난이도별 대표 요리 도달률 검증</h3>
         <p>
-          전체 조합 수만 놓고 보면 실제 체감 난이도를 가늠하기 어렵기 때문에, 각 요리를 만들 때 플레이어가 넣을 법한 관련 식재료 범위(정상 조합 풀) 안에서 90점 이상 및 100점 도달률을 따로 계산했다.
+          관련 식재료에서 서로 다른 재료 2~4개를 순서 없이 선택하고, 지정 조리법과 요리 판정에 해당하는 조합만 집계했다. 저득점·실패작도 분모에 포함했다. 중복 재료와 실제 획득 확률은 이 검증에서 제외했으므로 아래 비율은 플레이 성공률이 아니다.
         </p>
         <div class="table-wrap">
           <table class="spec-table">
@@ -342,31 +345,31 @@
               <tr>
                 <th>난이도</th>
                 <th>대표 요리 (조리법)</th>
-                <th>정상 조합 수</th>
+                <th>검증 조합 수</th>
                 <th>90점+ 비율</th>
                 <th>100점 건수</th>
                 <th class="left">100점 도달 레시피 예시</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>기본</td><td><strong>모닥불 고기구이</strong> (굽기)</td><td>2,950건</td><td>8.1% (238건)</td><td>33건 (1.12%)</td><td class="left">멧돼지 살코기 + 바닷소금</td></tr>
-              <tr><td>기본</td><td><strong>숯불 생선구이</strong> (굽기)</td><td>4,770건</td><td>5.3% (252건)</td><td>17건 (0.36%)</td><td class="left">염장 전갱이 + 야생 고추</td></tr>
-              <tr><td>복합</td><td><strong>시원한 해물탕</strong> (끓이기)</td><td>4,770건</td><td>2.9% (136건)</td><td>9건 (0.19%)</td><td class="left">은빛 전갱이 + 민물 새우 + 바닷소금</td></tr>
-              <tr><td>복합</td><td><strong>매콤 고기볶음</strong> (볶기)</td><td>2,950건</td><td>3.4% (99건)</td><td>5건 (0.17%)</td><td class="left">멧돼지 살코기 + 들새 알 + 바닷소금 + 야생 고추</td></tr>
-              <tr><td><strong>고급</strong></td><td><strong>과일소스 고기조림</strong> (조리기)</td><td>10,896건</td><td><strong>0.3%</strong> (32건)</td><td><strong>4건</strong> (0.04%)</td><td class="left">멧돼지 갈비 + 야생 감귤 + 간장</td></tr>
-              <tr><td><strong>고급</strong></td><td><strong>해륙 모둠구이</strong> (굽기)</td><td>12,860건</td><td><strong>0.9%</strong> (122건)</td><td><strong>24건</strong> (0.19%)</td><td class="left">은빛 전갱이 + 대왕 조개 + 야생 꿩고기 + 산마늘</td></tr>
-              <tr><td><strong>고급</strong></td><td><strong>버섯 고기조림</strong> (조리기)</td><td>6,012건</td><td><strong>0.5%</strong> (32건)</td><td><strong>6건</strong> (0.10%)</td><td class="left">야생 꿩고기 + 동굴 흑버섯 + 간장</td></tr>
-              <tr><td><strong>고급</strong></td><td><strong>무인도 애플파이</strong> (굽기)</td><td>154건</td><td><strong>1.3%</strong> (2건)</td><td><strong>2건</strong> (1.30%)</td><td class="left">야생 사과 + 야생 밀 반죽 + 산딸기</td></tr>
-              <tr><td><strong>고급</strong></td><td><strong>코코넛 밀크죽</strong> (끓이기)</td><td>106건</td><td><strong>3.8%</strong> (4건)</td><td><strong>1건</strong> (0.94%)</td><td class="left">코코넛 과육 + 야생 벼 + 야생 밀 반죽 + 바닷소금</td></tr>
-              <tr><td><strong>고급</strong></td><td><strong>무인도 모둠 전골</strong> (끓이기)</td><td>5,520건</td><td><strong>0.1%</strong> (5건)</td><td><strong>1건</strong> (0.02%)</td><td class="left">은빛 전갱이 + 염장 육포 + 야생 달래 + 야생 무</td></tr>
-              <tr><td><strong>고급</strong></td><td><strong>무인도 황금 코스</strong> (끓이기)</td><td>6,801건</td><td><strong>0.1%</strong> (10건)</td><td><strong>1건</strong> (0.01%)</td><td class="left">황금 송로 + 훈제 멧돼지 고기 + 대왕 조개 + 감귤식초</td></tr>
+              <tr><td>기본</td><td><strong>모닥불 고기구이</strong> (굽기)<br><small style="color:#6c5e53; font-weight:400;">육류 + 약초·양념</small></td><td>2,950건</td><td>8.1% (238건)</td><td>33건 (1.12%)</td><td class="left">멧돼지 살코기 + 바닷소금</td></tr>
+              <tr><td>기본</td><td><strong>숯불 생선구이</strong> (굽기)<br><small style="color:#6c5e53; font-weight:400;">어류·해산물 + 약초·양념</small></td><td>4,770건</td><td>5.3% (252건)</td><td>17건 (0.36%)</td><td class="left">염장 전갱이 + 야생 고추</td></tr>
+              <tr><td>복합</td><td><strong>시원한 해물탕</strong> (끓이기)<br><small style="color:#6c5e53; font-weight:400;">어류·해산물 + 약초·양념</small></td><td>4,770건</td><td>2.9% (136건)</td><td>9건 (0.19%)</td><td class="left">은빛 전갱이 + 민물 새우 + 바닷소금</td></tr>
+              <tr><td>복합</td><td><strong>매콤 고기볶음</strong> (볶기)<br><small style="color:#6c5e53; font-weight:400;">육류 + 약초·양념</small></td><td>2,950건</td><td>3.4% (99건)</td><td>5건 (0.17%)</td><td class="left">멧돼지 살코기 + 들새 알 + 바닷소금 + 야생 고추</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>과일소스 고기조림</strong> (조리기)<br><small style="color:#6c5e53; font-weight:400;">육류 + 과일 + 약초·양념</small></td><td>10,896건</td><td><strong>0.3%</strong> (32건)</td><td><strong>4건</strong> (0.04%)</td><td class="left">멧돼지 갈비 + 야생 감귤 + 간장</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>해륙 모둠구이</strong> (굽기)<br><small style="color:#6c5e53; font-weight:400;">어류·해산물 + 육류 + 약초·양념</small></td><td>12,860건</td><td><strong>0.9%</strong> (122건)</td><td><strong>24건</strong> (0.19%)</td><td class="left">은빛 전갱이 + 대왕 조개 + 야생 꿩고기 + 산마늘</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>버섯 고기조림</strong> (조리기)<br><small style="color:#6c5e53; font-weight:400;">육류 + 버섯 + 약초·양념</small></td><td>6,012건</td><td><strong>0.5%</strong> (32건)</td><td><strong>6건</strong> (0.10%)</td><td class="left">야생 꿩고기 + 동굴 흑버섯 + 간장</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>무인도 애플파이</strong> (굽기)<br><small style="color:#6c5e53; font-weight:400;">야생 밀 반죽 + 과일 + 약초·양념</small></td><td>154건</td><td><strong>1.3%</strong> (2건)</td><td><strong>2건</strong> (1.30%)</td><td class="left">야생 사과 + 야생 밀 반죽 + 산딸기</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>코코넛 밀크죽</strong> (끓이기)<br><small style="color:#6c5e53; font-weight:400;">코코넛 과육 + 곡물·견과 + 약초·양념</small></td><td>106건</td><td><strong>3.8%</strong> (4건)</td><td><strong>1건</strong> (0.94%)</td><td class="left">코코넛 과육 + 야생 벼 + 야생 밀 반죽 + 바닷소금</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>무인도 모둠 전골</strong> (끓이기)<br><small style="color:#6c5e53; font-weight:400;">어류·해산물 + 육류 + 채소·산나물 + 약초·양념</small></td><td>15,840건</td><td><strong>0.1%</strong> (21건)</td><td><strong>1건</strong> (0.01%)</td><td class="left">은빛 전갱이 + 염장 육포 + 야생 달래 + 야생 무</td></tr>
+              <tr><td><strong>고급</strong></td><td><strong>무인도 황금 코스</strong> (끓이기)<br><small style="color:#6c5e53; font-weight:400;">황금 송로 + 어류·해산물 + 육류 + 과일 + 약초·양념</small></td><td>6,801건</td><td><strong>0.1%</strong> (10건)</td><td><strong>1건</strong> (0.01%)</td><td class="left">황금 송로 + 훈제 멧돼지 고기 + 대왕 조개 + 감귤식초</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3>무작위 5,000회 조합 분포</h3>
         <p>
-          전체 64종에서 무작위로 2~4개와 조리법 1종을 뽑아 5,000회 시험한 결과 평균 점수는 <strong>39.4점</strong>(실패작 38.9% · 보통 50.0% · 우수 8.7% · 90~99점 2.18% · 100점 0.30%)으로 나타났다.
+          재료 개수(2~4개)와 조리법 1종을 무작위로 정하고 64종에서 중복을 허용해 재료를 뽑는 방식으로 5,000회 시험한 결과 평균 점수는 <strong>39.4점</strong>(실패작 38.9% · 보통 50.0% · 우수 8.7% · 90~99점 2.18% · 100점 0.30%)으로 나타났다.
           단맛·짠맛 등이 과도하게 겹치는 조합(예: <code>멧돼지 살코기 + 꿀개미 × 2 + 야생 꿩고기</code>)은 조리법과 무관하게 <strong>0~20점 실패작</strong>으로 분기된다.
         </p>
       </section>
@@ -411,9 +414,9 @@
       <section id="s6">
         <h2>06. 시뮬레이션 검증 결과</h2>
         <p>
-          분류 조합과 채점 규칙을 설계한 뒤, 실제 플레이에서 막히거나 깨지는 조합이 없는지 세 가지를 시뮬레이션으로 확인했다.
+          분류 조합과 채점 규칙을 설계한 뒤, 분류 누락, 고득점 가능 여부, 중복 투입 사례를 시뮬레이션으로 확인했다.
           ① <strong>단일 주재료 35종 + 2종 복합 105종(총 140조합)</strong> 중 결과 요리가 비어 있는 누락 구간이 없는지 확인했다(누락 0건).
-          ② 조건을 엄격하게 잡으면 어떤 조합으로도 100점이 안 나오는 요리가 생길 수 있어, <strong>대표 요리마다 100점 조합이 최소 1개 이상 실재하는지</strong> 점검했다.
+          ② 조건을 엄격하게 잡으면 어떤 조합으로도 100점이 안 나오는 요리가 생길 수 있어, <strong>표에 수록한 대표 요리 11종 각각에 100점 조합이 존재하는지</strong> 점검했다.
           ③ <strong>같은 재료를 중복 투입해 부족한 맛을 보강하는 경우</strong>와 <strong>과다 투입으로 실패하는 경우</strong>가 의도대로 나뉘는지 확인했다.
         </p>
 
