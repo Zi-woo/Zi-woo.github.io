@@ -202,7 +202,8 @@
           <!-- 04 -->
           <section id="s4" class="webdoc-section">
             <h2>04. 후보 추첨 · 강화 확률 · 동시 보상 처리</h2>
-            <p>후보마다 <code>난수 0~99로 등급 결정 → 해금된 해당 등급 카드 풀 확인 → 같은 보상 내 기존 후보 제외 → 카드와 강화 정보 저장</code> 순으로 생성한다. 예를 들어 일반 전투 보정값이 +4%p라면 <code>0~6 희귀 / 7~43 고급 / 44~99 일반</code> 구간이 된다.</p>
+            <p><strong>확률 경계 처리:</strong> 보정 후 희귀 원시값 r, 기본 고급 확률 u에 대해 A=clamp(r,0,100), B=clamp(r+u,0,100)으로 둔다. 희귀 A / 고급 B−A / 일반 100−B. 예: 엘리트 + 느로스 +40%p는 70% / 30% / 0%다(보스 확정 희귀는 제외).</p>
+            <p>후보마다 <code>난수 0~99로 등급 결정 → 해금된 해당 등급 카드 풀 확인 → 같은 보상 내 기존 후보 제외 → 카드와 강화 정보 저장</code> 순으로 생성한다. 예를 들어 일반 전투 보정값이 +4%p라면 <code>0~6 희귀 / 7~43 고급 / 44~99 일반</code> 구간이 된다. 구현 예외안: 해당 등급의 중복 없는 후보가 부족하면 남은 등급으로 재선택하고, 전체 후보 풀이 소진되면 가능한 장수만 표시한다. 재진입 시 재추첨하지 않는다.</p>
 
             <h3>막 · 승천별 강화 카드 등장 확률 (일반·고급 카드, 알 유물 보유 시 희귀 포함)</h3>
             <div class="webdoc-table-wrap">
@@ -287,12 +288,12 @@
                 </thead>
                 <tbody>
                   <tr><td><strong>CardMaster</strong></td><td class="left"><code>card_id (PK)</code>, <code>character</code>, <code>rarity</code>, <code>type</code>, <code>reward_pool</code></td><td>string / enum / bool</td><td class="left">기본 보상 풀 필터링 (강화판 동일 ID, 특수·저주 제외)</td></tr>
-                  <tr><td><strong>RewardRule</strong></td><td class="left"><code>rule_id (PK)</code>, <code>encounter_type</code>, <code>pack_count</code>, <code>candidate_count</code>, <code>rare_pct</code></td><td>enum / int / decimal</td><td class="left">전투 유형별 보상 횟수·후보 수·기본 희귀도 확률</td></tr>
+                  <tr><td><strong>RewardRule</strong></td><td class="left"><code>rule_id (PK)</code>, <code>encounter_type</code>, <code>pack_count</code>, <code>candidate_count</code>, <code>rare_pct</code>, <code>uncommon_pct</code></td><td>enum / int / decimal</td><td class="left">전투 유형별 보상 횟수·후보 수·기본 희귀도 확률</td></tr>
                   <tr><td><strong>UpgradeRule</strong></td><td class="left"><code>act</code>, <code>ascension_min/max (PK)</code>, <code>upgrade_pct</code></td><td>int / decimal</td><td class="left">막·승천별 일반/고급 강화 확률 (구간 중복 금지)</td></tr>
                   <tr><td><strong>RelicRule</strong></td><td class="left"><code>relic_id</code>, <code>phase (PK)</code>, <code>operation</code>, <code>value</code></td><td>string / enum / decimal</td><td class="left">적용 시점(<code>COUNT/PACK/RARITY/POOL/UPGRADE/RESOLVE</code>) 분리</td></tr>
                   <tr><td><strong>RunRewardState</strong></td><td class="left"><code>run_id (PK)</code>, <code>rare_offset_pp</code>, <code>rng_state</code></td><td>string / int / opaque</td><td class="left">누적 희귀도 보정값(<code>-5~+40</code>) 및 난수 상태 영속화</td></tr>
                   <tr><td><strong>RewardPack</strong></td><td class="left"><code>pack_id (PK)</code>, <code>run_id (FK)</code>, <code>rule_id (FK)</code>, <code>status</code></td><td>string / enum</td><td class="left">보상 묶음 상태(<code>PENDING / TAKEN / SKIPPED / BOWL</code>)</td></tr>
-                  <tr><td><strong>Candidate</strong></td><td class="left"><code>pack_id</code>, <code>slot_index (PK)</code>, <code>card_id (FK)</code>, <code>upgraded</code></td><td>int / string / bool</td><td class="left">동일 <code>pack_id</code> 내 <code>card_id</code> 중복 금지, 강화 표시 일치</td></tr>
+                  <tr><td><strong>Candidate</strong></td><td class="left"><code>pack_id (FK)</code>, <code>slot_index</code> (복합 PK), <code>card_id (FK)</code>, <code>upgraded</code></td><td>int / string / bool</td><td class="left">동일 <code>pack_id</code> 내 <code>card_id</code> 중복 금지, 강화 표시 일치</td></tr>
                 </tbody>
               </table>
             </div>

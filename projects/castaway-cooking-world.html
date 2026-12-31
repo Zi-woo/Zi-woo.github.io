@@ -81,6 +81,7 @@
           </div>
           <figcaption class="frame-caption">[M] 무인도 전체 지도 UI (8구역 · 중앙 진입로 · 연결 통로)</figcaption>
         </figure>
+        <p>연결 통로는 안쪽에서 통나무 다리 수리·하류 뗏목 고정·해식 터널 암석 제거로 각각 해금하며, 이후 양방향으로 이용한다.</p>
 
         <div class="table-wrap">
           <table class="spec-table">
@@ -99,8 +100,8 @@
               <tr><td><strong>깊은 숲</strong></td><td>돌도끼 · 나무 활</td><td>활 사냥 · 버섯/열매/곤충 채집</td><td class="left">멧돼지 살코기 · 멧돼지 갈비 · 산딸기 · 야생 벌꿀 · 쌉쌀한 산나물 · 참나무 굼벵이</td></tr>
               <tr><td><strong>고지대 초원</strong></td><td>암벽 계단 진입</td><td>산새 사냥 · 야생 곡물/찻잎/약초 채집</td><td class="left">야생 밀 반죽(야생 밀) · 덖은 찻잎 · 야생 감귤 · 산새 고기 · 야생 꿩고기</td></tr>
               <tr><td><strong>폭포 계곡</strong></td><td>깊은 숲 진입</td><td>민물 낚시 · 야생 향신 채집</td><td class="left">민물 송어 · 민물 새우 · 겨울 빙어 · 야생 고추 · 맑은 식수</td></tr>
-              <tr><td><strong>석회 동굴 입구</strong></td><td>횃불 / 랜턴</td><td>광물·암염 채집 · 습지 탐험</td><td class="left">동굴 암염 · 동굴 흑버섯 · 발효용 항아리 점토</td></tr>
-              <tr><td><strong>동굴 심층</strong></td><td>기름 랜턴 권장</td><td>어둠 시야 탐험 · 희귀 재료 수색</td><td class="left">황금 송로 · 동굴 뿌리 · 섬 약초 뿌리 · 동굴 암염</td></tr>
+              <tr><td><strong>석회 동굴 입구</strong></td><td>무조명 가능 · 횃불 권장</td><td>광물·암염 채집 · 습지 탐험</td><td class="left">동굴 암염 · 동굴 흑버섯 · 발효용 항아리 점토</td></tr>
+              <tr><td><strong>동굴 심층</strong></td><td>기름 랜턴(희귀 채집 권장)</td><td>어둠 시야 탐험 · 희귀 재료 수색</td><td class="left">황금 송로 · 동굴 뿌리 · 섬 약초 뿌리 · 동굴 암염</td></tr>
             </tbody>
           </table>
         </div>
@@ -132,14 +133,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>1. 미끼 장착 · 캐스팅</strong></td><td>미끼 선택 후 <code>[Space / 좌클릭]</code> 홀드</td><td class="left">게이지 길이에 따라 근거리(잡어/게)·원거리(도미/송어) 수심 구간 결정</td></tr>
-              <tr><td><strong>2. 입질 대기 · 챔질</strong></td><td>찌가 가라앉고 <code>!</code> 표시 시 0.8초 내 입력</td><td class="left">타이밍 성공 시 릴링 진입, 늦거나 헛챔질 시 미끼만 소모</td></tr>
+              <tr><td><strong>1. 미끼 장착 · 캐스팅</strong></td><td>미끼 선택 후 <code>[Space / 좌클릭]</code> 홀드</td><td class="left">게이지 길이로 근·원거리 결정, 장착 미끼 1개 소모(무미끼는 제외)</td></tr>
+              <tr><td><strong>2. 입질 대기 · 챔질</strong></td><td>찌가 가라앉고 <code>!</code> 표시 시 0.8초 내 입력</td><td class="left">타이밍 성공 시 릴링 진입, 늦거나 헛챔질 시 포획 실패</td></tr>
               <tr><td><strong>3. 텐션 유지 (3~5초)</strong></td><td>물고기가 당길 때 놓고, 잠잠할 때 감기</td><td class="left">텐션이 빨간 구간에서 1.2초 지속되면 줄 끊어짐, 안전 구간 유지로 포획 완료</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3>미끼 · 시간대 · 날씨별 어종 출현 확률표</h3>
+        <p>정확히 일치하는 조건의 행을 우선 적용하며, 없으면 해당 장소의 맑은 날 행을 사용한다. 근거리(게·다시마·조개·민물 새우) 또는 원거리(나머지 어종)만 남겨 가중치 합을 100%로 환산한다. 겨울 빙어는 겨울 행에서만 출현한다.</p>
         <div class="table-wrap">
           <table class="spec-table">
             <thead>
@@ -147,7 +149,7 @@
                 <th>장소</th>
                 <th>미끼</th>
                 <th>시간 · 날씨 조건</th>
-                <th class="left">출현 어종 및 확률 (합계 100%)</th>
+                <th class="left">출현 어종 기본 가중치 (합계 100)</th>
               </tr>
             </thead>
             <tbody>
@@ -178,7 +180,7 @@
 
         <h3>활 조준 및 사냥 판정</h3>
         <div class="callout-note">
-          <strong>활 차지 2단계</strong>: 짧게 당기면 사거리 4타일(기본 피해 1, 소형 동물 즉사), 끝까지 당기면(0.7초) 사거리 7타일(관통력 상승, 멧돼지 2발 처치).
+          <strong>활 차지 2단계</strong>: 짧게 당기면 사거리 4타일(기본 피해 1, 소형 동물 즉사), 끝까지 당기면(0.7초) 사거리 7타일(피해 2, 체력 4인 멧돼지 2발 처치; 소형 동물 체력 1).
           달리기 상태에서는 발소리 감지 반경이 2배로 넓어져 동물이 먼저 경계 상태에 들어간다.
         </div>
 
@@ -195,7 +197,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>야생 멧돼지</strong></td><td>깊은 숲</td><td>4 / 8 타일</td><td class="left"><code>?</code> 경계 1.5초 → 시야 내 접근 시 짧은 돌진 후 도주, 피격 2회로 처치</td><td class="left">멧돼지 살코기 · 멧돼지 갈비</td></tr>
+              <tr><td><strong>야생 멧돼지</strong></td><td>깊은 숲</td><td>4 / 8 타일</td><td class="left"><code>?</code> 경계 1.5초 → 시야 내 접근 시 짧은 돌진 후 도주, 풀차지 2발 또는 짧은 사격 4발로 처치</td><td class="left">멧돼지 살코기 · 멧돼지 갈비</td></tr>
               <tr><td><strong>산새 · 꿩</strong></td><td>고지대 초원</td><td>5 / 10 타일</td><td class="left">소리에 민감해 달리기 시 즉시 비행 이탈, 풀숲 은신 후 풀차지 1발로 포획</td><td class="left">산새 고기 · 야생 꿩고기 · 깃털(화살 제작)</td></tr>
               <tr><td><strong>야생 토끼</strong></td><td>야자숲 · 초원</td><td>3 / 6 타일</td><td class="left">시야에 닿으면 빠르게 굴로 도망, 측면 대기 후 단발 사격으로 포획</td><td class="left">토끼고기</td></tr>
             </tbody>
@@ -293,17 +295,17 @@
               <tr>
                 <td><strong>맑은 날 (기본)</strong></td>
                 <td class="left">야생 사과 · 산딸기 · 야생 벌꿀 · 야생 밀 반죽(야생 밀) · 은빛 전갱이</td>
-                <td class="left">버섯류 기본 출현율 유지</td>
+                <td class="left">버섯류 기본 채집량 유지</td>
                 <td class="left">활 사냥, 과일·곡물 채집, 섬 안쪽 길 개척에 적합</td>
               </tr>
               <tr>
                 <td><strong>비 오는 날</strong></td>
-                <td class="left">숲/동굴 버섯류 2배 · 붉은 도미 · 오징어 · 대왕 조개 · 빗물 식수 자동 보충</td>
+                <td class="left">숲/동굴 버섯 채집량 2배 · 붉은 도미 · 오징어 · 대왕 조개 · 빗물 식수 자동 보충</td>
                 <td class="left">야외 모닥불은 지붕 아래에서만 유지, 산새 사냥 출현 감소</td>
                 <td class="left">바위 해안 낚시와 동굴·숲 버섯 채집, 오두막 안 가공 시설 정리에 유리</td>
               </tr>
               <tr>
-                <td><strong>겨울 · 눈</strong></td>
+                <td><strong>겨울 · 눈 (D+21~)</strong></td>
                 <td class="left">겨울 빙어 · 동굴 뿌리 · 야생 무 · 야생 마 · 숙성·훈제 보존 식재료 활용도 상승</td>
                 <td class="left">과일·산딸기·허브 야외 채집량 대폭 감소</td>
                 <td class="left">미리 염장·훈제·발효해 둔 보존 재료와 겨울 빙어·뿌리채소로 끓이기/조리기 중심 식단 운용</td>
