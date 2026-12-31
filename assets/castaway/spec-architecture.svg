@@ -63,8 +63,8 @@
   <text class="t-sub" x="684" y="206">• 내부 적정 수치는 UI 비노출</text>
   <text class="t-sub" x="684" y="227">• 점수판(0~100점) 즉시 발표</text>
   <text class="t-sub" x="684" y="248">• 우세 맛·향·과다/충돌·곤충 반응</text>
-  <text class="t-sub" x="684" y="269">• 90점+ 고득점 기록 누적</text>
-  <text class="t-sub" x="684" y="290">• 진엔딩 달성 조건과 연동</text>
+  <text class="t-sub" x="684" y="269">• 고급 요리 90점+ 기록 집계</text>
+  <text class="t-sub" x="684" y="290">• 서로 다른 5종 → 진엔딩</text>
 
   <!-- Bottom Example Strip -->
   <rect x="28" y="330" width="904" height="84" rx="12" fill="#efe6d6" stroke="#d7c7b0" stroke-width="1.5"/>
