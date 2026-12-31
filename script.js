@@ -6,7 +6,7 @@
   if (header && darkTop) {
     const syncHeaderTheme = () => {
       const rect = darkTop.getBoundingClientRect();
-      header.classList.toggle("over-dark", rect.bottom > 24);
+      header.classList.toggle("over-dark", rect.bottom > (header.offsetHeight || 68));
     };
     syncHeaderTheme();
     window.addEventListener("scroll", syncHeaderTheme, { passive: true });
@@ -273,6 +273,25 @@
           } else {
             slot.hidden = slot.dataset.rarity !== target;
           }
+        });
+      });
+    });
+  }
+
+  /* 7. Homepage Full Document Archive Filter */
+  const docFilterBtns = Array.from(document.querySelectorAll(".archive-filter-btn[data-doc-filter]"));
+  const docRows = Array.from(document.querySelectorAll(".doc-row[data-doc-group]"));
+  if (docFilterBtns.length > 0 && docRows.length > 0) {
+    docFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.docFilter;
+        docFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        docRows.forEach((row) => {
+          row.hidden = group !== "all" && row.dataset.docGroup !== group;
         });
       });
     });
